@@ -6368,7 +6368,7 @@ function abrirEditorCabecalho({ identidade = {}, onSalvar } = {}) {
  */
 function abrirPainelControlador({
   sessao, titulo = 'Controlador', prefixoArquivo = 'base', obterBaseParaSalvar, armazenamento, administrador,
-  onEditarCabecalho, onSair, abasExtras = [], confirmacao,
+  onEditarCabecalho, onSair, abasExtras = [], confirmacao, ferramentasExtras = null,
 } = {}) {
   let modal = null;
   let abas = null;
@@ -6497,6 +6497,8 @@ function abrirPainelControlador({
     } else {
       blocos.push(criarAlerta({ tipo: 'info', titulo: 'Modo visualizador', mensagem: 'Salvamento e edição do cabeçalho estão disponíveis somente para controladores.' }));
     }
+    /* v2.7.0 (Controle de Medição): blocos extras do app na aba Ferramentas */
+    if (typeof ferramentasExtras === 'function') blocos.push(...[].concat(ferramentasExtras() || []));
     return h('div', { class: 'ctc-stack' }, blocos);
   }
 
@@ -6734,7 +6736,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.6.4  (Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece)
+   Versao: 2.7.0  (Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -7496,7 +7498,9 @@ function paginaPainel() {
     return criarPainel({
       titulo: c.fornecedor,
       tag: `Contrato ${numCt(c)}`,
-      acoes: [{ texto: `Medições (${ms.length})`, variante: 'ghost', tamanho: 'sm', onClick: () => abrirContratoPainel(c) }],
+      acoes: [
+        ...(um ? [{ texto: 'SLA', icone: 'grafico', variante: 'ghost', tamanho: 'sm', titulo: `Curva de aprovação (última: BM ${um.numero})`, onClick: () => abrirSla(um, ms) }] : []),
+        { texto: `Medições (${ms.length})`, variante: 'ghost', tamanho: 'sm', onClick: () => abrirContratoPainel(c) }],
       conteudo: h('div', { class: 'ctc-stack' },
         h('div', { class: 'ctc-cluster' }, h('span', { class: 'ctc-text-strong' }, pct(pp)), h('span', { class: 'ctc-text-muted ctc-text-sm' }, 'medido'),
           (c.aditivos || []).length ? criarBadge({ texto: `${c.aditivos.length} aditivo(s)`, variante: 'warning' }) : null),
@@ -8441,7 +8445,199 @@ function passos(si, cur, compacto = false) {
     }),
   });
 }
-const textoPequeno = (texto, tom) => h('div', { class: `ctc-text-xs ${tom ? `ctc-text-${tom}` : 'ctc-text-muted'}` }, texto);
+
+/* ---- v2.7.0: botão SLA — curva de aprovação em linha de metrô ----
+   Cada setor é uma estação (data e hora da aprovação); o trecho entre duas estações mostra quanto
+   o setor levou (horas pela regra do controle: sem sábado e domingo, exceto o dia da assinatura).
+   Trecho vermelho = mais de 24 h; tracejado = setor que está com a BM agora. */
+(function estiloSla() {
+  if (document.getElementById('sla-estilo')) return;
+  document.head.append(h('style', { id: 'sla-estilo' }, `
+.sla-rolagem{overflow-x:auto;overflow-y:hidden;padding:6px 0 2px}
+.sla-metro{position:relative;min-width:520px;height:132px;margin:0 54px}
+.sla-trecho{position:absolute;border-radius:999px;background:#2563eb;opacity:.6}
+.sla-trecho--lento{background:#dc2626;opacity:1}
+.sla-trecho--agora{background:transparent;opacity:1;border-top:3px dashed #2563eb;border-radius:0;height:0!important}
+.sla-trecho--agora.sla-trecho--lento{border-top-color:#dc2626}
+.sla-trecho--futuro{background:#cbd5e1;opacity:1}
+.sla-dur{position:absolute;transform:translateX(-50%);font-size:12px;color:#64748b;white-space:nowrap;text-align:center}
+.sla-dur--lento{color:#dc2626;font-weight:700;font-size:13px}
+.sla-est{position:absolute;top:56px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;border:4px solid #2563eb;box-sizing:border-box}
+.sla-est--lento{border-color:#dc2626}.sla-est--agora{border-color:#f59e0b}.sla-est--futuro{border-color:#cbd5e1}.sla-est--envio{border-color:#1e3a5f;background:#1e3a5f}
+.sla-nome{position:absolute;top:80px;width:96px;margin-left:-48px;text-align:center;font-size:12px;line-height:1.3;color:#0f172a;font-weight:600}
+.sla-nome small{display:block;font-weight:400;color:#64748b;font-size:11px}
+.sla-nome--futuro{color:#94a3b8;font-weight:400}
+.sla-legenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#64748b}
+.sla-legenda span{display:inline-flex;align-items:center;gap:6px}
+.sla-legenda i{display:inline-block;width:18px;height:6px;border-radius:6px}
+`));
+})();
+const hSla = (hs) => (hs == null || !Number.isFinite(hs) ? '—' : hs < 1 ? `${Math.max(0, Math.round(hs * 60))} min` : `${hs.toFixed(1).replace('.', ',')} h`);
+/** Linha de metrô de uma medição (elemento) + resumo para os indicadores. */
+function metroSla(m) {
+  const E = etapas(m); const P = prazos(); const n = E.length - 1;
+  const env = toDate(m.envioAss);
+  const trechos = E.slice(1).map((e) => {
+    const agora = !e.data && Boolean(e.ref);
+    const hs = e.data ? e.dur : (agora ? e.correndo : null);
+    const conferir = e.data && hs != null && hs < -0.01;
+    return { e, hs: conferir ? null : hs, agora, futuro: !e.data && !agora, conferir, lento: hs != null && hs > e.prazo + 1e-9 };
+  });
+  const mx = Math.max(1, ...trechos.map((t) => t.hs || 0));
+  const x = (i) => `${(i / n) * 100}%`;
+  const filhos = [];
+  trechos.forEach((t, i) => {
+    const w = t.futuro ? 4 : Math.round(4 + Math.sqrt(Math.max(0, t.hs || 0) / mx) * 12);
+    filhos.push(h('div', {
+      class: classes('sla-trecho', t.lento && 'sla-trecho--lento', t.agora && 'sla-trecho--agora', t.futuro && 'sla-trecho--futuro'),
+      style: { left: x(i), width: `${100 / n}%`, top: `${64 - w / 2}px`, height: `${w}px` },
+    }));
+    if (!t.futuro) {
+      filhos.push(h('div', { class: classes('sla-dur', t.lento && 'sla-dur--lento'), style: { left: `${((i + 0.5) / n) * 100}%`, top: t.lento ? '26px' : '34px' } },
+        t.conferir ? 'data a conferir' : t.agora ? `aguardando ${hSla(t.hs)}` : hSla(t.hs)));
+    }
+  });
+  E.forEach((e, i) => {
+    const t = i ? trechos[i - 1] : null;
+    const est = !i ? 'envio' : t.futuro ? 'futuro' : t.agora ? 'agora' : t.lento ? 'lento' : '';
+    filhos.push(h('div', { class: classes('sla-est', est && `sla-est--${est}`), style: { left: x(i) }, title: `${e.n}${e.data ? ` · ${fdt(e.data)}` : ''}` }));
+    filhos.push(h('div', { class: classes('sla-nome', est === 'futuro' && 'sla-nome--futuro'), style: { left: x(i) } },
+      i ? e.setor : 'Envio',
+      h('small', {}, e.data ? fdtCurto(e.data) : est === 'agora' ? 'com o setor agora' : !i ? 'não enviada' : 'aguardando')));
+  });
+  const feitos = trechos.filter((t) => t.e.data);
+  const lenta = trechos.filter((t) => t.hs != null).sort((a, b) => b.hs - a.hs)[0] || null;
+  const total = tempoTotal(m);
+  return {
+    elemento: h('div', { class: 'sla-rolagem' }, h('div', { class: 'sla-metro' }, filhos)),
+    concluida: total != null, total: total != null ? total : (env ? horas(env, new Date(), P.semFds) : null),
+    feitos: feitos.length, n, lenta, acima: trechos.filter((t) => t.lento).length, agora: trechos.find((t) => t.agora) || null, trechos,
+    fim: total != null ? feitos.map((t) => t.e.data).sort().pop() : '',
+  };
+}
+/** Janela "SLA" com a linha de metrô; com lista (várias BMs do contrato) mostra a escolha da BM. */
+function abrirSla(m, lista = null) {
+  const c = ct(m.contratoId) || {};
+  const area = h('div', { class: 'ctc-stack' });
+  const media = (() => { const t = S.medicoes.map(tempoTotal).filter((v) => v != null); return t.length ? t.reduce((a, b) => a + b, 0) / t.length : null; })();
+  const desenhar = (bm) => {
+    const r = metroSla(bm); const dif = r.concluida && media != null ? r.total - media : null;
+    area.replaceChildren(
+      h('div', { class: 'ctc-cluster' }, badgeSituacao(situacao(bm)), textoPequeno(`Contrato ${numCt(c)} · BM ${bm.numero} · ${moeda(medTotal(bm))}${bm.envioAss ? ` · enviada ${fdt(bm.envioAss)}` : ''}`)),
+      h('div', { class: 'ctc-grid ctc-grid--4' },
+        criarKpi({ rotulo: r.concluida ? 'Tempo total' : 'Tempo até agora', valor: hSla(r.total), sub: `${r.feitos} de ${r.n} aprovações`, icone: 'calendario', solido: true }).elemento,
+        criarKpi({ rotulo: 'Contra a média do controle', valor: dif == null ? '—' : `${dif >= 0 ? '+' : '−'}${hSla(Math.abs(dif))}`, sub: media != null ? `média ${hSla(media)}` : 'sem BM concluída', variante: dif != null && dif > 0 ? 'danger' : undefined }).elemento,
+        criarKpi({ rotulo: 'Setor mais lento', valor: r.lenta ? r.lenta.e.setor : '—', sub: r.lenta ? hSla(r.lenta.hs) : '' }).elemento,
+        criarKpi({ rotulo: 'Acima de 24 h', valor: `${r.acima} de ${r.n}`, sub: r.agora ? `com ${r.agora.e.setor} há ${hSla(r.agora.hs)}` : 'setores', variante: r.acima ? 'danger' : undefined }).elemento),
+      r.elemento,
+      h('div', { class: 'sla-legenda' },
+        h('span', {}, h('i', { style: { background: '#2563eb', opacity: '.6' } }), 'até 24 h'),
+        h('span', {}, h('i', { style: { background: '#dc2626' } }), 'mais de 24 h'),
+        h('span', {}, h('i', { style: { borderTop: '3px dashed #2563eb', height: '0' } }), 'com o setor agora'),
+        h('span', {}, 'Espessura do trecho = tempo. Horas sem sábado e domingo, exceto o dia da assinatura.')));
+  };
+  const corpo = h('div', { class: 'ctc-stack' });
+  if (lista && lista.length > 1) {
+    corpo.append(criarSegmentado({ rotulo: 'Escolher a BM', opcoes: lista.map((x) => ({ valor: x.id, texto: `BM ${x.numero}` })), valor: m.id, onMudar: (id) => desenhar(lista.find((x) => x.id === id)) }).elemento);
+  }
+  corpo.append(area); desenhar(m);
+  criarModal({ titulo: `SLA – ${c.fornecedor || ''}`, tamanho: 'xl', destruirAoFechar: true, conteudo: corpo, acoes: [{ texto: 'Fechar', variante: 'ghost' }] }).abrir();
+}
+/* ---- v2.7.0: Exportar SLA (Controlador > Ferramentas) ----
+   Escopo: mês do envio para assinatura, todas as medições enviadas ou uma empresa.
+   Saídas: Excel (aba "Resumo por BM" + aba "Etapas") e página com as curvas para imprimir / salvar em PDF. */
+const medsComEnvio = () => S.medicoes.filter((m) => m.envioAss)
+  .sort((a, b) => String((ct(a.contratoId) || {}).fornecedor || '').localeCompare(String((ct(b.contratoId) || {}).fornecedor || ''), 'pt-BR')
+    || String(a.numero).localeCompare(String(b.numero), 'pt-BR', { numeric: true }));
+const mediaSla = () => { const v = S.medicoes.map(tempoTotal).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const nomeMesSla = (ym) => { const n = String(NOMES_MESES[+ym.slice(5, 7) - 1] || ''); return `${n.charAt(0).toUpperCase()}${n.slice(1)} de ${ym.slice(0, 4)}`; };
+const nomeArqSla = (rotulo) => normalizarTexto(rotulo).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+function exportarSlaXlsx(ms, rotulo) {
+  const H = (v) => ({ t: 's', v, s: 1 }); const Tx = (v) => ({ t: 's', v: v == null ? '' : String(v), s: 3 });
+  const Nh = (v) => (v == null || !Number.isFinite(v) ? Tx('') : { t: 'n', v: Math.round(v * 10) / 10, s: 3 }); const M = (v) => ({ t: 'n', v: r2(v), s: 2 });
+  const rows1 = [[H('Empresa'), H('Contrato'), H('BM'), H('Valor da BM'), H('Envio p/ assinatura'), H('Concluída em'), H('Situação'), H('Tempo total (h)'), H('Aprovações'), H('Setor mais lento'), H('Horas do mais lento'), H('Setores acima de 24 h'), H('Com quem está agora')]];
+  const rows2 = [[H('Empresa'), H('Contrato'), H('BM'), H('Ordem'), H('Setor'), H('Responsável'), H('Recebeu'), H('Aprovou'), H('Horas'), H('Acima de 24 h'), H('Situação da etapa')]];
+  ms.forEach((m) => {
+    const c = ct(m.contratoId) || {}; const r = metroSla(m); const si = situacao(m);
+    rows1.push([Tx(c.fornecedor), Tx(numCt(c)), Tx(`BM ${m.numero}`), M(medTotal(m)), Tx(fdt(m.envioAss)), Tx(r.fim ? fdt(r.fim) : ''), Tx(si.txt),
+      Nh(r.total), Tx(`${r.feitos} de ${r.n}`), Tx(r.lenta ? r.lenta.e.setor : ''), Nh(r.lenta ? r.lenta.hs : null), { t: 'n', v: r.acima, s: 3 }, Tx(r.agora ? r.agora.e.setor : '')]);
+    r.trechos.forEach((tr, i) => {
+      const resp = (contato(m, tr.e.k) || {}).nome || '';
+      const sit = tr.conferir ? 'data a conferir' : tr.e.data ? 'aprovada' : tr.agora ? 'com o setor agora' : 'aguardando';
+      rows2.push([Tx(c.fornecedor), Tx(numCt(c)), Tx(`BM ${m.numero}`), { t: 'n', v: i + 1, s: 3 }, Tx(tr.e.setor), Tx(resp), Tx(tr.e.ref ? fdt(tr.e.ref) : ''), Tx(tr.e.data ? fdt(tr.e.data) : ''),
+        Nh(tr.hs), Tx(tr.hs == null ? '' : tr.lento ? 'Sim' : 'Não'), Tx(sit)]);
+    });
+  });
+  const bytes = _xlsx([{ nome: 'Resumo por BM', rows: rows1, cols: [34, 10, 8, 16, 18, 18, 34, 14, 12, 20, 14, 12, 20] },
+    { nome: 'Etapas', rows: rows2, cols: [34, 10, 8, 8, 22, 28, 18, 18, 10, 12, 18] }]);
+  baixarArquivo(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `sla_${nomeArqSla(rotulo)}_${hojeISO()}.xlsx`);
+  toast.sucesso('SLA exportado', `${ms.length} medição(ões) — ${rotulo}.`);
+}
+function abrirCurvasSla(ms, rotulo) {
+  const w = window.open('', '_blank');
+  if (!w) { toast.erro('Janela bloqueada', 'Libere as janelas (pop-ups) deste site para abrir as curvas.'); return; }
+  const media = mediaSla(); const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const blocos = ms.map((m) => {
+    const c = ct(m.contratoId) || {}; const r = metroSla(m); const si = situacao(m);
+    const dif = r.concluida && media != null ? r.total - media : null;
+    const linha = [`${r.concluida ? 'Tempo total' : 'Até agora'} <b>${hSla(r.total)}</b>`, `${r.feitos} de ${r.n} aprovações`,
+      dif == null ? '' : `<span class="${dif > 0 ? 'ruim' : 'bom'}">${dif >= 0 ? '+' : '−'}${hSla(Math.abs(dif))} da média</span>`,
+      r.lenta ? `mais lento: <b>${esc(r.lenta.e.setor)}</b> ${hSla(r.lenta.hs)}` : '', `<span class="${r.acima ? 'ruim' : ''}">${r.acima} acima de 24 h</span>`].filter(Boolean).join(' · ');
+    return `<section class="bm"><div class="cab"><div><h2>${esc(c.fornecedor)} — BM ${esc(m.numero)}</h2><div class="sub">Contrato ${esc(numCt(c))} · ${esc(moeda(medTotal(m)))} · enviada ${esc(fdt(m.envioAss))}</div></div><span class="selo selo--${si.t}">${esc(si.txt)}</span></div><div class="ind">${linha}</div>${r.elemento.outerHTML}</section>`;
+  }).join('');
+  const css = (document.getElementById('sla-estilo') || {}).textContent || '';
+  const logo = identidade && identidade.logo ? `<img src="${identidade.logo}" alt="">` : '';
+  w.document.open();
+  w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>SLA — ${esc(rotulo)}</title><style>
+@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box}body{font-family:Segoe UI,Arial,sans-serif;color:#0f172a;margin:0;padding:16px;background:#fff}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header{display:flex;align-items:center;gap:18px;background:#1e3a5f;color:#fff;border-radius:10px;padding:12px 18px;margin-bottom:14px}header img{height:48px;flex:none}
+header h1{font-size:18px;margin:0;color:#fff}header p{margin:2px 0 0;font-size:12px;color:#cbd5e1}
+.bm{break-inside:avoid;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px 4px;margin:0 0 12px}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.bm h2{font-size:14px;margin:0}.sub{font-size:11px;color:#64748b}
+.ind{font-size:12px;color:#334155;margin:6px 0 0}.ruim{color:#dc2626;font-weight:600}.bom{color:#15803d;font-weight:600}
+.selo{font-size:11px;padding:2px 8px;border-radius:6px;background:#e2e8f0;white-space:nowrap}.selo--late{background:#fee2e2;color:#b91c1c}.selo--ok{background:#dcfce7;color:#166534}.selo--done{background:#dbeafe;color:#1e40af}
+.sla-rolagem{overflow:visible!important}.sla-metro{min-width:0!important}
+.barra{position:sticky;top:0;background:#fff;padding:6px 0 10px;text-align:right}.barra button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid #1e3a5f;background:#1e3a5f;color:#fff;cursor:pointer}
+@media print{.barra{display:none}body{padding:0}}${css}</style></head><body>
+<div class="barra"><button onclick="print()">Imprimir / salvar em PDF</button></div>
+<header>${logo}<div><h1>Relatório de SLA — ${esc(rotulo)}</h1><p>${ms.length} medição(ões) · média do controle ${media != null ? hSla(media) : '—'} · gerado em ${esc(fdt(agoraLocal()))} · horas sem sábado e domingo, exceto o dia da assinatura</p></div></header>
+${blocos}<script>window.addEventListener('load',()=>setTimeout(()=>print(),400));<\/script><\/body><\/html>`);
+  w.document.close();
+}
+function abrirExportarSla() {
+  const todas = medsComEnvio();
+  if (!todas.length) { toast.aviso('Sem medições', 'Nenhuma medição foi enviada para assinatura ainda.'); return; }
+  const meses = [...new Set(todas.map((m) => String(m.envioAss).slice(0, 7)))].sort().reverse();
+  const empresas = [...new Set(todas.map((m) => (ct(m.contratoId) || {}).fornecedor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  let escopo = 'mes'; let mes = meses.includes(hojeISO().slice(0, 7)) ? hojeISO().slice(0, 7) : meses[0]; let empresa = empresas[0];
+  const selMes = h('select', { class: 'ctc-select' }, meses.map((x) => h('option', { value: x, selected: x === mes }, nomeMesSla(x))));
+  const selEmp = h('select', { class: 'ctc-select' }, empresas.map((x) => h('option', { value: x }, x)));
+  const area = h('div', {}); const info = h('div', {});
+  const escolhidas = () => (escopo === 'mes' ? todas.filter((m) => String(m.envioAss).slice(0, 7) === mes)
+    : escopo === 'empresa' ? todas.filter((m) => (ct(m.contratoId) || {}).fornecedor === empresa) : todas);
+  const rotulo = () => (escopo === 'mes' ? nomeMesSla(mes) : escopo === 'empresa' ? empresa : 'todas as medições');
+  const atualizar = () => {
+    area.replaceChildren(escopo === 'mes' ? campoLivre('Mês do envio para assinatura', selMes) : escopo === 'empresa' ? campoLivre('Empresa', selEmp) : textoPequeno('Todas as medições já enviadas para assinatura.'));
+    const ms = escolhidas(); const conc = ms.filter((m) => tempoTotal(m) != null).length;
+    info.replaceChildren(criarAlerta({ tipo: ms.length ? 'info' : 'warning', mensagem: ms.length ? `${ms.length} medição(ões): ${conc} concluída(s) e ${ms.length - conc} em assinatura.` : 'Nenhuma medição neste filtro.' }));
+  };
+  selMes.addEventListener('change', () => { mes = selMes.value; atualizar(); });
+  selEmp.addEventListener('change', () => { empresa = selEmp.value; atualizar(); });
+  const seg = criarSegmentado({ rotulo: 'O que exportar', valor: escopo, opcoes: [{ valor: 'mes', texto: 'SLAs do mês' }, { valor: 'todos', texto: 'Todos os SLAs' }, { valor: 'empresa', texto: 'SLA por empresa' }], onMudar: (v) => { escopo = v; atualizar(); } });
+  atualizar();
+  const exigir = (fn) => () => { const ms = escolhidas(); if (!ms.length) { toast.aviso('Nada para exportar', 'Escolha outro filtro.'); return false; } fn(ms, rotulo()); return false; };
+  criarModal({
+    titulo: 'Exportar SLA', tamanho: 'md', destruirAoFechar: true,
+    conteudo: h('div', { class: 'ctc-stack' }, seg.elemento, area, info,
+      textoPequeno('Excel: aba "Resumo por BM" e aba "Etapas" (setor, recebeu, aprovou, horas). Curvas: uma linha de metrô por BM, pronta para imprimir ou salvar em PDF.')),
+    acoes: [
+      { texto: 'Fechar', variante: 'ghost' },
+      { texto: 'Curvas (PDF)', icone: 'documento', variante: 'outline', fechar: false, onClick: exigir(abrirCurvasSla) },
+      { texto: 'Exportar Excel', icone: 'download', variante: 'primary', fechar: false, onClick: exigir(exportarSlaXlsx) },
+    ],
+  }).abrir();
+}
+const textoPequeno =(texto, tom) => h('div', { class: `ctc-text-xs ${tom ? `ctc-text-${tom}` : 'ctc-text-muted'}` }, texto);
 function botaoLink({ texto, href, variante = 'outline', titulo, novaAba = false, onClick }) {
   return h('a', {
     class: `ctc-btn ctc-btn--sm ctc-btn--${variante}`, href, title: titulo || null,
@@ -8991,7 +9187,7 @@ function blocoPendencias() {
     const resp = cur ? (ehAss(cur.k) ? `${cur.setor}${ctt.nome ? ` · ${ctt.nome}` : ''}` : `${cur.n} · Setor de medição`) : '';
     return criarPainel({
       titulo: c.fornecedor, tag: `BM ${m.numero}`,
-      acoes: [{ texto: 'Abrir', variante: 'ghost', tamanho: 'sm', onClick: () => abrirWork(m.id) }],
+      acoes: [{ texto: 'SLA', icone: 'grafico', variante: 'ghost', tamanho: 'sm', titulo: 'Curva de aprovação desta BM', onClick: () => abrirSla(m) }, { texto: 'Abrir', variante: 'ghost', tamanho: 'sm', onClick: () => abrirWork(m.id) }],
       conteudo: h('div', { class: 'ctc-stack' },
         h('div', { class: 'ctc-cluster' }, criarBadge({ texto: si.t === 'late' ? 'Atrasada' : si.t === 'ok' ? 'No prazo' : 'Aguardando', variante: VAR_SIT[si.t] }), textoPequeno(`Contrato ${numCt(c)} · ${moeda(medTotal(m))}`)),
         passos(si, cur),
@@ -10967,6 +11163,12 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
       }),
       onSair: sair,
       abasExtras: perfil === 'visualizador' ? [] : [{ id: 'rev37', texto: 'Base da Rev37', conteudo: abaImportarRev37 }],
+      ferramentasExtras: () => criarPainel({
+        titulo: 'Relatórios de SLA', icone: 'grafico',
+        conteudo: h('div', { class: 'ctc-cluster' },
+          criarBotao({ texto: 'Exportar SLA', icone: 'download', variante: 'outline', onClick: abrirExportarSla }),
+          h('span', { class: 'ctc-text-xs ctc-text-muted' }, 'Tempo de aprovação das medições: do mês, todas ou por empresa, em Excel e em curvas (PDF).')),
+      }).elemento,
       // v2.1: com o login do Portal KZ, quem esta logado ja confirma o salvamento (sem senha da base)
       confirmacao: usuarioKZ ? async () => ({ login: usuarioKZ.email, nome: usuarioKZ.nome }) : undefined,
     }),
@@ -11016,7 +11218,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           itens: [{ id: ID_MENU_CONTROLADOR, texto: 'Controlador', emoji: '🛠️' }],
         },
       ],
-      rodape: 'Controle de Medição v2.6.4 · CTC App Standard v1.9',
+      rodape: 'Controle de Medição v2.7.0 · CTC App Standard v1.9',
     },
     paginas: {
       painel: {
@@ -11079,7 +11281,7 @@ const telaEntrada = criarTelaEntrada({
   armazenamento,
   criarBaseNova,
   textoBaseInicial: 'Nenhum arquivo carregado ainda: será usada a base de demonstração com dados fictícios.',
-  rodape: 'Controle de Medição v2.6.4 — acesso pelo login do Portal KZ (ou pelos controladores da base).',
+  rodape: 'Controle de Medição v2.7.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).',
   nomeControle: NOME_CONTROLE_KZ,
   onLoginPortal: async () => { await garantirLoginKZ(); return true; },
   rotuloImportar: '1. Importar dados da obra',
