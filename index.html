@@ -5,80 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CTC App Base — Demonstração (dados fictícios)</title>
 <style id="v29-dashboard">
-/* v2.9: Dashboard gerencial (SVG próprio). Cores: marinho #1e3a5f = no prazo/consolidado, amarelo #fdb913 = em assinatura/etapa atual,
-   vermelho só para atraso ou contrato acima do valor, cinza para aguardando/previsto. */
-.db-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 14px;background:#fff;border:1px solid var(--ctc-color-border);border-radius:12px}
-.db-filtro{display:flex;align-items:center;gap:8px;font-size:12.5px}
-.db-filtro>span:first-child{font-weight:600;color:#475569;text-transform:uppercase;font-size:11px;letter-spacing:.04em}
-.db-filtro .ctc-select{min-width:150px}
-.db-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--ctc-sp-3)}
-.db-kpis .ctc-kpi{height:100%;cursor:default}
-.db-kpis .ctc-kpi__value{font-variant-numeric:tabular-nums}
-.db-kpi-alerta>.ctc-kpi{border-left:4px solid #dc2626}
-.db-kpi-alerta .ctc-kpi__value{color:#b91c1c}
-.db-linha{display:grid;gap:var(--ctc-sp-3)}
-.db-linha--2-1{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-.db-linha--1-2{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
-.db-linha--1-1{grid-template-columns:repeat(2,minmax(0,1fr))}
-.db-tempo{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:#f8fafc;font-size:12.5px;color:#475569}.db-tempo b{margin-left:auto;color:#0f172a;font-variant-numeric:tabular-nums}
-.db-dias{font-variant-numeric:tabular-nums;font-weight:600;color:#0f172a}.db-dias.is-late{color:#b91c1c}
-@media (max-width:900px){.db-linha--2-1,.db-linha--1-1,.db-linha--1-2{grid-template-columns:minmax(0,1fr)}}
-.db-funil{display:flex;flex-direction:column;gap:4px}
-.db-funil__linha{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(120px,190px) 1fr 92px;align-items:center;gap:12px;padding:7px 10px;border-radius:10px;cursor:pointer;transition:background .15s}
-.db-funil__linha:hover{background:#f1f5f9}
-.db-funil__linha.is-ativa{background:#eff6ff;box-shadow:inset 0 0 0 1px #bfdbfe}
-.db-funil__linha:focus-visible{outline:2px solid #fdb913}
-.db-funil__linha.is-vazia .db-funil__nome{color:#94a3b8}
-.db-funil__nome{font-size:13px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.db-funil__trilho{display:flex;height:14px;background:#f1f5f9;border-radius:7px;overflow:hidden}
-.db-funil__trilho span{height:100%}
-.db-funil__num{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;font-variant-numeric:tabular-nums;color:#64748b}
-.db-funil__num b{font-size:15px;color:#0f172a}.db-funil__num small{font-size:11px}
-.db-legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#475569}
-.db-legenda span,.db-legenda__btn{display:inline-flex;align-items:center;gap:6px}
-.db-legenda i{display:inline-block;width:10px;height:10px;border-radius:3px}
-.db-legenda__linha{width:18px!important;height:0!important;border-top:2px dashed #00144D;border-radius:0!important}
-.db-legenda__btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px}
-.db-legenda__btn:hover{background:#f1f5f9}.db-legenda__btn.is-ativa{background:#eff6ff;box-shadow:inset 0 0 0 1px #bfdbfe}
-.db-sit{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}
-.db-rosca{width:150px;height:150px;flex:0 0 auto}
-.db-rosca__arco{cursor:pointer;transition:stroke-width .15s}
-.db-rosca__num{font-size:28px;font-weight:700;fill:#0f172a;font-variant-numeric:tabular-nums}
-.db-rosca__rot{font-size:11px;fill:#64748b}
-.db-sitlista{display:flex;flex-direction:column;gap:2px;min-width:170px;flex:1}
-.db-sitlista__item{all:unset;cursor:pointer;display:grid;grid-template-columns:10px 1fr auto auto;gap:8px;align-items:baseline;padding:6px 8px;border-radius:8px;font-size:13px}
-.db-sitlista__item:hover{background:#f1f5f9}.db-sitlista__item.is-ativa{background:#eff6ff;box-shadow:inset 0 0 0 1px #bfdbfe}
-.db-sitlista__item i{width:10px;height:10px;border-radius:3px;align-self:center}
-.db-sitlista__item b{font-variant-numeric:tabular-nums}.db-sitlista__item small{color:#64748b;font-size:11px;font-variant-numeric:tabular-nums}
-.db-trilho{display:flex;gap:3px;min-width:110px}
-.db-trilho span{flex:1;height:7px;border-radius:4px}
-.db-vazio{display:flex;align-items:center;gap:8px;padding:18px;color:#64748b;font-size:13px;justify-content:center}
-.db-grafico{overflow-x:auto}
-.db-grafico svg{display:block;min-width:100%}
-.db-eixo{font-size:11px;fill:#64748b;font-variant-numeric:tabular-nums}
-.db-eixo--hoje{fill:#0f172a;font-weight:700}
-.db-col-alvo{cursor:default}.db-col:hover rect:not(.db-col-alvo){filter:brightness(1.08)}
-.db-col:hover .db-col-alvo{fill:rgba(30,58,95,.05)}
-.db-stnum{display:flex;align-items:baseline;gap:6px}.db-stnum b{font-size:28px;color:#0f172a}.db-stnum span{color:#64748b;font-size:13px}
-.db-stbar{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px}
-.db-stbar__seg{all:unset;cursor:pointer;height:100%;min-width:8px}
-.db-stbar__seg.is-ativa{box-shadow:inset 0 0 0 2px #0f172a}
-.db-bullets{display:flex;flex-direction:column;gap:2px}
-.db-bullet{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(110px,200px) 1fr 58px;gap:12px;align-items:center;padding:6px 8px;border-radius:8px}
-.db-bullet:hover{background:#f1f5f9}
-.db-bullet__nome{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.db-bullet__trilho{position:relative;height:16px}
-.db-bullet__contr{position:absolute;left:0;top:2px;height:12px;background:#e2e8f0;border-radius:3px}
-.db-bullet__lim{position:absolute;top:-3px;width:2px;height:18px;background:#64748b;border-radius:1px}
-.db-bullet__med{position:absolute;left:0;top:5px;height:6px;border-radius:3px}
-.db-bullet__num{text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums;color:#0f172a;font-weight:600}
+/* v2.10: Dashboard "linha do tempo de cada boletim" (Modelo C escolhido pelo usuário).
+   verde = assinado, amarelo = com a pessoa agora, vermelho = atrasado, cinza = ainda não chegou; verde-escuro = medições recebidas. */
+.db-ks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--ctc-sp-3)}
+.db-k{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--ctc-color-border);border-left:5px solid var(--cor);border-radius:14px;transition:background .15s,box-shadow .15s}
+.db-k.is-clicavel{cursor:pointer}.db-k.is-clicavel:hover{background:var(--fundo)}
+.db-k.is-ativa{background:var(--fundo);box-shadow:0 0 0 2px var(--cor)}
+.db-k:focus-visible{outline:2px solid #fdb913}
+.db-k.is-vazia{opacity:.6}
+.db-k__ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--fundo);color:var(--cor);flex:0 0 auto}
+.db-k__txt{display:flex;flex-direction:column;min-width:0}
+.db-k__txt b{font-size:30px;line-height:1;color:#0f172a;font-variant-numeric:tabular-nums}
+.db-k__txt span{font-size:12.5px;color:#64748b;margin-top:3px}
+.db-k__txt em{font-style:normal;font-size:14px;font-weight:600;color:#0f172a;font-variant-numeric:tabular-nums;margin-top:2px}
+.db-tl{background:#fff;border:1px solid var(--ctc-color-border);border-radius:14px;overflow:hidden}
+.db-tl__rolagem{overflow-x:auto}
+.db-tl__th,.db-tl__tr{display:grid;align-items:center;min-width:900px}
+.db-tl__th{background:#f8fafc;font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-bottom:1px solid #e2e8f0}
+.db-tl__col{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.db-tl__direita{text-align:right}
+.db-tl__grupo{display:flex;align-items:center;gap:8px;padding:8px 14px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;min-width:900px}
+.db-tl__grupo em{margin-left:auto;font-style:normal;text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+.db-tl__grupo.is-rec{background:#ecfdf5;color:#047857;border-top:1px solid #d1fae5}
+.db-tl__grupo.is-ass{background:#fffbeb;color:#92400e;border-top:1px solid #fde68a}
+.db-tl__tr{all:unset;box-sizing:border-box;display:grid;align-items:center;min-width:900px;width:100%;padding:10px 14px;border-top:1px solid #f1f5f9;cursor:pointer;font-size:12.5px}
+.db-tl__tr:hover{background:#f8fafc}.db-tl__tr:focus-visible{outline:2px solid #fdb913;outline-offset:-2px}
+.db-tl__forn{display:flex;flex-direction:column;min-width:0;padding-right:8px}
+.db-tl__forn b{font-size:13px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-tl__forn small{font-size:11px;color:#64748b}
+.db-tl__val{font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.db-tl__dias{text-align:right;font-weight:700;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.db-tl__dias.is-late{color:#b91c1c}
+.db-et{position:relative;display:flex;justify-content:center;align-items:center;height:34px}
+.db-et::before{content:"";position:absolute;left:-50%;right:50%;top:50%;height:3px;margin-top:-1.5px;background:#e2e8f0;z-index:0}
+.db-et.is-linha::before{background:#16a34a}
+.db-tl__val+.db-et::before{display:none}
+.db-et span{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;background:#fff;border:2px solid #e2e8f0;color:#94a3b8}
+.db-et.is-s span{background:#16a34a;border-color:#16a34a;color:#fff}
+.db-et.is-a span{width:32px;height:32px;background:#fdb913;border-color:#fdb913;color:#1e3a5f;box-shadow:0 0 0 4px rgba(253,185,19,.25)}
+.db-et.is-r span{width:32px;height:32px;background:#dc2626;border-color:#dc2626;color:#fff;box-shadow:0 0 0 4px rgba(220,38,38,.2)}
+.db-et.is-fora::before{background:#f1f5f9}
+.db-et.is-fora span{border:0;background:transparent;color:#cbd5e1;width:auto}
+.db-tl__leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:12px;color:#475569}
+.db-tl__leg span{display:inline-flex;align-items:center;gap:6px}.db-tl__leg i{width:10px;height:10px;border-radius:50%}
+.db-vazio{display:flex;flex-direction:column;align-items:center;gap:6px;padding:48px 18px;color:#64748b;font-size:13px;background:#fff;border:1px solid var(--ctc-color-border);border-radius:16px}
+.db-vazio b{color:#0f172a;font-size:16px}.db-vazio svg{color:#16a34a}
+@media (max-width:900px){.db-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.db-k{padding:10px 12px}.db-k__ic{display:none}.db-k__txt b{font-size:24px}}
 .db-tip{position:fixed;z-index:3000;pointer-events:none;max-width:300px;background:#0f172a;color:#e2e8f0;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.45;box-shadow:0 10px 30px rgba(15,23,42,.35);opacity:0;transition:opacity .12s}
 .db-tip.on{opacity:1}
 .db-tip__tit{font-weight:700;color:#fff;margin-bottom:4px}
 .db-tip__txt{color:#94a3b8;margin-top:4px;white-space:pre-line}
 .db-tip__linha{display:flex;align-items:center;gap:8px}.db-tip__linha span{flex:1}.db-tip__linha b{color:#fff;font-variant-numeric:tabular-nums}
 .db-tip__linha i{width:8px;height:8px;border-radius:2px}
-@media (prefers-reduced-motion:reduce){.db-tip,.db-rosca__arco{transition:none}}
+@media (prefers-reduced-motion:reduce){.db-k{transition:none}}
 </style>
 <style id="v28-privacidade">
 /* v2.8: Aviso de Privacidade / Termos de Uso - mesmo modelo do Controle de Custos (Rev80) */
@@ -6856,7 +6835,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.9.1  (v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.10.0  (v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -7666,39 +7645,21 @@ function paginaPainel() {
 }
 
 /* =============================================================================
-   03b. PAGINA: DASHBOARD (v2.9) — visão gerencial
-   Pergunta da tela: "as medições estão andando e os contratos estão saudáveis?"
-   Blocos: KPIs · onde as medições em aprovação estão paradas (por etapa) · situação das medições ·
-   fila de aprovação · medições por mês (consolidado, em assinatura e previsto) · contratos e status.
-   Filtros: período (mês de referência da medição, o mesmo da Previsão), contrato e situação.
-   Gráficos em SVG próprio (sem biblioteca); explicações ficam nos balões ao passar o mouse.
+   03b. PAGINA: DASHBOARD (v2.10) — medições em andamento
+   Pergunta da tela: "quantas medições estão em andamento, em que situação e quanto valem?"
+   Em andamento = medição ainda sem todas as assinaturas. Situação: atrasada (passou do SLA),
+   no prazo, aguardando (sem envio ou esperando a etapa anterior).
+   Clique numa situação para filtrar; clique numa medição para abrir.
    ========================================================================== */
-const dbFiltro = { de: '', ate: '', contrato: '', sit: '', etapa: '', ctStatus: '' };
-let dbVerTodosCt = false;
-const DB_COR = { late: '#dc2626', ok: '#1e3a5f', wait: '#94a3b8', done: '#16a34a' };
-const DB_TXT_SIT = { late: 'Atrasadas', ok: 'No prazo', wait: 'Aguardando', done: 'Concluídas' };
-const DB_CT = {
-  estourado: { txt: 'Acima do contrato', cor: '#dc2626', variante: 'danger' },
-  aditivo: { txt: `Acima de ${LIM_ADITIVO}%`, cor: '#f59e0b', variante: 'warning' },
-  concluido: { txt: 'Medido 100%', cor: '#16a34a', variante: 'success' },
-  emdia: { txt: 'Em execução', cor: '#1e3a5f', variante: 'info' },
-  semmed: { txt: 'Sem medição', cor: '#cbd5e1', variante: 'neutral' },
-};
-const SVG_NS = 'http://www.w3.org/2000/svg';
-function svg(tag, attrs = {}, ...filhos) {
-  const el = document.createElementNS(SVG_NS, tag);
-  Object.entries(attrs).forEach(([k, v]) => { if (v != null && v !== false) el.setAttribute(k, String(v)); });
-  filhos.flat().forEach((f) => { if (f != null) el.append(f); });
-  return el;
-}
-/* balão escuro único (valor ao passar o mouse); conteúdo montado com h(), nunca HTML solto */
+const dbFiltro = { sit: '' }; // '', 'rec', 'ass' ou 'late'
+/* balão escuro único (detalhe ao passar o mouse); conteúdo montado com h(), nunca HTML solto */
 let dbBalao = null;
 function dbTip(el, linhas) {
   const mostrar = (e) => {
     if (!dbBalao) { dbBalao = h('div', { class: 'db-tip', role: 'tooltip' }); document.body.appendChild(dbBalao); }
     const ls = typeof linhas === 'function' ? linhas() : linhas;
     dbBalao.replaceChildren(...ls.map((l, i) => (Array.isArray(l)
-      ? h('div', { class: 'db-tip__linha' }, l[2] ? h('i', { style: { background: l[2] } }) : null, h('span', {}, l[0]), h('b', {}, l[1]))
+      ? h('div', { class: 'db-tip__linha' }, h('span', {}, l[0]), h('b', {}, l[1]))
       : h('div', { class: i === 0 ? 'db-tip__tit' : 'db-tip__txt' }, l))));
     dbBalao.classList.add('on');
     mover(e);
@@ -7716,8 +7677,7 @@ function dbTip(el, linhas) {
   el.addEventListener('mouseleave', () => dbBalao && dbBalao.classList.remove('on'));
   return el;
 }
-const dbEsconderTip = () => dbBalao && dbBalao.classList.remove('on');
-/* valores compactos para eixos e cartões (trunca, nunca arredonda para cima) */
+/* valores compactos (trunca, nunca arredonda para cima) */
 function moedaCurta(v) {
   const a = Math.abs(v); const s = v < 0 ? '-' : '';
   const corta = (x) => (Math.floor(x * 10) / 10).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
@@ -7725,264 +7685,111 @@ function moedaCurta(v) {
   if (a >= 1e3) return `${s}R$ ${corta(a / 1e3)} mil`;
   return `${s}R$ ${Math.floor(a)}`;
 }
-const dbRedesenhar = () => { dbEsconderTip(); if (app) app.navegar('dashboard'); };
-const noPeriodo = (mes) => (!dbFiltro.de || (mes && mes >= dbFiltro.de)) && (!dbFiltro.ate || (mes && mes <= dbFiltro.ate));
-function statusContrato(c) {
-  const r = ctResumo(c); const pp = r.contratado ? (r.medido / r.contratado) * 100 : 0;
-  if (!ordemMed(c.id).length) return 'semmed';
-  if (pp > 100.01 || r.saldo < -0.009) return 'estourado';
-  if (pp >= 99.99) return 'concluido';
-  if (pp >= LIM_ADITIVO) return 'aditivo';
-  return 'emdia';
-}
-/* trilho das etapas da medição: concluídas verde, atual amarela (vermelha se atrasada), pendentes cinza */
-function dbTrilho(m) {
-  const { si, cur } = estado(m);
-  return h('div', { class: 'db-trilho' }, si.E.map((e) => {
-    const cor = e.data ? '#16a34a' : (cur && e.k === cur.k ? (e.atraso > 0 ? '#dc2626' : '#fdb913') : '#e2e8f0');
-    return dbTip(h('span', { style: { background: cor } }), () => [e.n, e.data ? `assinado em ${fdt(e.data)}` : (cur && e.k === cur.k ? tempoTxt(e) : 'pendente')]);
-  }));
-}
+const dbRedesenhar = () => { if (dbBalao) dbBalao.classList.remove('on'); if (app) app.navegar('dashboard'); };
 function diasParada(m, cur) {
   if (!cur) return null;
   const desde = (cur.ref || (cur.k === 'envioAss' ? (m.fim || m.data || m.ini) : '') || '').slice(0, 10);
   return desde ? diasEntre(desde, hojeISO()) : null;
 }
+/* Modelo C: uma linha por boletim com todas as etapas em bolinhas.
+   verde = assinado · amarelo = com a pessoa agora (iniciais dela) · vermelho = atrasado · cinza = ainda não chegou.
+   "Medições recebidas" = lançadas e ainda não enviadas para assinatura. */
+const iniciais = (nome) => {
+  const p = String(nome || '').trim().split(/\s+/).filter((x) => x.length > 2 || /^[A-ZÀ-Ú]/.test(x));
+  if (!p.length) return '?';
+  return ((p[0][0] || '') + (p.length > 1 ? p[p.length - 1][0] : (p[0][1] || ''))).toUpperCase();
+};
+function dbColunas(itens) {
+  const cols = ['envioAss'];
+  itens.forEach((x) => {
+    let ant = 'envioAss';
+    ordemDe(x.m).filter((o) => o.on).forEach(({ k }) => {
+      if (!cols.includes(k)) cols.splice(cols.indexOf(ant) + 1, 0, k);
+      ant = k;
+    });
+  });
+  return cols;
+}
+function mesConclusao(m, E) {
+  const ds = E.map((e) => (e.data || '').slice(0, 10)).filter(Boolean).sort();
+  return ds.length ? ds[ds.length - 1].slice(0, 7) : '';
+}
 
 function paginaDashboard() {
-  if (!S.contratos.length) {
-    return [alertaFicticio(), criarAlerta({ tipo: 'info', titulo: 'Nenhum contrato cadastrado', mensagem: 'Cadastre contratos e medições para ver o dashboard.', acoes: [{ texto: 'Ir para Contrato', onClick: () => app.navegar('contrato') }] })];
-  }
   const F = dbFiltro;
-  const contratos = S.contratos.filter((c) => !F.contrato || c.id === F.contrato);
-  const idsCt = new Set(contratos.map((c) => c.id));
-  const medsEscopo = S.medicoes.filter((m) => idsCt.has(m.contratoId));
-  const info = medsEscopo.map((m) => { const { si, cur } = estado(m); return { m, c: ct(m.contratoId), si, cur, v: medTotal(m), mes: mesMed(m) }; });
-  const noFiltro = info.filter((x) => noPeriodo(x.mes) && (!F.sit || x.si.t === F.sit));
-  const pend = noFiltro.filter((x) => x.si.t !== 'done');
+  const todas = S.medicoes.map((m) => { const { si, cur } = estado(m); return { m, c: ct(m.contratoId), si, cur, v: medTotal(m) }; });
+  const andamento = todas.filter((x) => x.si.t !== 'done');
+  const recebidas = andamento.filter((x) => !x.m.envioAss);
+  const emAss = andamento.filter((x) => x.m.envioAss);
+  const atrasadas = andamento.filter((x) => x.si.t === 'late');
+  const mesAtual = hojeISO().slice(0, 7);
+  const concluidas = todas.filter((x) => x.si.t === 'done' && mesConclusao(x.m, x.si.E) === mesAtual);
   const soma = (xs) => r2(xs.reduce((s, x) => s + x.v, 0));
-  const temPeriodo = Boolean(F.de || F.ate);
 
-  /* ---------- filtros ---------- */
-  const mesesTodos = [...new Set([
-    ...info.map((x) => x.mes),
-    ...construirLinhasPrev().todas.flatMap((l) => l.meds.map((x) => x.comp)),
-  ])].filter(Boolean).sort();
-  const optMes = mesesTodos.map((mes) => ({ valor: mes, texto: mesTxt(mes) }));
-  const algumFiltro = F.de || F.ate || F.contrato || F.sit || F.etapa || F.ctStatus;
-  const barra = h('div', { class: 'db-filtros' },
-    h('div', { class: 'db-filtro' }, h('span', {}, 'Período'),
-      criarSelectSimples({ opcoes: optMes, valor: F.de, todos: 'desde o início', rotulo: null, onMudar: (v) => { F.de = v; if (F.ate && v && F.ate < v) F.ate = v; dbRedesenhar(); } }),
-      h('span', { class: 'ctc-text-muted' }, 'a'),
-      criarSelectSimples({ opcoes: optMes, valor: F.ate, todos: 'até hoje e previsão', rotulo: null, onMudar: (v) => { F.ate = v; if (F.de && v && F.de > v) F.de = v; dbRedesenhar(); } })),
-    h('div', { class: 'db-filtro' }, h('span', {}, 'Contrato'),
-      criarSelectSimples({ opcoes: S.contratos.map((c) => ({ valor: c.id, texto: `${numCt(c)} · ${c.fornecedor}` })), valor: F.contrato, todos: 'todos', rotulo: null, onMudar: (v) => { F.contrato = v; dbRedesenhar(); } })),
-    h('div', { class: 'db-filtro' }, h('span', {}, 'Situação'),
-      criarSegmentado({
-        opcoes: [{ valor: '', texto: 'Todas' }, ...['late', 'ok', 'wait', 'done'].map((t) => ({ valor: t, texto: DB_TXT_SIT[t] }))],
-        valor: F.sit, rotulo: 'Situação das medições', onMudar: (v) => { F.sit = v; dbRedesenhar(); },
-      }).elemento),
-    algumFiltro ? criarBotao({ texto: 'Limpar filtros', icone: 'fechar', variante: 'ghost', tamanho: 'sm', onClick: () => { Object.keys(F).forEach((k) => { F[k] = ''; }); dbRedesenhar(); } }) : null);
+  const kpi = (id, n, rotulo, xs, cor, fundo, icone, clicavel = true) => h(clicavel ? 'button' : 'div', {
+    type: clicavel ? 'button' : undefined,
+    class: classes('db-k', clicavel && 'is-clicavel', F.sit === id && 'is-ativa', !xs.length && 'is-vazia'),
+    style: { '--cor': cor, '--fundo': fundo },
+    onClick: clicavel ? () => { F.sit = F.sit === id ? '' : id; dbRedesenhar(); } : undefined,
+  },
+  h('span', { class: 'db-k__ic' }, criarIcone(icone, 20)),
+  h('span', { class: 'db-k__txt' }, h('b', {}, String(n)), h('span', {}, rotulo), h('em', {}, xs.length ? moeda(soma(xs)) : '—')));
 
-  /* ---------- KPIs ---------- */
-  const T = contratos.reduce((a, c) => { const r = ctResumo(c); a.c += r.contratado; a.m += r.medido; a.ad += r.ad || 0; return a; }, { c: 0, m: 0, ad: 0 });
-  const medidoPer = soma(noFiltro);
-  const pMed = T.c ? (medidoPer / T.c) * 100 : 0;
-  const late = pend.filter((x) => x.si.t === 'late');
-  const pior = [...late].sort((a, b) => urg({ cur: b.cur }) - urg({ cur: a.cur }))[0];
-  const concl = noFiltro.filter((x) => x.si.t === 'done');
-  const tempos = concl.map((x) => tempoTotal(x.m)).filter((t) => t != null);
-  const tMedio = tempos.length ? tempos.reduce((s, t) => s + t, 0) / tempos.length : null;
-  const kpi = (o) => criarKpi(o).elemento;
-  const kpis = h('div', { class: 'db-kpis' },
-    dbTip(kpi({ rotulo: temPeriodo ? 'Medido no período' : 'Medido', icone: 'grafico', valor: moedaCurta(medidoPer), sub: `${pct(pMed)} de ${moedaCurta(T.c)}`, progresso: { percentual: Math.min(pMed, 100), variante: pMed > 100.01 ? 'danger' : undefined } }),
-      ['Medido', ['Medido', moeda(medidoPer)], ['Contratado atual', moeda(T.c)], ['Aditivos', moeda(T.ad)], ['Medições', String(noFiltro.length)]]),
-    dbTip(kpi({ rotulo: 'Saldo a medir', icone: 'calendario', valor: moedaCurta(T.c - T.m), sub: `${contratos.length} contratos`, destaque: T.c - T.m < -0.009 ? 'negative' : undefined }),
-      ['Saldo a medir', ['Valor', moeda(T.c - T.m)], ['Do contratado', pct(T.c ? Math.max(0, 100 - (T.m / T.c) * 100) : 0)], 'Contratado atual menos tudo o que já foi medido.']),
-    dbTip(kpi({ rotulo: 'Em aprovação', icone: 'documento', valor: moedaCurta(soma(pend)), sub: `${pend.length} BM` }),
-      ['Em aprovação', ['Valor parado', moeda(soma(pend))], ['No prazo', String(pend.filter((x) => x.si.t === 'ok').length)], ['Aguardando', String(pend.filter((x) => x.si.t === 'wait').length)], ['Atrasadas', String(late.length)]]),
-    dbTip(h('div', { class: late.length ? 'db-kpi-alerta' : '' }, kpi({ rotulo: 'Atrasadas', icone: 'alerta', valor: String(late.length), sub: late.length ? moedaCurta(soma(late)) : 'tudo no prazo' })),
-      ['Atrasadas', ['Valor', moeda(soma(late))], ...(pior ? [['Pior', `${pior.cur.setor || pior.cur.n} · ${pior.cur.atrasoTxt}`]] : []), `SLA de ${SLA_MIN} h por assinatura.`]));
+  const kpis = h('div', { class: 'db-ks' },
+    kpi('rec', recebidas.length, recebidas.length === 1 ? 'medição recebida' : 'medições recebidas', recebidas, '#047857', '#ecfdf5', 'download'),
+    kpi('ass', emAss.length, 'em assinatura', emAss, '#1e3a5f', '#eff6ff', 'editar'),
+    kpi('late', atrasadas.length, atrasadas.length === 1 ? 'atrasada' : 'atrasadas', atrasadas, '#dc2626', '#fef2f2', 'alerta'),
+    kpi('done', concluidas.length, 'concluídas no mês', concluidas, '#16a34a', '#f0fdf4', 'sucesso', false));
 
-  /* ---------- onde as medições em aprovação estão (por etapa) ---------- */
-  const ordemEtapas = [['envioAss', 'Envio p/ assinatura'], ...ASSIN().map(([k, n]) => [k, n])];
-  const porEtapa = ordemEtapas.map(([k, n]) => {
-    const xs = pend.filter((x) => x.cur && x.cur.k === k);
-    return { k, n, xs, late: xs.filter((x) => x.si.t === 'late'), ok: xs.filter((x) => x.si.t === 'ok'), wait: xs.filter((x) => x.si.t === 'wait'), v: soma(xs) };
-  });
-  const maxEt = Math.max(1, ...porEtapa.map((e) => e.xs.length));
-  const etapasComMed = porEtapa.filter((e) => e.xs.length);
-  const funil = !etapasComMed.length ? h('div', { class: 'db-vazio' }, criarIcone('sucesso', 20), 'Nenhuma medição em aprovação.') : h('div', { class: 'db-funil' }, etapasComMed.map((e) => {
-    const ativo = F.etapa === e.k;
-    const linha = h('button', {
-      type: 'button', class: classes('db-funil__linha', ativo && 'is-ativa', !e.xs.length && 'is-vazia'),
-      onClick: () => { F.etapa = ativo ? '' : e.k; dbRedesenhar(); },
-    },
-    h('span', { class: 'db-funil__nome' }, e.n),
-    h('span', { class: 'db-funil__trilho' }, ...['late', 'ok', 'wait'].map((t) => (e[t].length
-      ? h('span', { style: { width: `${(e[t].length / maxEt) * 100}%`, background: DB_COR[t] } }) : null))),
-    h('span', { class: 'db-funil__num' }, e.xs.length ? h('b', {}, String(e.xs.length)) : '—', e.xs.length ? h('small', {}, moedaCurta(e.v)) : null));
-    return dbTip(linha, () => [e.n,
-      ['Atrasadas', String(e.late.length), DB_COR.late], ['No prazo', String(e.ok.length), DB_COR.ok], ['Aguardando', String(e.wait.length), DB_COR.wait],
-      ['Valor parado', moeda(e.v)],
-      ...(e.xs.length ? [e.xs.slice(0, 6).map((x) => `${x.c ? x.c.fornecedor : ''} · BM ${x.m.numero}`).join('\n')] : []),
-      'Clique para ver só esta etapa na fila.']);
-  }));
-  const legendaSit = (ts) => h('div', { class: 'db-legenda' }, ts.map((t) => h('span', {}, h('i', { style: { background: DB_COR[t] } }), DB_TXT_SIT[t])));
-
-  /* ---------- situação das medições (rosca) ---------- */
-  const baseSit = info.filter((x) => noPeriodo(x.mes));
-  const cont = ['late', 'ok', 'wait', 'done'].map((t) => ({ t, xs: baseSit.filter((x) => x.si.t === t) }));
-  const totalSit = baseSit.length || 1;
-  const R = 54; const C = 2 * Math.PI * R; let acc = 0;
-  const rosca = svg('svg', { viewBox: '0 0 140 140', class: 'db-rosca', role: 'img', 'aria-label': 'Situação das medições' },
-    svg('circle', { cx: 70, cy: 70, r: R, fill: 'none', stroke: '#eef2f7', 'stroke-width': 18 }),
-    ...cont.filter((s) => s.xs.length).map((s) => {
-      const len = (s.xs.length / totalSit) * C;
-      const arco = svg('circle', {
-        cx: 70, cy: 70, r: R, fill: 'none', stroke: DB_COR[s.t], 'stroke-width': F.sit === s.t ? 22 : 18,
-        'stroke-dasharray': `${Math.max(0, len - 1.5)} ${C}`, 'stroke-dashoffset': -acc, transform: 'rotate(-90 70 70)', class: 'db-rosca__arco',
-      });
-      acc += len;
-      arco.addEventListener('click', () => { F.sit = F.sit === s.t ? '' : s.t; dbRedesenhar(); });
-      return dbTip(arco, [DB_TXT_SIT[s.t], ['Medições', String(s.xs.length)], ['Valor', moeda(soma(s.xs))], ['Participação', pct((s.xs.length / totalSit) * 100)]]);
-    }),
-    svg('text', { x: 70, y: 68, 'text-anchor': 'middle', class: 'db-rosca__num' }, String(baseSit.length)),
-    svg('text', { x: 70, y: 86, 'text-anchor': 'middle', class: 'db-rosca__rot' }, 'medições'));
-  const tempoMedioEl = tMedio != null ? dbTip(h('div', { class: 'db-tempo' }, criarIcone('calendario', 14), h('span', {}, 'Aprovação em média'), h('b', {}, fdur(tMedio))), ['Tempo médio de aprovação', ['Concluídas', String(concl.length)], 'Do envio para assinatura até a última assinatura.']) : null;
-  const listaSit = h('div', { class: 'db-sitlista' }, cont.map((s) => h('button', {
-    type: 'button', class: classes('db-sitlista__item', F.sit === s.t && 'is-ativa'),
-    onClick: () => { F.sit = F.sit === s.t ? '' : s.t; dbRedesenhar(); },
-  }, h('i', { style: { background: DB_COR[s.t] } }), h('span', {}, DB_TXT_SIT[s.t]), h('b', {}, String(s.xs.length)), h('small', {}, moedaCurta(soma(s.xs))))));
-
-  /* ---------- fila de aprovação ---------- */
-  const fila = pend.filter((x) => !F.etapa || (x.cur && x.cur.k === F.etapa))
-    .sort((a, b) => urg(b) - urg(a))
-    .map((x) => {
-      const resp = x.cur ? contato(x.m, x.cur.k) : null;
-      return {
-        x, forn: x.c ? x.c.fornecedor : '—', ctNum: x.c ? numCt(x.c) : '', bm: x.m.numero, v: x.v,
-        etapa: x.cur ? (x.cur.k === 'envioAss' ? 'Envio p/ assinatura' : x.cur.setor) : '—',
-        resp: resp ? resp.nome || '—' : '—', dias: diasParada(x.m, x.cur),
-      };
-    });
-  const etapaNome = F.etapa ? (ordemEtapas.find(([k]) => k === F.etapa) || [])[1] : '';
-  const tabelaFila = fila.length ? criarTabela({
-    dados: fila, compacta: true, altura: 'auto', porPagina: 5,
-    onLinhaClick: (l) => abrirWork(l.x.m.id),
-    linhaVariante: (l) => (l.x.si.t === 'late' ? 'danger' : null),
-    colunas: [
-      { campo: 'forn', titulo: 'Fornecedor', render: (v, l) => h('div', {}, h('b', {}, v), h('div', { class: 'ctc-text-xs ctc-text-muted' }, `Contrato ${l.ctNum} · BM ${l.bm}`)) },
-      { campo: 'v', titulo: 'Valor', tipo: 'moeda', total: 'soma' },
-      { campo: 'etapa', titulo: 'Parada em', render: (v, l) => h('div', {}, h('div', {}, v), h('div', { class: 'ctc-text-xs ctc-text-muted' }, l.resp)) },
-      { campo: 'dias', titulo: 'Há', tipo: 'numero', render: (v, l) => (v == null ? '—' : h('span', { class: classes('db-dias', l.x.si.t === 'late' && 'is-late') }, `${v} d`)) },
-      { campo: 'trilho', titulo: 'Etapas', ordenavel: false, render: (_, l) => dbTrilho(l.x.m) },
-    ],
-  }).elemento : h('div', { class: 'db-vazio' }, criarIcone('sucesso', 20), F.etapa ? `Nenhuma medição parada em ${etapaNome}.` : 'Nenhuma medição em aprovação neste filtro.');
-
-  /* ---------- medições por mês (consolidado, em assinatura, previsto) ---------- */
-  const { todas } = construirLinhasPrev();
-  const linhasFin = todas.filter((l) => (F.contrato ? l.origem === 'controle' && l.c.id === F.contrato : true));
-  const passaSit = (m) => !F.sit || situacao(m).t === F.sit;
-  const porMes = {};
-  const add = (mes, k, v) => { if (!mes || !noPeriodo(mes)) return; porMes[mes] = porMes[mes] || { concl: 0, ass: 0, prev: 0 }; porMes[mes][k] += v; };
-  linhasFin.forEach((l) => {
-    l.concl.filter(passaSit).forEach((m) => add(mesMed(m), 'concl', medTotal(m)));
-    l.atuais.filter(passaSit).forEach((m) => add(mesMed(m), 'ass', medTotal(m)));
-    if (!F.sit) l.meds.forEach((m) => add(m.comp, 'prev', num(m.valor)));
-  });
-  const mesHoje = hojeISO().slice(0, 7);
-  const janelaIni = temPeriodo ? '' : somaMes(mesHoje, -5); const janelaFim = temPeriodo ? '' : somaMes(mesHoje, 6);
-  const meses = Object.keys(porMes).sort().filter((mes) => (!janelaIni || mes >= janelaIni) && (!janelaFim || mes <= janelaFim));
-  let grafico;
-  if (!meses.length) grafico = h('div', { class: 'db-vazio' }, criarIcone('info', 20), 'Sem medições nem previsão no filtro escolhido.');
-  else {
-    const W = Math.max(560, meses.length * 52 + 70); const H = 210; const L = 62; const B = 26; const TOP = 14;
-    const tot = (o) => o.concl + o.ass + o.prev;
-    let acum = 0; const acumulado = meses.map((mes) => { acum += tot(porMes[mes]); return acum; });
-    const maxV = Math.max(1, ...meses.map((mes) => tot(porMes[mes])));
-    const maxL = Math.max(1, acum);
-    const passo = (W - L - 12) / meses.length; const bw = Math.min(34, passo * 0.62);
-    const y = (v) => TOP + (H - TOP - B) * (1 - v / maxV);
-    const yL = (v) => TOP + (H - TOP - B) * (1 - v / maxL);
-    const grade = [0, 0.25, 0.5, 0.75, 1].map((f) => svg('g', {},
-      svg('line', { x1: L, x2: W - 8, y1: y(maxV * f), y2: y(maxV * f), stroke: '#e2e8f0' }),
-      svg('text', { x: L - 8, y: y(maxV * f) + 4, 'text-anchor': 'end', class: 'db-eixo' }, moedaCurta(maxV * f).replace('R$ ', ''))));
-    const colunas = meses.map((mes, i) => {
-      const o = porMes[mes]; const x = L + i * passo + (passo - bw) / 2;
-      let topo = y(0); const partes = [];
-      [['concl', '#1e3a5f'], ['ass', '#fdb913'], ['prev', '#cbd5e1']].forEach(([k, cor]) => {
-        if (!o[k]) return; const hgt = y(0) - y(o[k]); topo -= hgt;
-        partes.push(svg('rect', { x, y: topo, width: bw, height: Math.max(1, hgt), fill: cor, rx: 2, ...(k === 'prev' ? { stroke: '#94a3b8', 'stroke-dasharray': '3 2' } : {}) }));
-      });
-      const alvo = svg('rect', { x: L + i * passo, y: TOP, width: passo, height: H - TOP - B, fill: 'transparent', class: 'db-col-alvo' });
-      dbTip(alvo, [mesTxt(mes) + (mes === mesHoje ? ' · mês atual' : mes > mesHoje ? ' · futuro' : ''),
-        ['Consolidado', moeda(o.concl), '#1e3a5f'], ['Em assinatura', moeda(o.ass), '#fdb913'], ['Previsto a medir', moeda(o.prev), '#cbd5e1'],
-        ['Total do mês', moeda(tot(o))], ['Acumulado', moeda(acumulado[i])]]);
-      return svg('g', { class: 'db-col' }, ...partes,
-        svg('text', { x: L + i * passo + passo / 2, y: H - 8, 'text-anchor': 'middle', class: mes === mesHoje ? 'db-eixo db-eixo--hoje' : 'db-eixo' }, mesTxt(mes)),
-        alvo);
-    });
-    const pts = meses.map((_, i) => `${L + i * passo + passo / 2},${yL(acumulado[i])}`).join(' ');
-    const iHoje = meses.findIndex((mes) => mes > mesHoje);
-    grafico = h('div', { class: 'db-grafico' }, svg('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Medições por mês' },
-      ...grade,
-      iHoje > 0 ? svg('rect', { x: L + iHoje * passo, y: TOP, width: W - 8 - (L + iHoje * passo), height: H - TOP - B, fill: '#f8fafc' }) : null,
-      ...colunas,
-      svg('polyline', { points: pts, fill: 'none', stroke: '#00144D', 'stroke-width': 1.5, 'stroke-dasharray': '5 4', 'pointer-events': 'none' }),
-      ...meses.map((_, i) => svg('circle', { cx: L + i * passo + passo / 2, cy: yL(acumulado[i]), r: 2.5, fill: '#00144D', 'pointer-events': 'none' }))));
+  if (!andamento.length) {
+    return [alertaFicticio(), kpis, h('div', { class: 'db-vazio' }, criarIcone('sucesso', 28), h('b', {}, 'Nenhuma medição em andamento'), h('span', {}, 'Todas as medições lançadas já têm todas as assinaturas.'))];
   }
-  const legFin = h('div', { class: 'db-legenda' },
-    h('span', {}, h('i', { style: { background: '#1e3a5f' } }), 'Consolidado'),
-    h('span', {}, h('i', { style: { background: '#fdb913' } }), 'Em assinatura'),
-    h('span', {}, h('i', { style: { background: '#cbd5e1', outline: '1px dashed #94a3b8' } }), 'Previsto a medir'),
-    h('span', {}, h('i', { class: 'db-legenda__linha' }), 'Acumulado'));
 
-  /* ---------- contratos e status ---------- */
-  const cts = contratos.map((c) => {
-    const r = ctResumo(c); const pp = r.contratado ? (r.medido / r.contratado) * 100 : 0;
-    const ms = ordemMed(c.id); const um = ms[ms.length - 1];
-    const pendC = ms.filter((m) => situacao(m).t !== 'done');
-    return { c, r, pp, st: statusContrato(c), um, pendC, temSit: !F.sit || ms.some((m) => situacao(m).t === F.sit) };
-  }).filter((x) => x.temSit);
-  const contaSt = Object.keys(DB_CT).map((k) => ({ k, n: cts.filter((x) => x.st === k).length }));
-  const barraSt = h('div', { class: 'db-stbar' }, contaSt.filter((s) => s.n).map((s) => dbTip(h('button', {
-    type: 'button', class: classes('db-stbar__seg', dbFiltro.ctStatus === s.k && 'is-ativa'), style: { flex: String(s.n), background: DB_CT[s.k].cor },
-    onClick: () => { F.ctStatus = F.ctStatus === s.k ? '' : s.k; dbRedesenhar(); },
-  }), [DB_CT[s.k].txt, ['Contratos', String(s.n)], 'Clique para filtrar os cartões.'])));
-  const legSt = h('div', { class: 'db-legenda' }, contaSt.map((s) => h('button', {
-    type: 'button', class: classes('db-legenda__btn', F.ctStatus === s.k && 'is-ativa'), onClick: () => { F.ctStatus = F.ctStatus === s.k ? '' : s.k; dbRedesenhar(); },
-  }, h('i', { style: { background: DB_CT[s.k].cor } }), `${DB_CT[s.k].txt} `, h('b', {}, String(s.n)))));
-  const maxCt = Math.max(1, ...cts.map((x) => Math.max(x.r.contratado, x.r.medido)));
-  const ctsRank = [...cts].filter((x) => !F.ctStatus || x.st === F.ctStatus).sort((a, b) => b.r.contratado - a.r.contratado);
-  const ranking = h('div', { class: 'db-bullets' }, (dbVerTodosCt ? ctsRank : ctsRank.slice(0, 8)).map((x) => {
-    const cor = x.st === 'estourado' ? '#dc2626' : x.st === 'aditivo' ? '#f59e0b' : x.st === 'concluido' ? '#16a34a' : '#1e3a5f';
-    return dbTip(h('button', { type: 'button', class: 'db-bullet', onClick: () => abrirContratoPainel(x.c) },
-      h('span', { class: 'db-bullet__nome' }, x.c.fornecedor),
-      h('span', { class: 'db-bullet__trilho' },
-        h('span', { class: 'db-bullet__contr', style: { width: `${(x.r.contratado / maxCt) * 100}%` } },
-          h('span', { class: 'db-bullet__lim', style: { left: `${LIM_ADITIVO}%` } })),
-        h('span', { class: 'db-bullet__med', style: { width: `${(Math.min(x.r.medido, maxCt) / maxCt) * 100}%`, background: cor } })),
-      h('span', { class: 'db-bullet__num' }, pct(x.pp))),
-    [`${x.c.fornecedor} · contrato ${numCt(x.c)}`, ['Contratado', moeda(x.r.contratado)], ['Medido', moeda(x.r.medido), cor], ['Saldo', moeda(x.r.saldo)], ['% medido', pct(x.pp)], `Marca fina = ${LIM_ADITIVO}% do contrato (avaliar aditivo).`]);
-  }));
-  const painel = (titulo, icone, conteudo, extra) => criarPainel({ titulo, icone, conteudo, acoes: extra }).elemento;
-  const verTodos = ctsRank.length > 8 ? criarBotao({ texto: dbVerTodosCt ? 'Ver só os 8 maiores' : `Ver todos (${ctsRank.length})`, variante: 'ghost', tamanho: 'sm', onClick: () => { dbVerTodosCt = !dbVerTodosCt; dbRedesenhar(); } }) : null;
-  return [
-    alertaFicticio(),
-    barra,
-    kpis,
-    h('div', { class: 'db-linha db-linha--2-1' },
-      painel(F.etapa ? `Aprovação · ${etapaNome}` : 'Aprovação por etapa', 'filtro', h('div', { class: 'ctc-stack' }, funil, etapasComMed.length ? legendaSit(['late', 'ok', 'wait']) : null)),
-      painel('Situação', 'grafico', h('div', { class: 'ctc-stack' }, h('div', { class: 'db-sit' }, rosca, listaSit), tempoMedioEl))),
-    painel(F.etapa ? `Fila · ${etapaNome}` : 'Fila de aprovação', 'tabela',
-      h('div', { class: 'ctc-stack' }, F.etapa ? h('div', {}, criarBotao({ texto: 'Todas as etapas', icone: 'fechar', variante: 'ghost', tamanho: 'sm', onClick: () => { F.etapa = ''; dbRedesenhar(); } })) : null, tabelaFila)),
-    h('div', { class: 'db-linha db-linha--1-1' },
-      painel('Medições por mês', 'grafico', h('div', { class: 'ctc-stack' }, legFin, grafico)),
-      painel('Contratos', 'documento', h('div', { class: 'ctc-stack' },
-        h('div', { class: 'db-stnum' }, h('b', {}, String(cts.length)), h('span', {}, 'contratos'), h('span', { class: 'ctc-spacer' }), verTodos),
-        barraSt, legSt, ranking))),
-  ];
+  const visiveis = andamento.filter((x) => !F.sit || (F.sit === 'rec' ? !x.m.envioAss : F.sit === 'ass' ? x.m.envioAss : x.si.t === 'late'));
+  const cols = dbColunas(andamento);
+  const grade = `minmax(190px,1.6fr) 112px repeat(${cols.length},minmax(64px,1fr)) 78px`;
+  const nomeCol = (k) => (k === 'envioAss' ? 'Envio' : nomeSetor(k));
+
+  const bolinha = (x, k, i) => {
+    const e = x.si.E.find((y) => y.k === k);
+    if (!e) return h('div', { class: 'db-et is-fora' }, h('span', {}, '—'));
+    const atual = x.cur && x.cur.k === k;
+    const est = e.data ? 's' : (e.atraso > 0 ? 'r' : (atual ? 'a' : ''));
+    const anteriorAssinado = i > 0 && (() => { const kAnt = cols.slice(0, i).reverse().find((kk) => x.si.E.some((y) => y.k === kk)); const ea = x.si.E.find((y) => y.k === kAnt); return ea && ea.data; })();
+    const pessoa = contato(x.m, k).nome || '';
+    const rot = e.data ? '✓' : (est === 'a' || est === 'r' ? (k === 'envioAss' ? 'EV' : iniciais(pessoa)) : '');
+    return dbTip(h('div', { class: classes('db-et', est && `is-${est}`, anteriorAssinado && 'is-linha') }, h('span', {}, rot)),
+      () => [e.n, ...(pessoa && k !== 'envioAss' ? [['Quem assina', pessoa]] : []), e.data ? `Assinado em ${fdt(e.data)}` : tempoTxt(e)]);
+  };
+
+  const linha = (x) => {
+    const dias = diasParada(x.m, x.cur);
+    return h('button', { type: 'button', class: 'db-tl__tr', style: { gridTemplateColumns: grade }, onClick: () => abrirWork(x.m.id) },
+      h('div', { class: 'db-tl__forn' }, h('b', {}, x.c ? x.c.fornecedor : '—'), h('small', {}, `Contrato ${x.c ? numCt(x.c) : ''} · BM ${x.m.numero}`)),
+      h('div', { class: 'db-tl__val' }, moeda(x.v)),
+      cols.map((k, i) => bolinha(x, k, i)),
+      h('div', { class: classes('db-tl__dias', x.si.t === 'late' && 'is-late') }, dias == null ? '—' : (dias === 0 ? 'hoje' : `${dias} ${dias === 1 ? 'dia' : 'dias'}`)));
+  };
+
+  const grupo = (titulo, icone, classe, xs) => (xs.length ? [
+    h('div', { class: classes('db-tl__grupo', classe) }, criarIcone(icone, 15), h('span', {}, `${titulo} (${xs.length})`), h('em', {}, moeda(soma(xs)))),
+    ...xs.sort((a, b) => urg(b) - urg(a)).map(linha),
+  ] : []);
+
+  const tabela = h('div', { class: 'db-tl' }, h('div', { class: 'db-tl__rolagem' },
+    h('div', { class: 'db-tl__th', style: { gridTemplateColumns: grade } },
+      h('div', {}, 'Boletim'), h('div', {}, 'Valor'), cols.map((k) => h('div', { class: 'db-tl__col', title: nomeCol(k) }, nomeCol(k))), h('div', { class: 'db-tl__direita' }, 'Parado')),
+    grupo('Medições recebidas — falta enviar para assinatura', 'download', 'is-rec', visiveis.filter((x) => !x.m.envioAss)),
+    grupo('Em assinatura — a bolinha mostra as iniciais de quem precisa assinar', 'editar', 'is-ass', visiveis.filter((x) => x.m.envioAss))));
+
+  const legenda = h('div', { class: 'db-tl__leg' },
+    h('span', {}, h('i', { style: { background: '#16a34a' } }), 'assinado'),
+    h('span', {}, h('i', { style: { background: '#fdb913' } }), 'com a pessoa agora'),
+    h('span', {}, h('i', { style: { background: '#dc2626' } }), 'atrasado'),
+    h('span', {}, h('i', { style: { background: '#e2e8f0' } }), 'ainda não chegou na etapa'),
+    F.sit ? criarBotao({ texto: 'Ver todas', icone: 'fechar', variante: 'ghost', tamanho: 'sm', onClick: () => { F.sit = ''; dbRedesenhar(); } }) : null);
+
+  return [alertaFicticio(), kpis, tabela, legenda];
 }
 
 /** Medições de um contrato, com o checklist de aprovação de cada uma e o peso no contrato. */
@@ -11666,7 +11473,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.9.1 · CTC App Standard v1.9',
+      rodape: 'Controle de Medição v2.10.0 · CTC App Standard v1.9',
     },
     paginas: {
       dashboard: {
@@ -11822,7 +11629,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.9.1 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.10.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   nomeControle: NOME_CONTROLE_KZ,
