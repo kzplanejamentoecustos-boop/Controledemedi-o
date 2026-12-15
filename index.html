@@ -141,6 +141,72 @@
 .pv-rodape-links{margin-bottom:4px}
 .pv-link{font-size:11.5px;color:#64748b;text-decoration:none;cursor:pointer}.pv-link:hover{color:#1e293b;text-decoration:underline}
 </style>
+<style id="v212-entrada">
+/* v2.12: tela de entrada do padrão CTC v1.12.0 (Controle de Custos Rev135), regras copiadas do design-system v1.9.0 da skill */
+.ctc-entrada-opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ctc-entrada-opcoes[hidden] { display: none; }
+.ctc-entrada-acao { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 18px 10px 16px; border: 1.5px solid var(--ctc-color-border); border-radius: 12px; background: var(--ctc-white); text-align: center;
+  transition: border-color .15s, box-shadow .15s, transform .15s; }
+.ctc-entrada-acao:hover { border-color: var(--ctc-brand-900); box-shadow: 0 4px 14px rgba(30,58,95,.12); transform: translateY(-1px); }
+.ctc-entrada-acao:active { transform: scale(.97); }
+.ctc-entrada-acao:focus-visible { outline: 2px solid var(--ctc-brand-600); outline-offset: 2px; }
+.ctc-entrada-acao.is-open { border-color: var(--ctc-brand-900); box-shadow: 0 0 0 1px var(--ctc-brand-900) inset; }
+.ctc-entrada-acao__ico { width: 48px; height: 48px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+.ctc-entrada-acao__titulo { font-size: 15px; color: var(--ctc-color-text-strong); }
+.ctc-entrada-acao__sub { font-size: 11.5px; color: var(--ctc-color-text-muted); }
+.ctc-entrada-acao--mini { padding: 12px 8px; }
+.ctc-entrada-acao--mini .ctc-entrada-acao__ico { width: 38px; height: 38px; border-radius: 10px; }
+.ctc-entrada-acao--mini .ctc-entrada-acao__titulo { font-size: 13.5px; }
+.ctc-entrada-acao--marinho .ctc-entrada-acao__ico { background: var(--ctc-brand-900); color: var(--ctc-white); }
+.ctc-entrada-acao--verde .ctc-entrada-acao__ico { background: #0f766e; color: var(--ctc-white); }
+.ctc-entrada-acao--verde:hover { border-color: #0f766e; box-shadow: 0 4px 14px rgba(15,118,110,.15); }
+.ctc-entrada-acao--ambar .ctc-entrada-acao__ico { background: #fef3c7; color: #b45309; }
+.ctc-entrada-acao--azul .ctc-entrada-acao__ico { background: #e0f2fe; color: #0369a1; }
+.ctc-entrada-acao--mini { padding: 14px 10px; }
+.ctc-entrada-acao--mini .ctc-entrada-acao__ico { width: 56px; height: 56px; border-radius: 14px; }
+.ctc-entrada-acao--mini .ctc-entrada-acao__ico svg { width: 32px; height: 32px; stroke-width: 1.8; }
+.ctc-entrada-acao--mini .ctc-entrada-acao__sub { font-size: 11px; }
+.ctc-landing__card--enxuto { max-width: 400px; padding: 28px 28px 24px; }
+.ctc-landing__card--enxuto > * + * { margin-top: 14px; }
+.ctc-landing__card--enxuto .ctc-landing__brand { margin-bottom: 2px; }
+.ctc-landing__card--enxuto .ctc-landing__status { text-align: center; }
+.ctc-entrada-base { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 14px; width: 100%;
+  padding: 14px 16px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; text-align: left;
+  transition: border-color .15s, box-shadow .15s, transform .1s; }
+.ctc-entrada-base:hover { border-color: var(--ctc-brand-900); box-shadow: 0 4px 14px rgba(30,58,95,.12); }
+.ctc-entrada-base:active { transform: scale(.98); }
+.ctc-entrada-base:focus-visible { outline: 2px solid var(--ctc-brand-600); outline-offset: 2px; }
+.ctc-entrada-base__ico { flex: none; width: 46px; height: 46px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ctc-brand-900); color: #FAC775; }
+.ctc-entrada-base__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ctc-entrada-base__txt b { font-size: 14.5px; color: var(--ctc-color-text-strong); }
+.ctc-entrada-base__sub { font-size: 12px; color: var(--ctc-color-text-muted); }
+.ctc-entrada-base__seta { flex: none; display: inline-flex; color: #94a3b8; }
+.ctc-entrada-base.is-loaded { border: 2px solid #3B6D11; background: #f3f9ec; }
+.ctc-entrada-base.is-loaded .ctc-entrada-base__ico { background: #3B6D11; color: #fff; }
+.ctc-entrada-janela__texto { margin: 0 0 10px; font-size: 12.5px; color: #475569; }
+.ctc-entrada-opcoes--uma { grid-template-columns: 1fr; }
+.ctc-entrada-escolha { display: flex; flex-direction: column; gap: 8px; }
+.ctc-entrada-escolha__btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; }
+.ctc-entrada-escolha__btn:hover { border-color: var(--ctc-brand-900); background: #f8fafc; }
+.ctc-entrada-escolha__btn:focus-visible { outline: 2px solid var(--ctc-brand-600); outline-offset: 2px; }
+.ctc-entrada-escolha__btn[disabled] { opacity: .45; cursor: not-allowed; }
+.ctc-entrada-escolha__ico { flex: none; width: 38px; height: 38px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; }
+.ctc-entrada-escolha__btn--azul .ctc-entrada-escolha__ico { background: #E6F1FB; color: #185FA5; }
+.ctc-entrada-escolha__btn--ambar .ctc-entrada-escolha__ico { background: #FAEEDA; color: #854F0B; }
+.ctc-entrada-escolha__btn--roxo .ctc-entrada-escolha__ico { background: #EEEDFE; color: #534AB7; }
+.ctc-entrada-escolha__txt { display: flex; flex-direction: column; gap: 1px; }
+.ctc-entrada-escolha__txt b { font-size: 14px; color: var(--ctc-color-text-strong); }
+.ctc-entrada-escolha__txt small { font-size: 12px; color: var(--ctc-color-text-muted); }
+.ctc-landing__card--enxuto.ctc-entrada .ctc-entrada__titulo { margin-top: 10px !important; text-align: center; font-size: 20px; font-weight: var(--ctc-fw-bold); }
+.ctc-landing__card--enxuto .ctc-landing__status.is-loaded { color: #475569; font-size: 12.5px; }
+.ctc-entrada-base--novo .ctc-entrada-base__ico { background: #0f766e; color: #fff; }
+.ctc-entrada-base--novo:hover { border-color: #0f766e; box-shadow: 0 4px 14px rgba(15,118,110,.15); }
+.ctc-landing__card--enxuto .ctc-entrada-base.is-loaded { border: 2px solid #3B6D11; background: #f3f9ec; }
+.ctc-landing__card--enxuto .ctc-landing__status.is-loaded b { font-weight: var(--ctc-fw-semibold); }
+</style>
 <!-- ARQUIVO GERADO por ferramentas/gerar-arquivo-unico.py. Nao edite: altere os arquivos de origem e gere de novo. -->
 <style>
 /* =============================================================================
@@ -3971,6 +4037,8 @@ const ICONES = {
   'seta-direita': '<path d="M5 12h14M13 6l6 6-6 6"/>',
   'nuvem-download': '<path d="M7 18a4.5 4.5 0 01-.6-9A6 6 0 0118 9.5 4 4 0 0117.5 18"/><path d="M12 11v9M9 17l3 3 3-3"/>',
   nuvem: '<path d="M7 19a4.5 4.5 0 01-.6-9A6 6 0 0118 10.5 4.25 4.25 0 0117.5 19z"/>',
+  'nuvem-baixar': '<path d="M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 8.5a4.5 4.5 0 0 1-.5 9H7z"/><path d="M12 10.5v6"/><path d="M9.5 14l2.5 2.5 2.5-2.5"/>',
+  'banco-dados': '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
   'arquivo-json': '<path d="M6 2h9l5 5v15H6zM14 2v6h6"/><path d="M10 12c-1 0-1 .8-1 1.5S8.5 15 8 15c.5 0 1 .5 1 1.5s0 1.5 1 1.5M14 12c1 0 1 .8 1 1.5s.5 1.5 1 1.5c-.5 0-1 .5-1 1.5s0 1.5-1 1.5"/>',
   'arquivo-mais': '<path d="M6 2h9l5 5v15H6zM14 2v6h6M13 12v6M10 15h6"/>',
   escudo: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
@@ -5721,8 +5789,12 @@ function criarTelaEntrada({
     else texto = textoBaseInicial;
     if (pendenteExportar) texto += ' — alterações de controladores ainda não exportadas';
     status.textContent = texto;
+    if (importada) status.replaceChildren('✅ ', h('b', {}, String(nomeArquivo || 'Base carregada').replace(/^Nuvem:\s*/, '').replace(/\.json$/i, '')),
+      pendenteExportar ? ' — alterações de controladores ainda não exportadas' : '');   /* v2.12: como no Controle de Custos */
     status.classList.toggle('is-loaded', importada);
-    linkRemover.classList.toggle('ctc-hidden', !importada && !pendenteExportar);
+    linkRemover.classList.toggle('ctc-hidden', !pendenteExportar);   /* v2.12: como no Controle de Custos */
+    status.hidden = !importada && !pendenteExportar;   /* v2.12: sem base aberta a linha some */
+    if (typeof marcarBotaoBase === 'function') marcarBotaoBase();
   }
 
   /** Base importada que traz configuracao de nuvem: passa a usa-la neste navegador. */
@@ -6130,54 +6202,118 @@ function criarTelaEntrada({
     else entrar('administrador', { login: 'administrador', nome: 'Administrador' });
   }
 
-  /* ---- Central de entrada (v1.8: visual do Faturamento Direto) ---- */
-  const icone = (nome, cor) => h('span', { class: `ctc-entrada__icone ctc-entrada__icone--${cor}`, 'aria-hidden': 'true' }, criarIcone(nome, 20));
-  const cartao = ({ nome, cor, texto, sub, onClick }) => h('button', { type: 'button', class: 'ctc-entrada__cartao', onClick },
-    icone(nome, cor), h('b', {}, texto), h('small', {}, sub));
-  const opcoesImportar = h('div', { class: 'ctc-entrada__grade ctc-entrada__grade--2' },
-    armazenamento ? cartao({ nome: 'nuvem-download', cor: 'azul', texto: 'Versão na nuvem', sub: 'Abrir uma versão salva', onClick: abrirVersaoSalva }) : null,
-    cartao({ nome: 'arquivo-json', cor: 'ambar', texto: 'Arquivo JSON', sub: 'Abrir um arquivo do computador', onClick: () => entrada.click() }));
-  const chevron = h('span', { class: 'ctc-entrada__seta', 'aria-hidden': 'true' }, criarIcone('chevron-cima', 18));
-  const botaoImportar = h('button', {
-    type: 'button', class: 'ctc-entrada__opcao ctc-entrada__opcao--principal', 'aria-expanded': 'true',
-    onClick: () => {
-      const aberto = botaoImportar.getAttribute('aria-expanded') === 'true';
-      botaoImportar.setAttribute('aria-expanded', String(!aberto));
-      opcoesImportar.classList.toggle('ctc-hidden', aberto);
-      chevron.replaceChildren(criarIcone(aberto ? 'chevron-baixo' : 'chevron-cima', 18));
-    },
+  /* ---- v2.12: tela de entrada do padrão CTC v1.12.0 (formato do Controle de Custos Rev135) ----
+     Cartão enxuto: logo, título, botão "Base de dados" (Base na nuvem / Arquivo JSON) e Entrar.
+     Entrar: login do Portal KZ (se ainda não entrou) -> janela "Como você vai acessar?" -> aceite da Privacidade -> aplicativo. */
+  const cartaoEntrada = ({ icone: ic, cor, titulo: t, sub, onClick, dica }) => h('button', {
+    type: 'button', class: classes('ctc-entrada-acao', `ctc-entrada-acao--${cor}`, 'ctc-entrada-acao--mini'), title: dica || t, onClick,
   },
-  icone('download', 'marinho'),
-  h('span', { class: 'ctc-entrada__textos' }, h('b', {}, 'Importar'), h('small', {}, armazenamento ? 'Versão na nuvem ou arquivo JSON' : 'Arquivo JSON')),
-  chevron);
+  h('span', { class: 'ctc-entrada-acao__ico', 'aria-hidden': 'true' }, criarIcone(ic, 20)),
+  h('b', { class: 'ctc-entrada-acao__titulo' }, t),
+  h('span', { class: 'ctc-entrada-acao__sub' }, sub));
+
+  /** Sem login do Portal (e com o Portal ligado): abre a caixa de login. Devolve true quando pode seguir. */
+  async function garantirLogin() {
+    if (acessoPortal || typeof onLoginPortal !== 'function') return true;
+    await loginPortal();
+    return Boolean(acessoPortal);
+  }
+
+  const subBase = h('span', { class: 'ctc-entrada-base__sub' }, 'Abrir da nuvem ou de um arquivo JSON');
+  const botaoBase = h('button', {
+    type: 'button', class: 'ctc-entrada-base', title: 'Abrir a base de dados (nuvem ou arquivo JSON)', onClick: () => abrirJanelaBase(),
+  },
+  h('span', { class: 'ctc-entrada-base__ico', 'aria-hidden': 'true' }, criarIcone('banco-dados', 24)),
+  h('span', { class: 'ctc-entrada-base__txt' }, h('b', {}, 'Base de dados'), subBase),
+  h('span', { class: 'ctc-entrada-base__seta', 'aria-hidden': 'true' }, criarIcone('chevron-direita', 18)));
+
+  /* v2.12: cartão "Novo projeto" logo abaixo da Base de dados, como no Controle de Custos (só Admin no Portal) */
+  const botaoNovo = h('button', {
+    type: 'button', class: 'ctc-entrada-base ctc-entrada-base--novo', title: 'Criar um controle em branco (só para Admin no Portal KZ)', onClick: () => comAceite(iniciarControle)(),
+  },
+  h('span', { class: 'ctc-entrada-base__ico', 'aria-hidden': 'true' }, criarIcone('arquivo-mais', 24)),
+  h('span', { class: 'ctc-entrada-base__txt' }, h('b', {}, 'Novo projeto'), h('span', { class: 'ctc-entrada-base__sub' }, 'Criar uma obra em branco')),
+  h('span', { class: 'ctc-entrada-base__seta', 'aria-hidden': 'true' }, criarIcone('chevron-direita', 18)));
+
+  function marcarBotaoBase() {
+    const novo = String(nomeArquivo || '').startsWith('Novo controle');
+    botaoBase.classList.toggle('is-loaded', importada);
+    subBase.textContent = importada
+      ? `${novo ? 'Controle em branco' : String(nomeArquivo || '').startsWith('Nuvem:') ? 'Base da nuvem carregada' : 'Base carregada'} · clique para trocar`
+      : 'Abrir da nuvem ou de um arquivo JSON';
+  }
+
+  /** Janela "Base de dados": Base na nuvem (pede o login do Portal antes) ou Arquivo JSON. */
+  function abrirJanelaBase() {
+    let modal = null;
+    const opcao = ({ acao, ...dados }) => cartaoEntrada({ ...dados, onClick: () => { modal.fechar(); acao(); } });
+    modal = criarModal({
+      titulo: 'Base de dados',
+      tamanho: 'sm',
+      destruirAoFechar: true,
+      conteudo: [
+        h('p', { class: 'ctc-entrada-janela__texto' }, 'De onde você quer abrir a base da obra?'),
+        h('div', { class: classes('ctc-entrada-opcoes', !armazenamento && 'ctc-entrada-opcoes--uma') },
+          armazenamento ? opcao({
+            icone: 'nuvem-baixar', cor: 'azul', titulo: 'Base na nuvem', sub: 'Última versão salva da obra',
+            acao: async () => { if (await garantirLogin()) abrirVersaoSalva(); },
+          }) : null,
+          opcao({ icone: 'arquivo-json', cor: 'ambar', titulo: 'Arquivo JSON', sub: 'Arquivo salvo no computador', acao: () => entrada.click() })),
+      ],
+    });
+    modal.abrir();
+  }
+
+  /** Perfis liberados pelo papel no Portal: Leitor = Visualizador; Editor = + Controlador; Admin ou gestor = todos. */
+  const perfisLiberados = () => {
+    if (!acessoPortal) return ['visualizador', 'controlador', 'administrador'];
+    if (portalPermite('admin') || acessoPortal.gestor) return ['visualizador', 'controlador', 'administrador'];
+    return portalPermite('editor') ? ['visualizador', 'controlador'] : ['visualizador'];
+  };
+  const ESCOLHAS_PERFIL = [
+    { perfil: 'visualizador', nome: 'Visualizador', icone: 'olho', cor: 'azul', sub: 'Só leitura', acao: comAceite(entrarVisualizador, true) },
+    { perfil: 'controlador', nome: 'Controlador', icone: 'editar', cor: 'ambar', sub: 'Edição completa', acao: comAceite(entrarControlador, true) },
+    { perfil: 'administrador', nome: 'Administrador', icone: 'escudo', cor: 'roxo', sub: 'Gerenciar acessos', acao: comAceite(entrarAdministrador) },
+  ];
+
+  /** Janela "Como você vai acessar?": os perfis não liberados pelo papel no Portal ficam apagados. */
+  function abrirEscolhaPerfil() {
+    const liberados = perfisLiberados();
+    let modal = null;
+    const quem = acessoPortal
+      ? h('p', { class: 'ctc-entrada-janela__texto' }, 'Conectado pelo Portal KZ: ',
+        h('b', {}, [acessoPortal.nome || acessoPortal.email, acessoPortal.sigla ? `obra ${acessoPortal.sigla}` : ''].filter(Boolean).join(' · ')))
+      : null;
+    const lista = h('div', { class: 'ctc-entrada-escolha' }, ESCOLHAS_PERFIL.map((e) => {
+      const pode = liberados.includes(e.perfil);
+      return h('button', {
+        type: 'button', class: classes('ctc-entrada-escolha__btn', `ctc-entrada-escolha__btn--${e.cor}`), disabled: !pode,
+        title: pode ? e.nome : 'Seu acesso no Portal KZ não libera este perfil',
+        onClick: () => { if (!pode) return; modal.fechar(); e.acao(); },
+      },
+      h('span', { class: 'ctc-entrada-escolha__ico', 'aria-hidden': 'true' }, criarIcone(e.icone, 20)),
+      h('span', { class: 'ctc-entrada-escolha__txt' }, h('b', {}, e.nome), h('small', {}, pode ? e.sub : `${e.sub} · não liberado no seu acesso`)));
+    }));
+    modal = criarModal({ titulo: 'Como você vai acessar?', tamanho: 'sm', destruirAoFechar: true, conteudo: [quem, lista] });
+    modal.abrir();
+  }
+
+  async function aoClicarEntrar() {
+    if (!(await garantirLogin())) return;
+    if (!exigirBase()) return;
+    abrirEscolhaPerfil();
+  }
 
   const elemento = h('div', { class: 'ctc-landing' },
-    h('div', { class: 'ctc-landing__card ctc-entrada' },
-      typeof onAjuda === 'function'
-        ? h('button', { type: 'button', class: 'ctc-entrada__ajuda', onClick: onAjuda }, criarIcone('ajuda', 14), 'Ajuda')
-        : null,
+    h('div', { class: 'ctc-landing__card ctc-landing__card--enxuto ctc-entrada' },
       h('div', { class: 'ctc-entrada__marca' }, elLogoEntrada),
       elTituloEntrada,
-      h('p', { class: 'ctc-entrada__subtitulo' }, subtitulo),
-      elConexao,
-      h('section', { class: 'ctc-entrada__bloco' },
-        h('div', { class: 'ctc-entrada__rotulo' }, rotuloImportar),
-        botaoImportar,
-        opcoesImportar,
-        status,
-        linkRemover,
-        entrada),
-      h('button', { type: 'button', class: 'ctc-entrada__opcao', onClick: comAceite(iniciarControle) },
-        icone('arquivo-mais', 'verde'),
-        h('span', { class: 'ctc-entrada__textos' }, h('b', {}, textoNovo), h('small', {}, subtextoNovo)),
-        h('span', { class: 'ctc-entrada__seta', 'aria-hidden': 'true' }, criarIcone('seta-direita', 18))),
-      h('section', { class: 'ctc-entrada__bloco' },
-        h('div', { class: 'ctc-entrada__rotulo' }, '2. Como você vai acessar?'),
-        h('div', { class: 'ctc-entrada__grade ctc-entrada__grade--3' },
-          cartao({ nome: 'olho', cor: 'cinza', texto: 'Visualizador', sub: 'Consulta', onClick: comAceite(entrarVisualizador, true) }),
-          cartao({ nome: 'editar', cor: 'azul', texto: 'Controlador', sub: 'Edita e salva', onClick: comAceite(entrarControlador, true) }),
-          cartao({ nome: 'escudo', cor: 'roxo', texto: 'Administrador', sub: 'Admin no Portal', onClick: comAceite(entrarAdministrador) })),
-        rodape ? h('div', { class: 'ctc-entrada__rodape' }, rodape) : null)));
+      botaoBase,
+      status,
+      linkRemover,
+      botaoNovo,
+      entrada,
+      criarBotao({ texto: 'Entrar', variante: 'primary', tamanho: 'lg', bloco: true, titulo: 'Entrar com o login do Portal KZ', onClick: aoClicarEntrar })));
 
   atualizarStatus();
 
@@ -6884,7 +7020,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.11.0  (v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.12.0  (v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -11523,7 +11659,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.11.0 · CTC App Standard v1.9',
+      rodape: 'Controle de Medição v2.12.0 · CTC App Standard v1.12',
     },
     paginas: {
       dashboard: {
@@ -11679,7 +11815,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.11.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.12.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   nomeControle: NOME_CONTROLE_KZ,
@@ -11697,7 +11833,7 @@ telaEntrada.mostrar();
 /* v2.1: quem ja entrou no Portal KZ (mesmo site e mesmo Firebase) e reconhecido sem digitar nada.
    Aberto pelo link da obra (?obra=...) e ainda sem login neste navegador, o login do Portal e pedido logo na entrada. */
 (async () => {
-  const pedir = Boolean(new URLSearchParams(window.location.search).get('obra'));
+  const pedir = false;   /* v2.12: a tela de entrada abre direto; o login do Portal é pedido ao clicar em Entrar */
   try {
     await garantirLoginKZ({ pedirLogin: pedir });
   } catch (erro) {
