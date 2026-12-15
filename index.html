@@ -4,6 +4,55 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CTC App Base — Demonstração (dados fictícios)</title>
+<style id="v211-assistente">
+/* v2.11: Assistente do Controle, mesmo visual do Controle de Custos (Rev80) */
+/* Rev80: Assistente do Controle (perguntas e respostas) */
+#assist-btn{position:fixed;left:18px;bottom:18px;z-index:9100;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.8);color:#0f172a;font:600 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(15,23,42,.22);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+#assist-btn span{font-size:18px}
+#assist-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:inset 0 1px 0 #fff,0 12px 28px rgba(15,23,42,.28)}
+#assist-btn.aberto{background:rgba(0,122,255,.92);color:#fff;border-color:rgba(255,255,255,.45)}
+#assist-painel{position:fixed;left:18px;bottom:72px;z-index:9100;width:min(400px,calc(100vw - 36px));height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;overflow:hidden;
+  border-radius:20px;border:1px solid rgba(255,255,255,.85);background:rgba(248,250,252,.82);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
+  box-shadow:inset 0 1px 0 #fff,0 24px 60px rgba(15,23,42,.30);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;transform-origin:bottom left}
+#assist-painel.on{display:flex;animation:asEntra .28s cubic-bezier(.34,1.4,.64,1)}
+@keyframes asEntra{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
+.as-cab{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(135deg,var(--pal-base,#1e3a5f),#0f172a);color:#fff;font-weight:700;font-size:14px}
+.as-x{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);font-size:12px}
+.as-x:hover{background:rgba(255,255,255,.28)}
+.as-msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.as-msg{max-width:92%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.5;color:#1e293b;animation:asMsg .22s ease-out}
+@keyframes asMsg{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.as-msg.bot{background:#fff;border:1px solid #e2e8f0;border-bottom-left-radius:6px;align-self:flex-start;box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.as-msg.eu{background:#007aff;color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.as-tit{font-weight:800;font-size:13.5px;color:#0f172a;margin-bottom:6px}
+.as-txt{margin:0 0 6px}.as-onde{margin:0 0 6px;font-size:12px;color:#475569}
+.as-passos{margin:4px 0 0 18px;padding:0}.as-passos li{margin:4px 0}
+.as-bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.as-bt{all:unset;cursor:pointer;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;color:#0a58ca;background:rgba(0,122,255,.10);border:1px solid rgba(0,122,255,.25)}
+.as-bt:hover{background:rgba(0,122,255,.18)}
+.as-tab{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}.as-tab td{padding:5px 2px;border-bottom:1px solid #f1f5f9;vertical-align:top}.as-tab td.as-v{text-align:right;white-space:nowrap;font-family:ui-monospace,Consolas,monospace;color:#0f172a}.as-tab small{color:#64748b;font-family:inherit}
+.as-imp{margin:8px 0 4px;padding:8px 10px;border-radius:10px;background:#f0f9ff;border:1px solid #bae6fd;font-size:12.5px;color:#0c4a6e}
+.as-imp b{color:#075985}.as-imp ul{margin:4px 0 0 16px;padding:0}.as-imp li{margin:3px 0}
+.as-aviso{margin:6px 0;padding:6px 10px;border-radius:9px;background:#fffbeb;border:1px solid #fde68a;font-size:12px;color:#92400e}
+.as-onde2{font-size:12.5px;color:#334155;margin:4px 0}
+.as-outros{margin-top:8px;font-size:11.5px;color:#64748b}.as-outros a{color:#0a58ca}
+.as-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.as-chip{all:unset;cursor:pointer;padding:6px 11px;border-radius:999px;font-size:12px;color:#334155;background:#fff;border:1px solid #e2e8f0}
+.as-chip:hover{border-color:#007aff;color:#0a58ca}
+.as-form{display:flex;gap:8px;padding:10px;border-top:1px solid rgba(15,23,42,.08);background:rgba(255,255,255,.6)}
+.as-form input{flex:1;border:1.5px solid #e2e8f0;border-radius:999px;padding:9px 14px;font-size:13px;outline:none;background:#fff}
+.as-form input:focus{border-color:#007aff;box-shadow:0 0 0 3px rgba(0,122,255,.15)}
+.as-env{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#007aff;color:#fff;font-size:15px}
+.as-env:hover{background:#0a84ff}
+.as-dig{display:inline-flex;gap:4px}.as-dig i{width:7px;height:7px;border-radius:50%;background:#94a3b8;animation:asDig 1s infinite}
+.as-dig i:nth-child(2){animation-delay:.15s}.as-dig i:nth-child(3){animation-delay:.3s}
+@keyframes asDig{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){#assist-painel.on,.as-msg,.as-dig i{animation:none}#assist-btn{transition:none}}
+@media print{#assist-btn,#assist-painel{display:none!important}}
+</style>
 <style id="v29-dashboard">
 /* v2.10: Dashboard "linha do tempo de cada boletim" (Modelo C escolhido pelo usuário).
    verde = assinado, amarelo = com a pessoa agora, vermelho = atrasado, cinza = ainda não chegou; verde-escuro = medições recebidas. */
@@ -6835,7 +6884,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.10.0  (v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.11.0  (v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -11424,6 +11473,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
     }),
   });
 
+  assistente.definirControlador(() => botaoControlador.click());
   app = montarAplicativo({
     marca: { logo: identidade.logo, titulo: identidade.titulo, subtitulo: baseDemonstrativa ? 'Dados fictícios' : 'Base importada' },
     cabecalho: {
@@ -11473,7 +11523,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.10.0 · CTC App Standard v1.9',
+      rodape: 'Controle de Medição v2.11.0 · CTC App Standard v1.9',
     },
     paginas: {
       dashboard: {
@@ -11629,7 +11679,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.10.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.11.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   nomeControle: NOME_CONTROLE_KZ,
@@ -11657,6 +11707,324 @@ telaEntrada.mostrar();
     toast.aviso('Login do Portal KZ', erro.message);
   }
 })();
+
+
+/* =============================================================================
+   v2.11: ASSISTENTE DO CONTROLE (perguntas e respostas, sem IA externa)
+   Mesmo modelo do Controle de Custos (Rev80): botão "💬 Assistente" no canto inferior esquerdo,
+   janela de conversa e a mesma busca (sinônimos, plural, verbos conjugados e erros de digitação).
+   Responde: (1) como fazer algo, passo a passo; (2) o que é cada conceito; (3) números da base aberta
+   (medições em assinatura, atrasadas, com quem está, contratos, saldo, concluídas no mês...).
+   Nada sai do navegador. Todo dado da base é escapado antes de ir para a tela.
+   ========================================================================== */
+const assistente = (() => {
+  const TAREFAS = [
+    { t: 'Criar um contrato', p: 'criar novo contrato cadastrar fornecedor valor original incluir', tela: 'contrato',
+      passos: ['Abra <b>☰ Menu → Controle → Contrato</b>.', 'Clique em <b>➕ Criar contrato</b> (só Controlador).', 'Preencha fornecedor, número, objeto, valor e o contato de cobrança.', 'Clique em <b>Salvar contrato</b>.'] },
+    { t: 'Criar (lançar) uma medição', p: 'criar nova medicao lancar bm boletim registrar incluir', tela: 'contrato',
+      passos: ['Abra <b>☰ Menu → Controle → Contrato</b>.', 'Clique em <b>➕ Criar medição</b> (ou, dentro do contrato, em <b>Nova medição neste contrato</b>).', 'Escolha o contrato, informe o número do BM, o período e os valores.', 'Clique em <b>Salvar medição</b>. Ela entra no Dashboard como <b>medição recebida</b> até ser enviada para assinatura.'] },
+    { t: 'Medições em preparação e cobrança do dia 20', p: 'medicao preparacao preparar cobranca dia 20 documentacao pedir fornecedor pronta lancar', tela: 'contrato',
+      passos: ['Abra <b>Contrato → Medições em preparação</b>.', 'Use <b>Nova medição em preparação</b> para acompanhar o que o fornecedor ainda vai mandar.', 'No dia 20, use <b>Cobrança dia 20</b> para pedir a documentação e depois <b>Registrar cobrança do mês</b>.', 'Quando estiver <b>Pronta</b>, clique em <b>Lançar medição</b>.'] },
+    { t: 'Registrar o envio e as assinaturas pelo print da ForSign', p: 'ler print forsign assinatura registrar envio assinado data imagem captura', tela: 'painel',
+      passos: ['Abra <b>☰ Menu → Controle → Painel de controle</b>.', 'Clique em <b>Ler print da ForSign</b> (só Controlador).', 'Escolha ou cole o print da tela da ForSign.', 'Confira as datas que o controle leu e confirme. As bolinhas do Dashboard ficam verdes nas etapas assinadas.'] },
+    { t: 'Ver ou editar uma medição', p: 'abrir ver editar alterar corrigir medicao bm detalhe etapas assinaturas', tela: 'dashboard',
+      passos: ['No <b>Dashboard</b>, clique na linha do boletim (ou no Painel de controle, no cartão da medição).', 'A janela mostra as etapas, quem assina, os prazos, os documentos e os anexos.', 'Para alterar valores ou dados, use <b>Editar medição</b> (só Controlador).'] },
+    { t: 'Cobrar quem precisa assinar', p: 'cobrar cobranca lembrar alertar alerta email whatsapp atrasada assinatura pendente responsavel', tela: 'dashboard',
+      passos: ['Abra a medição (clique na linha do boletim no Dashboard).', 'Na etapa atual, use <b>Cobrar por e-mail</b> ou <b>Cobrar pelo WhatsApp</b>.', 'Para avisar todos de uma vez, use <b>Alerta em grupo</b>; só o responsável, <b>Alerta individual</b>.', 'Depois de enviar, clique em <b>Registrar alerta enviado</b> para guardar o histórico.'] },
+    { t: 'Mudar a ordem de assinatura', p: 'ordem assinatura sequencia mudar alterar setores etapas fluxo pular tirar incluir assinante', tela: 'dashboard',
+      passos: ['Abra a medição.', 'Clique em <b>Ordem de assinatura</b> (só Controlador).', 'Use <b>↑ ↓</b> para mudar a ordem e as chaves para tirar ou incluir um setor.', 'Clique em <b>Salvar ordem</b>. Escolha se vale <b>Somente esta medição</b> ou <b>Todas as medições deste contrato</b>.'] },
+    { t: 'Conferir os documentos de uma medição', p: 'documentos checklist nota fiscal memoria calculo bm fotos relatorio fotografico anexos conferir', tela: 'dashboard',
+      passos: ['Abra a medição.', 'No quadro <b>Documentos</b>, marque cada um como <b>Recebido / conferido</b>, <b>Pendente</b> ou <b>Não se aplica</b>.', 'Clique em <b>Salvar checklist</b>.'] },
+    { t: 'Lançar um aditivo no contrato', p: 'aditivo aditivar aumentar valor contrato acrescimo 70 limite', tela: 'contrato',
+      passos: ['Abra <b>Contrato</b> e clique no contrato.', 'Use a opção de <b>aditivo</b>, informe o valor e clique em <b>Salvar aditivo</b>.', 'O contrato fica em alerta quando passa de 70% medido, para lembrar de pedir aditivo.'] },
+    { t: 'Cadastrar assinantes', p: 'cadastrar assinante assinantes aprovador responsavel setor engenharia producao custos gerencia nome email telefone', tela: 'assinantes',
+      passos: ['Abra <b>☰ Menu → Cadastros → Pessoas → Assinantes</b>.', 'Informe nome, cargo, e-mail e telefone de cada setor que assina.', 'Salve. Eles passam a aparecer nas medições e nas cobranças.'] },
+    { t: 'Cadastrar contatos de cobrança', p: 'contato contatos cobranca fornecedor email telefone cadastrar', tela: 'contatos',
+      passos: ['Abra <b>☰ Menu → Cadastros → Pessoas → Contatos de cobrança</b>.', 'Inclua nome, empresa, e-mail e telefone.', 'Salve. Eles aparecem nas cobranças de e-mail e WhatsApp.'] },
+    { t: 'Usar a Previsão de medições', p: 'previsao prever previsto futuro fluxo caixa cronograma p6 periodo meses contrato', tela: 'previsao',
+      passos: ['Abra <b>☰ Menu → Controle → Previsão de medições</b>.', 'Use <b>Importar cronograma</b> para trazer o cronograma (P6) e <b>Recalcular pelo cronograma</b>.', 'Ajuste os valores mês a mês e clique em <b>Salvar previsão</b>.'] },
+    { t: 'Exportar o fluxo de caixa', p: 'exportar fluxo caixa excel planilha previsao baixar', tela: 'previsao',
+      passos: ['Abra <b>Previsão de medições</b>.', 'Clique em <b>Exportar fluxo de caixa</b>.', 'O Excel é baixado para o seu computador.'] },
+    { t: 'Exportar o SLA', p: 'exportar sla prazo assinatura relatorio empresa mes tempo', menu: 'controlador',
+      passos: ['Abra <b>☰ Menu → Ferramentas → 🛠️ Controlador</b>.', 'Clique em <b>Exportar SLA</b>.', 'Escolha <b>SLAs do mês</b>, <b>SLA por empresa</b> ou <b>Todos os SLAs</b> e gere o arquivo.'] },
+    { t: 'Salvar o trabalho na nuvem', p: 'salvar gravar guardar nuvem firebase versao backup', menu: 'controlador',
+      passos: ['Abra <b>☰ Menu → Ferramentas → 🛠️ Controlador</b>.', 'Clique em <b>Salvar na nuvem</b> e dê um nome à versão (ou use <b>Salvar na base existente</b>).', 'Com o login do Portal KZ, a versão fica na nuvem da obra para todos que têm acesso.'] },
+    { t: 'Exportar a base em arquivo JSON', p: 'exportar base json arquivo baixar copia backup computador', menu: 'controlador',
+      passos: ['Abra <b>☰ Menu → Ferramentas → 🛠️ Controlador</b>.', 'Clique em <b>Exportar base (JSON)</b>.', 'Guarde o arquivo: ele pode ser aberto depois na tela inicial, em <b>Importar → Arquivo JSON</b>.'] },
+    { t: 'Abrir uma versão da nuvem ou um arquivo JSON', p: 'abrir carregar importar versao nuvem json base arquivo',
+      passos: ['Na <b>tela inicial</b>, clique em <b>Importar</b>.', 'Escolha <b>Versão na nuvem</b> ou <b>Arquivo JSON</b>.', 'Depois entre como <b>Visualizador</b>, <b>Controlador</b> ou <b>Administrador</b>.'] },
+    { t: 'Renomear ou excluir uma versão da nuvem', p: 'renomear excluir apagar remover nome versao nuvem salvamento admin',
+      passos: ['Na <b>tela inicial</b>, clique em <b>Importar → Versão na nuvem</b>.', 'Ao lado de cada versão, use ✏️ <b>Renomear</b> ou 🗑️ <b>Excluir</b>.', 'Esses botões só aparecem para quem tem papel <b>Admin</b> no Portal KZ.'] },
+    { t: 'Trocar a logo e o cabeçalho', p: 'trocar logo logotipo imagem cabecalho titulo empresa obra', menu: 'controlador',
+      passos: ['Abra <b>☰ Menu → Ferramentas → 🛠️ Controlador</b>.', 'Clique em <b>Editar cabeçalho e logo</b>.', 'Use <b>Importar imagem da logo</b> e ajuste os textos.'] },
+    { t: 'Sair ou trocar de perfil', p: 'sair trocar perfil usuario logout voltar tela inicial',
+      passos: ['Abra <b>☰ Menu</b> e clique em <b>Sair/Trocar</b>.', 'Se houver alterações não salvas, o controle avisa antes de sair.'] },
+    /* conceitos */
+    { t: 'Como funciona o controle (visão geral)', p: 'como funciona controle sistema explicacao resumo visao geral funcionamento entender usar comecar para que serve',
+      texto: 'O controle acompanha os <b>boletins de medição (BM)</b> dos fornecedores, do recebimento até a última assinatura, e o quanto já foi medido de cada contrato.',
+      passos: ['<b>Contrato:</b> cadastro dos contratos e das medições (valores, aditivos, saldo).', '<b>Dashboard:</b> onde está cada boletim agora, com quem e há quantos dias.', '<b>Painel de controle:</b> o dia a dia das assinaturas, com cobranças e o print da ForSign.', '<b>Previsão de medições:</b> quanto deve ser medido nos próximos meses (fluxo de caixa).', '<b>Pessoas:</b> assinantes e contatos de cobrança.'] },
+    { t: 'O que é uma medição recebida', p: 'o que e medicao recebida recebidas chegou chegaram falta enviar', tela: 'dashboard',
+      texto: '<b>Medição recebida</b> é o boletim já lançado no controle que <b>ainda não foi enviado para assinatura</b>. No Dashboard fica no grupo verde "Medições recebidas".' },
+    { t: 'O que é SLA e quando uma medição fica atrasada', p: 'o que e sla prazo atrasada atraso 24 horas vencido tempo assinatura',
+      texto: '<b>SLA</b> é o prazo de cada setor para assinar: <b>24 horas</b> a partir da assinatura anterior. Passou do prazo, a etapa fica <b>vermelha</b> e a medição conta como <b>atrasada</b>.' },
+    { t: 'O que significam as cores do Dashboard', p: 'o que significa cores bolinha verde amarela vermelha cinza dashboard legenda iniciais', tela: 'dashboard',
+      texto: 'Cada bolinha é uma etapa: <b>verde</b> já assinou, <b>amarela</b> está com a pessoa agora, <b>vermelha</b> está atrasada e <b>cinza</b> ainda não chegou nela. Dentro da bolinha atual aparecem as iniciais de quem precisa assinar.' },
+    { t: 'O que são os perfis de acesso', p: 'o que e visualizador controlador administrador perfil acesso permissao papel leitor editor admin portal',
+      texto: '<b>Visualizador:</b> só consulta. <b>Controlador:</b> edita e salva (papel Editor ou Admin no Portal KZ). <b>Administrador:</b> acessos e versões da nuvem (papel Admin no Portal KZ).' },
+    { t: 'O que é o alerta de 70% do contrato', p: 'o que e alerta 70 setenta por cento aditivo limite contrato medido acima',
+      texto: 'Quando um contrato passa de <b>70% medido</b>, ele fica em alerta para lembrar de providenciar o <b>aditivo</b> antes de o saldo acabar.' },
+  ];
+  const SIN = [
+    ['incluir', 'adicionar', 'cadastrar', 'criar', 'inserir', 'novo', 'nova', 'lancar', 'registrar'],
+    ['medicao', 'bm', 'boletim', 'boletins', 'medicoes'],
+    ['assinatura', 'assinar', 'assinado', 'aprovacao', 'aprovar', 'aprovado'],
+    ['excluir', 'apagar', 'remover', 'deletar', 'tirar'],
+    ['editar', 'alterar', 'mudar', 'modificar', 'corrigir', 'atualizar', 'ajustar'],
+    ['salvar', 'gravar', 'guardar', 'backup'],
+    ['nuvem', 'firebase', 'online'],
+    ['importar', 'carregar', 'subir', 'abrir'],
+    ['exportar', 'baixar', 'download', 'extrair'],
+    ['cobrar', 'cobranca', 'lembrar', 'alertar', 'alerta', 'avisar'],
+    ['contrato', 'contratos'],
+    ['fornecedor', 'empresa', 'contratada', 'terceiro'],
+    ['assinante', 'aprovador', 'responsavel', 'pessoa'],
+    ['atrasada', 'atrasado', 'atraso', 'vencido', 'vencida'],
+    ['previsao', 'prever', 'previsto', 'futuro'],
+  ];
+  const STOP = new Set('como eu faco fazer faz posso consigo para pra um uma o a os as de do da dos das no na nos nas e em que qual onde quero preciso gostaria devo se meu minha ao por voce me mostra mostre'.split(' '));
+  let idx = null; let mapa = null;
+  const esc = (t) => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const norm = (s) => String(s || '').replace(/<[^>]+>/g, ' ').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  function raiz(w) {
+    if (w.length > 4 && /oes$/.test(w)) w = `${w.slice(0, -3)}ao`; else if (w.length > 4 && /aes$/.test(w)) w = `${w.slice(0, -3)}ao`;
+    else if (w.length > 4 && /ais$/.test(w)) w = `${w.slice(0, -3)}al`; else if (w.length > 4 && /eis$/.test(w)) w = `${w.slice(0, -3)}el`;
+    else if (w.length > 3 && /s$/.test(w)) w = w.slice(0, -1);
+    const m = w.match(/^(.{4,}?)(ando|endo|indo|ado|ido|ar|er|ir|ei|ou|o|a|e)$/);
+    return m && !/(cao|sao|dor|tor)$/.test(w) ? m[1] : w;
+  }
+  function canon(w) {
+    if (!mapa) { mapa = {}; SIN.forEach((g) => g.forEach((x) => { mapa[raiz(x)] = g[0]; })); }
+    const r = raiz(w); return mapa[r] || r;
+  }
+  const tokens = (s) => norm(s).split(' ').filter((w) => w && !STOP.has(w)).map(canon);
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return 9;
+    const d = []; for (let i = 0; i <= a.length; i++) d[i] = [i]; for (let j = 0; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[a.length][b.length];
+  }
+  function indice() {
+    if (idx) return idx;
+    idx = TAREFAS.map((x, i) => {
+      const d = { i, t: x.t, mapa: {} };
+      [[tokens(x.t), 3], [tokens(x.p), 3], [tokens(`${(x.passos || []).join(' ')} ${x.texto || ''}`), 1]].forEach(([ws, p]) => ws.forEach((w) => { d.mapa[w] = Math.max(d.mapa[w] || 0, p); }));
+      d.palavras = Object.keys(d.mapa); return d;
+    });
+    return idx;
+  }
+  function buscar(perg) {
+    const q = [...new Set(tokens(perg))]; if (!q.length) return [];
+    const nq = norm(perg);
+    const querConceito = /\b(o que e|o que sao|significa|significado|definicao|conceito|diferenca|quer dizer|explica|explique)\b/.test(nq);
+    return indice().map((d) => {
+      let sc = 0; let achou = 0;
+      q.forEach((w) => {
+        let p = d.mapa[w];
+        if (!p && w.length >= 5) { const x = d.palavras.find((y) => y.length >= 5 && (lev(w, y) <= 1 || lev(w, raiz(y)) <= 1)); if (x) p = d.mapa[x] * 0.7; }
+        if (!p && w.length >= 4) { const y = d.palavras.find((z) => z.length >= 6 && z.indexOf(w) === 0); if (y) p = d.mapa[y] * 0.6; }
+        if (p) { sc += p; achou++; }
+      });
+      const conceito = /^O que|^Como funciona/.test(d.t);
+      const fator = querConceito ? (conceito ? 1.9 : 0.8) : 1;
+      return { d, sc: sc * fator * (achou / q.length), cob: achou / q.length };
+    }).filter((r) => r.sc > 0).sort((a, b) => b.sc - a.sc);
+  }
+
+  /* ---------- números da base aberta ---------- */
+  const linhaTab = (r, v, forte) => `<tr><td>${r}</td><td class='as-v'${forte ? " style='font-weight:800'" : ''}>${v}</td></tr>`;
+  const bt = (txt, acao) => `<button type='button' class='as-bt' data-acao='${esc(acao)}'>${txt}</button>`;
+  function itens() {
+    return S.medicoes.map((m) => { const { si, cur } = estado(m); return { m, c: ct(m.contratoId), si, cur, v: medTotal(m) }; });
+  }
+  const nomeBm = (x) => `${esc(x.c ? x.c.fornecedor : '—')} <small>· BM ${esc(x.m.numero)}</small>`;
+  const ondeEsta = (x) => (x.cur ? (x.cur.k === 'envioAss' ? 'falta enviar' : esc(x.cur.setor)) : '');
+  function listaBms(xs, max = 8) {
+    const ord = xs.slice().sort((a, b) => urg(b) - urg(a));
+    return `<table class='as-tab'>${ord.slice(0, max).map((x) => {
+      const dias = diasParada(x.m, x.cur);
+      return linhaTab(`${nomeBm(x)}<br><small>${ondeEsta(x)}${dias != null ? ` · ${dias} ${dias === 1 ? 'dia' : 'dias'}` : ''}${x.si.t === 'late' ? " · <b style='color:#b91c1c'>atrasada</b>" : ''}</small>`, moeda(x.v));
+    }).join('')}</table>${ord.length > max ? `<div class='as-outros'>e mais ${ord.length - max}.</div>` : ''}`;
+  }
+  function acharContrato(n) {
+    const ws = n.split(' ').filter((w) => w.length >= 3 && !STOP.has(w) && !/^(contrato|contratos|medicao|medicoes|fornecedor|saldo|quanto|quantos|quantas|valor|medido|falta|boletim|boletins|empresa|qual|esta|estao|gestao|servicos|ltda|engenharia)$/.test(w));
+    const num = n.match(/\bcontrato\s*(?:n\s*)?(\d{1,4})\b/);
+    if (num) { const c = S.contratos.find((x) => String(numCt(x)).replace(/\D/g, '') === num[1] || String(x.numero || '').replace(/\D/g, '') === num[1]); if (c) return c; }
+    if (!ws.length) return null;
+    let melhor = null; let nota = 0;
+    S.contratos.forEach((c) => {
+      const nf = norm(`${c.fornecedor || ''} ${c.objeto || ''}`).split(' ');
+      const pts = ws.filter((w) => nf.some((x) => x === w || (w.length >= 4 && x.startsWith(w)))).length;
+      if (pts > nota) { nota = pts; melhor = c; }
+    });
+    return nota ? melhor : null;
+  }
+  function pessoaDaPergunta(n, xs) {
+    const nomes = new Map();
+    xs.forEach((x) => { if (x.cur && x.cur.k !== 'envioAss') { const nome = contato(x.m, x.cur.k).nome; if (nome) nomes.set(nome, (nomes.get(nome) || []).concat(x)); } });
+    let achou = null;
+    nomes.forEach((lista, nome) => { const p = norm(nome).split(' ').filter((w) => w.length >= 3); if (!achou && p.some((w) => new RegExp(`\\b${w}\\b`).test(n))) achou = { nome, lista }; });
+    return { nomes, achou };
+  }
+  function dados(pergunta) {
+    const n = norm(pergunta); if (!n) return null;
+    if (/\b(o que e|o que sao|significa|quer dizer|definicao|conceito|como funciona|como faco|como fazer|como lancar|como criar|como cobrar|como salvar|passo a passo)\b/.test(n)) return null;
+    if (/^(como|onde)\b/.test(n) && !/^como (esta|estao|anda|andam|ficou|ficaram)\b/.test(n)) return null; // pergunta de "como fazer": responde com o passo a passo
+    const quer = (rx) => rx.test(n);
+    const todas = itens(); const and = todas.filter((x) => x.si.t !== 'done');
+    const soma = (xs) => r2(xs.reduce((s, x) => s + x.v, 0));
+    const verDash = bt('📍 Abrir o Dashboard', 'tela:dashboard');
+    if (!S.medicoes.length && !S.contratos.length) return 'Não há uma base carregada com contratos ou medições.';
+
+    // com quem está / pendências de uma pessoa
+    const { nomes, achou } = pessoaDaPergunta(n, and);
+    if (achou && quer(/\b(com|pendente|pendencia|pendencias|assinar|precisa|falta|tem|quantas|quantos|quais)\b/)) {
+      return `<div class='as-tit'>✍️ Com ${esc(achou.nome)}</div><p class='as-txt'>${achou.lista.length} ${achou.lista.length === 1 ? 'medição' : 'medições'} para assinar, somando <b>${moeda(soma(achou.lista))}</b>.</p>${listaBms(achou.lista)}<div class='as-bts'>${verDash}</div>`;
+    }
+    if (quer(/\b(com quem|quem (precisa|tem|falta|deve)|quem esta|quem assina|quem segura|parad[ao] com|pendencias? por pessoa|quem cobrar)\b/)) {
+      if (!nomes.size) { const rec = and.filter((x) => !x.m.envioAss); return rec.length ? `Nenhuma medição está com um assinante agora. ${rec.length} ${rec.length === 1 ? 'medição recebida aguarda' : 'medições recebidas aguardam'} o envio para assinatura pelo setor de medição (${moeda(soma(rec))}).<div class='as-bts'>${bt('📍 Ver no Dashboard', 'filtro:rec')}</div>` : 'Nenhuma medição está esperando a assinatura de alguém agora.'; }
+      const ord = [...nomes.entries()].sort((a, b) => b[1].length - a[1].length || soma(b[1]) - soma(a[1]));
+      return `<div class='as-tit'>✍️ Com quem estão as medições</div><table class='as-tab'>${ord.map(([nome, xs]) => linhaTab(`<b>${esc(nome)}</b><br><small>${esc(xs[0].cur.setor)} · ${xs.length} ${xs.length === 1 ? 'medição' : 'medições'}${xs.some((x) => x.si.t === 'late') ? " · <b style='color:#b91c1c'>com atraso</b>" : ''}</small>`, moeda(soma(xs)))).join('')}</table><div class='as-bts'>${verDash}</div>`;
+    }
+    // contrato específico
+    const geral = quer(/\b(contratos|fornecedores|todos|maiores|maior|principais|ranking|top|geral|total)\b/);
+    const c = !geral && (quer(/\b(contrato|saldo|medido|fornecedor|empresa)\b/) || n.split(' ').length <= 4) ? acharContrato(n) : null;
+    if (c) {
+      const r = ctResumo(c); const pc = r.contratado ? (r.medido / r.contratado) * 100 : 0;
+      const doCt = and.filter((x) => x.m.contratoId === c.id);
+      return `<div class='as-tit'>📐 ${esc(c.fornecedor)} <small>· contrato ${esc(numCt(c))}</small></div><table class='as-tab'>${linhaTab('Valor contratado (com aditivos)', moeda(r.contratado))}${linhaTab('Medido', `${moeda(r.medido)} <small>(${pct(pc)})</small>`)}${linhaTab('Saldo a medir', moeda(r.saldo), true)}${linhaTab('Medições em andamento', String(doCt.length))}</table>${pc >= LIM_ADITIVO && pc < 99.99 ? `<div class='as-aviso'>Passou de ${LIM_ADITIVO}% medido: verifique o aditivo.</div>` : ''}${doCt.length ? listaBms(doCt) : ''}<div class='as-bts'>${bt('📍 Abrir o contrato', `contrato:${c.id}`)}</div>`;
+    }
+    // atrasadas
+    if (quer(/\b(atrasad[ao]s?|atraso|vencid[ao]s?|fora do prazo|sla vencido)\b/)) {
+      const xs = and.filter((x) => x.si.t === 'late');
+      if (!xs.length) return 'Nenhuma medição está atrasada agora. 👍';
+      return `<div class='as-tit'>⚠️ ${xs.length} ${xs.length === 1 ? 'medição atrasada' : 'medições atrasadas'} · ${moeda(soma(xs))}</div>${listaBms(xs)}<div class='as-bts'>${bt('📍 Ver no Dashboard', 'filtro:late')}</div>`;
+    }
+    // recebidas
+    if (quer(/\b(recebid[ao]s?|chegou|chegaram|falta enviar|nao enviad[ao]s?|aguardando envio)\b/)) {
+      const xs = and.filter((x) => !x.m.envioAss);
+      if (!xs.length) return 'Não há medições recebidas aguardando envio para assinatura.';
+      return `<div class='as-tit'>📥 ${xs.length} ${xs.length === 1 ? 'medição recebida' : 'medições recebidas'} · ${moeda(soma(xs))}</div><p class='as-txt'>Ainda não foram enviadas para assinatura.</p>${listaBms(xs)}<div class='as-bts'>${bt('📍 Ver no Dashboard', 'filtro:rec')}</div>`;
+    }
+    // concluídas
+    if (quer(/\b(conclui|concluid[ao]s?|finalizad[ao]s?|terminad[ao]s?|assinad[ao]s? por todos|completas?)\b/)) {
+      const mes = hojeISO().slice(0, 7);
+      const xs = todas.filter((x) => x.si.t === 'done' && mesConclusao(x.m, x.si.E) === mes);
+      const tm = xs.map((x) => tempoTotal(x.m)).filter((v) => v != null);
+      return `<div class='as-tit'>✅ Concluídas em ${esc(mesTxt(mes))}</div><table class='as-tab'>${linhaTab('Medições', String(xs.length))}${linhaTab('Valor', moeda(soma(xs)), true)}${tm.length ? linhaTab('Tempo médio de aprovação', fdur(tm.reduce((s, v) => s + v, 0) / tm.length)) : ''}</table>`;
+    }
+    // em assinatura / em andamento / resumo
+    if (quer(/\b(em assinatura|assinatura|andamento|aberto|abertas?|pendentes?|aprovacao|quantas medicoes|quantos boletins|resumo|situacao|status|como esta|como estao|panorama)\b/)) {
+      if (!and.length) return 'Nenhuma medição em andamento: todas já têm todas as assinaturas. ✅';
+      const rec = and.filter((x) => !x.m.envioAss); const ass = and.filter((x) => x.m.envioAss); const late = and.filter((x) => x.si.t === 'late');
+      return `<div class='as-tit'>🧭 Medições em andamento</div><table class='as-tab'>${linhaTab('Recebidas (falta enviar)', `${rec.length} · ${moeda(soma(rec))}`)}${linhaTab('Em assinatura', `${ass.length} · ${moeda(soma(ass))}`)}${linhaTab('Atrasadas', `${late.length} · ${moeda(soma(late))}`)}${linhaTab('Total', `${and.length} · ${moeda(soma(and))}`, true)}</table>${listaBms(and, 5)}<div class='as-bts'>${verDash}</div>`;
+    }
+    if (quer(/\b(maior|maiores|principais|ranking|top)\b/) && quer(/\b(contrato|contratos|fornecedor|fornecedores|saldo)\b/)) {
+      const ord = S.contratos.map((ct2) => ({ c: ct2, r: ctResumo(ct2) })).sort((a, b) => b.r.contratado - a.r.contratado).slice(0, 5);
+      return `<div class='as-tit'>🏆 Maiores contratos</div><table class='as-tab'>${ord.map((x, i) => linhaTab(`${i + 1}. ${esc(x.c.fornecedor)}<br><small>medido ${pct(x.r.contratado ? (x.r.medido / x.r.contratado) * 100 : 0)}</small>`, moeda(x.r.contratado))).join('')}</table>`;
+    }
+    // totais dos contratos
+    if (quer(/\b(total|saldo|medido|contratado|valor dos contratos|quanto falta|percentual medido)\b/) || quer(/\bquantos contratos\b/)) {
+      const rs = S.contratos.map(ctResumo); const tc = rs.reduce((s, r) => s + r.contratado, 0); const tm = rs.reduce((s, r) => s + r.medido, 0);
+      return `<div class='as-tit'>📐 Contratos</div><table class='as-tab'>${linhaTab('Contratos', String(S.contratos.length))}${linhaTab('Contratado (com aditivos)', moeda(tc))}${linhaTab('Medido', `${moeda(tm)} <small>(${pct(tc ? (tm / tc) * 100 : 0)})</small>`)}${linhaTab('Saldo a medir', moeda(tc - tm), true)}</table><div class='as-bts'>${bt('📍 Abrir Contrato', 'tela:contrato')}</div>`;
+    }
+    return null;
+  }
+  function conversa(n) {
+    if (/^(oi|ola|bom dia|boa tarde|boa noite|e ai|opa|hello|hey)\b/.test(n) && n.split(' ').length <= 4) return 'Olá! 😊 Posso mostrar <b>com quem estão as medições</b>, quais estão <b>atrasadas</b>, o <b>saldo de um contrato</b> ou explicar <b>como fazer</b> algo no controle.';
+    if (/\b(obrigad|valeu|vlw|brigad|thanks)/.test(n)) return 'Por nada! Se precisar de mais alguma coisa, é só perguntar. 👍';
+    return null;
+  }
+  const SUGESTOES = ['Com quem estão as medições?', 'Quais medições estão atrasadas?', 'Medições recebidas', 'Saldo dos contratos', 'Como cobrar uma assinatura?', 'Como funciona o controle?'];
+
+  /* ---------- tela ---------- */
+  let botao = null; let painel = null; let abrirControlador = null;
+  function msg(html, quem = 'bot') {
+    const box = painel.querySelector('#assist-msgs'); const m = document.createElement('div');
+    m.className = `as-msg ${quem}`; m.innerHTML = html; box.appendChild(m); box.scrollTop = box.scrollHeight; return m;
+  }
+  const chips = (lista) => `<div class='as-chips'>${lista.map((s) => `<button type='button' class='as-chip' data-perg='${esc(s)}'>${esc(s)}</button>`).join('')}</div>`;
+  function resposta(r) {
+    const x = TAREFAS[r.d.i];
+    let html = `<div class='as-tit'>${x.t}</div>${x.texto ? `<p class='as-txt'>${x.texto}</p>` : ''}${x.passos && x.passos.length ? `<ol class='as-passos'>${x.passos.map((p) => `<li>${p}</li>`).join('')}</ol>` : ''}`;
+    const bts = [];
+    if (x.tela) bts.push(bt('📍 Ir para a tela', `tela:${x.tela}`));
+    if (x.menu === 'controlador') bts.push(bt('🛠️ Abrir o Controlador', 'controlador'));
+    if (bts.length) html += `<div class='as-bts'>${bts.join('')}</div>`;
+    return html;
+  }
+  function enviar(texto) {
+    const inp = painel.querySelector('#assist-inp'); const perg = String(texto != null ? texto : inp.value).trim(); if (!perg) return;
+    inp.value = ''; msg(esc(perg), 'eu');
+    const sug = painel.querySelector('#assist-sug'); if (sug) sug.style.display = 'none';
+    const m = msg("<span class='as-dig'><i></i><i></i><i></i></span>");
+    setTimeout(() => {
+      try {
+        const n = norm(perg);
+        const cv = conversa(n); if (cv) { m.innerHTML = cv; return; }
+        const dd = dados(perg); if (dd) { m.innerHTML = dd; return; }
+        const res = buscar(perg);
+        if (res.length && res[0].cob >= 0.5 && res[0].sc >= 2.4) {
+          const outros = res.slice(1).filter((r) => r.sc >= res[0].sc * 0.55).slice(0, 2);
+          m.innerHTML = resposta(res[0]) + (outros.length ? `<div class='as-outros'>Talvez você queira: ${outros.map((r) => `<a href='#' data-perg='${esc(r.d.t)}'>${esc(r.d.t)}</a>`).join(' · ')}</div>` : '');
+        } else if (res.length) {
+          m.innerHTML = `Não encontrei uma resposta exata. Algum destes assuntos ajuda?${chips(res.slice(0, 4).map((r) => r.d.t))}`;
+        } else {
+          m.innerHTML = `Não encontrei uma resposta para isso. Eu sei ajudar com:${chips(SUGESTOES)}`;
+        }
+      } catch (e) { m.innerHTML = 'Não consegui responder agora. Tente perguntar de outro jeito.'; }
+      painel.querySelector('#assist-msgs').scrollTop = 1e9;
+    }, 380);
+  }
+  function acao(a) {
+    fechar();
+    if (!app) return;
+    if (a.startsWith('tela:')) { app.navegar(a.slice(5)); window.scrollTo(0, 0); return; }
+    if (a.startsWith('filtro:')) { dbFiltro.sit = a.slice(7); app.navegar('dashboard'); window.scrollTo(0, 0); return; }
+    if (a.startsWith('contrato:')) { const c = ct(a.slice(9)); app.navegar('contrato'); if (c) abrirContratoPainel(c); return; }
+    if (a === 'controlador' && abrirControlador) abrirControlador();
+  }
+  function abrir() {
+    if (!painel) {
+      painel = document.createElement('div'); painel.id = 'assist-painel'; painel.setAttribute('role', 'dialog'); painel.setAttribute('aria-label', 'Assistente do Controle');
+      painel.innerHTML = "<div class='as-cab'><span>💬 Assistente do Controle</span><button type='button' class='as-x' title='Fechar' aria-label='Fechar'>✕</button></div>"
+        + "<div class='as-msgs' id='assist-msgs'><div class='as-msg bot'>Olá! Posso mostrar <b>com quem estão as medições</b>, quais estão <b>atrasadas</b> ou <b>recebidas</b>, o <b>saldo de um contrato</b> e explicar <b>como fazer</b> algo no controle.</div>"
+        + `<div id='assist-sug'>${chips(SUGESTOES)}</div></div>`
+        + "<form class='as-form'><input id='assist-inp' type='text' autocomplete='off' placeholder='Digite sua pergunta…' aria-label='Sua pergunta'><button type='submit' class='as-env' title='Enviar' aria-label='Enviar'>➤</button></form>";
+      painel.querySelector('.as-x').addEventListener('click', fechar);
+      painel.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); enviar(); });
+      painel.addEventListener('click', (e) => {
+        const p = e.target.closest('[data-perg]'); if (p) { e.preventDefault(); enviar(p.getAttribute('data-perg')); return; }
+        const a = e.target.closest('[data-acao]'); if (a) acao(a.getAttribute('data-acao'));
+      });
+      document.body.appendChild(painel);
+    }
+    painel.classList.add('on'); botao.classList.add('aberto');
+    setTimeout(() => painel.querySelector('#assist-inp').focus(), 60);
+  }
+  function fechar() { if (painel) painel.classList.remove('on'); if (botao) botao.classList.remove('aberto'); }
+  function iniciar() {
+    botao = document.createElement('button'); botao.type = 'button'; botao.id = 'assist-btn';
+    botao.title = 'Assistente: pergunte sobre as medições ou como fazer algo'; botao.innerHTML = '<span>💬</span><b>Assistente</b>';
+    botao.addEventListener('click', () => (painel && painel.classList.contains('on') ? fechar() : abrir()));
+    document.body.appendChild(botao);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && painel && painel.classList.contains('on')) fechar(); });
+    // só aparece dentro do controle (some na tela de entrada)
+    const sync = () => { const dentro = Boolean(app); botao.style.display = dentro ? '' : 'none'; if (!dentro) fechar(); };
+    new MutationObserver(sync).observe(document.body, { childList: true }); sync();
+  }
+  return { iniciar, abrir, fechar, enviar, definirControlador: (fn) => { abrirControlador = fn; } };
+})();
+assistente.iniciar();
 
 })();
 </script>
