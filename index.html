@@ -188,6 +188,68 @@
 .pv-rodape-links{margin-bottom:4px}
 .pv-link{font-size:11.5px;color:#64748b;text-decoration:none;cursor:pointer}.pv-link:hover{color:#1e293b;text-decoration:underline}
 </style>
+<style id="v216-nova-medicao">
+/* v2.16: Nova medição em 4 etapas numeradas, itens fáceis de preencher (qtd, % ou valor) e barra de total fixa */
+.nm-sec{border:1px solid var(--ctc-color-border);border-radius:14px;background:#fff;overflow:hidden}
+.nm-sec__cab{display:flex;align-items:center;gap:12px;padding:11px 16px;background:#f8fafc;border-bottom:1px solid var(--ctc-color-border)}
+.nm-sec__n{flex:none;width:28px;height:28px;border-radius:50%;background:#1e3a5f;color:#fdb913;display:grid;place-items:center;font-weight:800;font-size:14px}
+.nm-sec__cab b{display:block;color:#0f172a;font-size:14.5px}.nm-sec__cab small{display:block;color:#64748b;font-size:12px;margin-top:1px}
+.nm-sec__ac{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nm-sec__corpo{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.nm-sec__corpo--tab{padding:0;gap:0}
+.nm-form .ctc-form-grid{grid-template-columns:minmax(0,2.2fr) repeat(4,minmax(0,1fr))}
+.nm-num[readonly]{font-weight:800;color:#1e3a5f;background:#eef2f7;cursor:default}
+.nm-auto{display:block;font-size:11px;color:#16a34a;font-weight:600;margin-top:3px}
+.or-linha{flex-wrap:nowrap}.or-pos{min-width:26px}.or-txt{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 320px;max-width:440px}
+.or-nome{max-width:420px}.or-nome.is-mudou{border-color:#d97706;background:#fffbeb;font-weight:600}
+.or-rodape{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.or-guardar{font-size:12.5px;color:#475569}
+@media (max-width:700px){.or-linha{flex-wrap:wrap}}
+.lg-forn{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lg-forn__img{display:grid;place-items:center;width:110px;height:44px;border:1px dashed #cbd5e1;border-radius:8px;background:#fff;overflow:hidden}
+.lg-forn__img img{max-width:100%;max-height:100%;object-fit:contain}.lg-forn__img small{font-size:11px;color:#94a3b8}.lg-forn__bt{display:flex;gap:4px}
+.nm-linha2{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.nm-logo{margin-left:auto;display:flex;align-items:center;gap:8px}.nm-logo>small{font-size:12px;color:#64748b}
+@media (max-width:900px){.nm-logo{margin-left:0}}
+.nm-atalhos{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:#64748b}
+.nm-ct{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) minmax(170px,1.3fr);gap:12px;align-items:center;padding:10px 14px;border-radius:10px;background:#f1f5f9}
+.nm-ct>div{display:flex;flex-direction:column;gap:2px;min-width:0}.nm-ct small{font-size:10.5px;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
+.nm-ct b{font-size:14px;color:#0f172a;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm-ct .nm-bar__b{width:100%;height:8px}
+.nm-ferr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--ctc-color-border)}
+.nm-ferr input[type=search]{max-width:280px}
+.nm-dica{font-size:12px;color:#64748b;margin-left:auto;font-weight:600}
+.nm-tab-wrap{overflow-x:auto}
+.nm-tab{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.nm-tab th{background:#1e293b;color:#fff;font-weight:600;font-size:11.5px;padding:7px 10px;text-align:right;white-space:nowrap}
+.nm-tab th.l{text-align:left}.nm-tab th.nm-g{background:#b45309;text-align:center}.nm-tab th.nm-g2{background:#d97706}
+.nm-tab td{padding:6px 10px;border-bottom:1px solid #eef2f7;text-align:right;font-variant-numeric:tabular-nums;vertical-align:middle;white-space:nowrap;color:#334155}
+.nm-tab td.l{text-align:left;white-space:normal;min-width:230px}
+.nm-it b{color:#0f172a;font-weight:600;white-space:pre-wrap}.nm-it small{display:block;color:#64748b;font-size:11px;margin-top:2px}
+.nm-tab td.nm-in{background:#fffbeb;padding:5px 5px}
+.nm-tab td.nm-in input{width:100%;min-width:82px;box-sizing:border-box;padding:7px 8px;border:1px solid #f0c46b;border-radius:8px;background:#fff;text-align:right;font:inherit;font-weight:600;color:#0f172a;font-variant-numeric:tabular-nums}
+.nm-tab td.nm-in input:hover{border-color:#d97706}
+.nm-tab td.nm-in input:focus{outline:none;border-color:#1e3a5f;box-shadow:0 0 0 3px rgba(30,58,95,.2)}
+.nm-tab td.nm-in input::placeholder{color:#d6c39a;font-weight:400}
+.nm-tab tr.is-ativo td{background:#fefce8}.nm-tab tr.is-ativo td:first-child{box-shadow:inset 4px 0 0 #fdb913}.nm-tab tr.is-ativo td.nm-in{background:#fef3c7}
+.nm-tab tr.is-zerado td{color:#94a3b8}.nm-tab tr.is-zerado .nm-it b{color:#94a3b8}.nm-tab tr.is-zerado td.nm-in{background:#f8fafc}
+.nm-tab tr.is-zerado td.nm-in input{border-color:#e2e8f0}
+.nm-tab tr.is-excede td{background:#fef2f2}.nm-tab tr.is-excede td:first-child{box-shadow:inset 4px 0 0 #dc2626}.nm-tab tr.is-excede .nm-sa{color:#b91c1c;font-weight:700}
+.nm-tab tfoot td{background:#f1f5f9;font-weight:800;color:#0f172a;border-top:2px solid #cbd5e1;padding:9px 10px}
+.nm-bar{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.nm-bar small{font-size:10.5px;color:#64748b}
+.nm-bar__b{display:block;width:84px;height:5px;border-radius:3px;background:#e2e8f0;overflow:hidden}
+.nm-bar__b u{display:block;height:100%;width:var(--p);background:var(--c,#16a34a);text-decoration:none}
+.nm-tudo{all:unset;cursor:pointer;font-size:11px;font-weight:700;color:#1e3a5f;padding:3px 8px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;white-space:nowrap}
+.nm-tudo:hover{background:#eff6ff;border-color:#1e3a5f}.nm-tudo:focus-visible{outline:2px solid #fdb913;outline-offset:1px}
+.nm-sub{font-size:11.5px;font-weight:700;color:#1e3a5f;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.nm-fech{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:18px;align-items:start}
+.nm-tot{border:1px solid var(--ctc-color-border);border-radius:12px;overflow:hidden;margin-top:8px}
+.nm-tot>div{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;font-size:13px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums;color:#334155}
+.nm-tot>div.f{background:#eef2f7;font-weight:800;color:#1e3a5f}
+.nm-tot>div.liq{background:#1e3a5f;color:#fff;font-size:14.5px;font-weight:800;border:0;padding:12px}
+.ctc-modal__body>.nm-barra{position:sticky;bottom:-18px;z-index:3;margin:12px -18px -18px;padding:10px 18px;background:#fff;border-top:1px solid var(--ctc-color-border);box-shadow:0 -8px 18px rgba(15,23,42,.08);display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.nm-barra__n{display:flex;flex-direction:column}.nm-barra__n small{font-size:10.5px;color:#64748b;text-transform:uppercase;letter-spacing:.04em}
+.nm-barra__n b{font-size:17px;color:#0f172a;font-variant-numeric:tabular-nums}.nm-barra__n.liq b{color:#1e3a5f}
+.nm-barra__sit{margin-left:auto}
+@media (max-width:900px){.nm-form .ctc-form-grid{grid-template-columns:1fr 1fr}.nm-form .ctc-form-grid>:first-child{grid-column:1/-1}.nm-ct{grid-template-columns:1fr 1fr}.nm-ct>:first-child,.nm-ct>:last-child{grid-column:1/-1}.nm-fech{grid-template-columns:1fr}.nm-dica{margin-left:0}.nm-ferr input[type=search]{max-width:none}.ctc-modal__body>.nm-barra{gap:12px}.nm-barra__sit{margin-left:0;width:100%}}
+</style>
 <style id="v213-contrato-guia">
 /* v2.13: tela de Contrato no Modelo B (KPIs, abas Contratos | Medições, barra de medido, situação) */
 .ct-abas{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -7096,7 +7158,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.15.0  (v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.16.0  (v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -7752,7 +7814,9 @@ function ctResumo(c) {
 }
 const ordemMed = (cid) => S.medicoes.filter((m) => m.contratoId === cid)
   .sort((a, b) => String(a.numero).localeCompare(String(b.numero), 'pt-BR', { numeric: true }));
-const proxNumMed = (cid) => String(S.medicoes.filter((m) => m.contratoId === cid).length + 1).padStart(2, '0');
+/* v2.16: próximo BM = maior número já lançado no contrato + 1 (sem repetir, mesmo com BM excluído) */
+const medsDoContrato = (cid, exceto) => S.medicoes.filter((m) => m.contratoId === cid && m.id !== exceto);
+const proxNumMed = (cid) => { const l = medsDoContrato(cid); const maior = l.reduce((a, m) => Math.max(a, numBm(m) || 0), 0); return String(Math.max(maior, l.length) + 1).padStart(2, '0'); };
 
 /* ---- configurações (cfg) ---- */
 function assExtras() {
@@ -8254,6 +8318,7 @@ function sitContrato(cid) {
 function sitMedicao(m) {
   const { si, cur } = estado(m);
   if (si.t === 'done') return { t: 'Concluída', v: 'success' };
+  if (m.elaboracao && !m.envioAss) return { t: 'Em elaboração', v: 'neutral' };
   if (!m.envioAss) return { t: 'Recebida', v: 'info' };
   const onde = cur ? (cur.k === 'envioAss' ? '' : ` · ${cur.setor}`) : '';
   return si.t === 'late' ? { t: `Atrasada${onde}`, v: 'danger' } : { t: `Em assinatura${onde}`, v: 'warning' };
@@ -8287,7 +8352,7 @@ function paginaContrato() {
 
 /* v2.15: página "Medições" (item próprio no menu) — KPIs por situação e a tabela por BM */
 function kpisMedicoes() {
-  const cont = { success: 0, warning: 0, danger: 0, info: 0 };
+  const cont = { success: 0, warning: 0, danger: 0, info: 0, neutral: 0 };
   S.medicoes.forEach((m) => { const v = sitMedicao(m).v; cont[v] = (cont[v] || 0) + 1; });
   const k = (n, rotulo, sub, cor, fundo, icone) => comVars(h('div', { class: 'db-k' },
     h('span', { class: 'db-k__ic' }, criarIcone(icone, 20)),
@@ -8296,7 +8361,7 @@ function kpisMedicoes() {
   return h('div', { class: 'db-ks' },
     k(String(S.medicoes.length), S.medicoes.length === 1 ? 'medição lançada' : 'medições lançadas', `${S.contratos.length} contrato(s)`, '#1e3a5f', '#eff6ff', 'tabela'),
     k(String(cont.success), 'concluídas', `${pct(cont.success)} do total`, '#16a34a', '#f0fdf4', 'sucesso'),
-    k(String(cont.warning + cont.info), 'em andamento', `${cont.info} recebida(s) · ${cont.warning} em assinatura`, '#d97706', '#fffbeb', 'editar'),
+    k(String(cont.warning + cont.info + cont.neutral), 'em andamento', `${cont.neutral ? `${cont.neutral} em elaboração · ` : ''}${cont.info} recebida(s) · ${cont.warning} em assinatura`, '#d97706', '#fffbeb', 'editar'),
     k(String(cont.danger), 'atrasadas', cont.danger ? 'passaram do SLA' : 'nenhuma', '#dc2626', '#fef2f2', 'alerta'));
 }
 function paginaMedicoesMenu() {
@@ -8342,8 +8407,28 @@ function paginaContratos() {
   return [h('div', { class: 'ctc-toolbar' }, h('span', { class: 'ctc-title-panel' }, 'Contratos')), filtros.elemento, criarPainel({ titulo: 'Contratos cadastrados', icone: 'documento', semEspaco: true, conteudo: tabela.elemento }).elemento];
 }
 
+/* v2.16: logo do fornecedor (sai no cabeçalho do BM em PDF). Fica no contrato, reduzida para ~400 px. */
+function campoLogoForn(obter, definir) {
+  const caixa = h('div', { class: 'lg-forn' });
+  const entrada = h('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/svg+xml', class: 'ctc-hidden', onChange: async (ev) => {
+    const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+    if (!/^image\//.test(f.type)) { toast.erro('Arquivo inválido', 'Escolha uma imagem (PNG, JPG, WEBP ou SVG).'); return; }
+    try { definir(await comprimirImagem(f, 400, 0.88)); desenhar(); toast.sucesso('Logo incluída', 'Ela sai no cabeçalho do BM em PDF.'); } catch (e) { toast.erro('Não foi possível ler a imagem', String(e?.message || e)); }
+  } });
+  function desenhar() {
+    const lg = obter();
+    caixa.replaceChildren(entrada,
+      h('span', { class: 'lg-forn__img' }, lg ? h('img', { src: lg, alt: 'Logo do fornecedor' }) : h('small', {}, 'sem logo')),
+      h('span', { class: 'lg-forn__bt' },
+        criarBotao({ texto: lg ? 'Trocar logo' : 'Incluir logo do fornecedor', icone: 'upload', variante: 'outline', tamanho: 'sm', onClick: () => entrada.click() }),
+        lg ? criarBotao({ icone: 'lixeira', variante: 'ghost', tamanho: 'sm', titulo: 'Remover a logo', onClick: () => { definir(''); desenhar(); } }) : ''));
+  }
+  desenhar();
+  return caixa;
+}
+
 function abrirContrato(c = null) {
-  const msg = criarMensagem();
+  const msg = criarMensagem(); let logoCt = c?.logo || '';
   const formulario = criarFormulario({
     colunas: 3, semBotoes: true,
     valores: c ? { numero: c.numero, fornecedor: c.fornecedor, cnpj: c.cnpj, data: c.data, valor: c.valor, objeto: c.objeto, ctNome: c.contato?.nome, ctEmail: c.contato?.email, ctTel: c.contato?.tel } : {},
@@ -8415,7 +8500,7 @@ function abrirContrato(c = null) {
     });
     if (erro) { msg.mostrar(erro); return; }
     if (!itens.length) { msg.mostrar('Cadastre ao menos um item.'); return; }
-    const base = { numero, fornecedor: forn, cnpj: v.cnpj || '', data: v.data || '', objeto: v.objeto || '', valor: num(v.valor) };
+    const base = { numero, fornecedor: forn, cnpj: v.cnpj || '', data: v.data || '', objeto: v.objeto || '', valor: num(v.valor), logo: logoCt };
     const contato = { nome: v.ctNome || '', email: v.ctEmail || '', tel: v.ctTel || '' };
     if (c) {
       const adItens = c.itens.filter((i) => i.origemAditivo);
@@ -8435,6 +8520,7 @@ function abrirContrato(c = null) {
     tamanho: 'xl', destruirAoFechar: true,
     conteudo: [
       formulario.elemento,
+      campoLivre('Logo do fornecedor (sai no BM em PDF)', campoLogoForn(() => logoCt, (v) => { logoCt = v; })),
       h('div', { class: 'ctc-toolbar' }, h('span', { class: 'ctc-title-panel' }, 'Itens do contrato'), h('span', { class: 'ctc-spacer' }),
         criarBotao({ texto: 'Adicionar item', icone: 'mais', variante: 'outline', tamanho: 'sm', onClick: () => addLinha() })),
       tabelaEditavel([['Código'], ['Descrição'], ['Un.'], ['Quantidade', 1], ['Valor unitário (R$)', 1], ['Total (R$)', 1], ['']], corpo, rodape),
@@ -8647,6 +8733,7 @@ function paginaMedicoes() {
         render: (_, l) => (l.grupo ? '' : h('div', { class: 'ctc-btn-group' },
           criarBotao({ texto: 'Abrir', variante: 'ghost', tamanho: 'sm', onClick: () => abrirWork(l.m.id) }),
           criarBotao({ texto: 'Detalhe', variante: 'ghost', tamanho: 'sm', onClick: () => abrirDetalheMedicao(l.m) }),
+          criarBotao({ icone: 'documento', variante: 'ghost', tamanho: 'sm', titulo: `BM ${l.m.numero} em PDF`, onClick: () => gerarPdfBm(l.m) }),
           criarBotao({ icone: 'editar', variante: 'ghost', tamanho: 'sm', titulo: 'Editar', apenasEdicao: true, onClick: () => abrirMedicao(l.m) }),
           criarBotao({ icone: 'lixeira', variante: 'ghost', tamanho: 'sm', titulo: 'Excluir', apenasEdicao: true, onClick: () => excluirMedicao(l.m) }))),
       },
@@ -8696,106 +8783,538 @@ function abrirDetalheMedicao(m) {
   }).abrir();
 }
 
+/* =============================================================================
+   v2.16: medição feita inteira no controle — BM por quantidade, fechamento (descontos,
+   acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, aprovação no controle
+   e a fila "A pagar" do financeiro.
+   ========================================================================== */
+const TIPOS_AJUSTE = [['desconto', 'Desconto'], ['acrescimo', 'Acréscimo'], ['retencao', 'Retenção contratual'], ['adiantamento', 'Desconto de adiantamento']];
+const escH = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+/** Preço unitário do item (com aditivos): valor atual / quantidade atual. */
+function puItem(c, it) { const k = itemCalc(c, it); return k.qtdAtual ? k.contratado / k.qtdAtual : (Number(it.vu) || 0); }
+/** Quantidade de uma linha da medição (medições antigas só têm o valor: quantidade = valor / P.U.). */
+function qtdLinha(c, it, l) {
+  if (!l) return 0;
+  if (l.qtd != null && l.qtd !== '') return Number(l.qtd) || 0;
+  const pu = puItem(c, it); return pu ? l.valor / pu : 0;
+}
+const fmtQtd = (q) => { const r = Math.round((Number(q) || 0) * 10000) / 10000; return formatarNumero(r, Number.isInteger(r) ? 0 : Number.isInteger(r * 100) ? 2 : 4); };
+const numBm = (m) => { const n = parseFloat(String(m.numero || '').replace(',', '.')); return Number.isFinite(n) ? n : 0; };
+/** Acumulado do item nas medições ANTERIORES a esta (pelo número do BM). */
+function anteriorItem(m, c, it) {
+  let q = 0; let v = 0;
+  S.medicoes.forEach((x) => {
+    if (x.contratoId !== m.contratoId || x.id === m.id) return;
+    const antes = numBm(x) < numBm(m) || (numBm(x) === numBm(m) && String(x.criadoEm || '') < String(m.criadoEm || ''));
+    if (!antes) return;
+    const l = x.linhas.find((y) => y.itemId === it.id);
+    if (l) { v += l.valor; q += qtdLinha(c, it, l); }
+  });
+  return { q, v: r2(v) };
+}
+/** Fechamento do BM: serviços + reajuste + acréscimos − descontos = bruto da NF; − retenção − adiantamento = líquido. */
+function bmTotais(m) {
+  const serv = medTotal(m); const aj = m.ajustes || [];
+  const s = (t) => r2(aj.filter((a) => a.tipo === t).reduce((x, a) => x + (Number(a.valor) || 0), 0));
+  const reaj = r2(Number(m.reajuste) || 0);
+  const acr = s('acrescimo'); const desc = s('desconto'); const ret = s('retencao'); const adi = s('adiantamento');
+  const bruto = r2(serv + reaj + acr - desc);
+  return { serv, reaj, acr, desc, ret, adi, bruto, liquido: r2(bruto - ret - adi) };
+}
+const nomeObraBm = () => (S.cfg && S.cfg.obraBm) || (usuarioKZ && usuarioKZ.sigla) || '';
+const nomeSetorAss = (e) => String(e.n || '').replace(/^Assinatura\s+/i, '');
+
+/* ---- BM em PDF (página pronta para imprimir / salvar em PDF) ---- */
+function gerarPdfBm(m) {
+  const c = ct(m.contratoId); if (!c) return;
+  const w = window.open('', '_blank');
+  if (!w) { toast.erro('Janela bloqueada', 'Libere as janelas (pop-ups) deste site para gerar o BM.'); return; }
+  const n2 = (v) => formatarNumero(v || 0, 2);
+  const T = bmTotais(m); let tc = 0; let tant = 0;
+  const linhas = c.itens.map((it) => {
+    const k = itemCalc(c, it); const pu = puItem(c, it); const a = anteriorItem(m, c, it);
+    const l = m.linhas.find((y) => y.itemId === it.id); const qm = qtdLinha(c, it, l); const vm = l ? l.valor : 0;
+    const qa = a.q + qm; const va = r2(a.v + vm);
+    tc += k.contratado; tant += a.v;
+    return `<tr class="${vm ? 'med' : ''}"><td>${escH(it.codigo)}</td><td class="d">${escH(it.descricao)}</td><td class="n">${fmtQtd(k.qtdAtual)}</td><td class="c">${escH(it.unidade || '')}</td><td class="n">${n2(pu)}</td><td class="n">${n2(k.contratado)}</td>`
+      + `<td class="n q">${fmtQtd(a.q)}</td><td class="n q b">${fmtQtd(qm)}</td><td class="n q">${fmtQtd(qa)}</td><td class="n q">${fmtQtd(k.qtdAtual - qa)}</td>`
+      + `<td class="n">${n2(a.v)}</td><td class="n b">${n2(vm)}</td><td class="n">${n2(va)}</td><td class="n">${n2(k.contratado - va)}</td><td class="n">${k.contratado ? fmtPct((va / k.contratado) * 100) : '—'}</td></tr>`;
+  }).join('');
+  tc = r2(tc); tant = r2(tant); const tacum = r2(tant + T.serv);
+  const aj = (m.ajustes || []).filter((a) => a.valor);
+  const nomeTipo = Object.fromEntries(TIPOS_AJUSTE);
+  const tabAj = aj.length ? `<h3>Descontos, acréscimos e retenções</h3><table><thead><tr><th>Tipo</th><th>Descrição</th><th class="n">Valor (R$)</th></tr></thead><tbody>${aj.map((a) => `<tr><td>${escH(nomeTipo[a.tipo] || a.tipo)}</td><td class="d">${escH(a.descricao || '')}</td><td class="n">${a.tipo === 'acrescimo' ? '' : '− '}${n2(a.valor)}</td></tr>`).join('')}</tbody></table>` : '';
+  const lr = (t, v, cls = '') => `<tr class="${cls}"><td>${t}</td><td class="n">${v < 0 ? '− ' : ''}R$ ${n2(Math.abs(v || 0))}</td></tr>`;
+  const resumo = `<table class="tot">${lr('Reajuste', T.reaj)}${lr('Total dos serviços medidos', T.serv)}${lr('Total dos acréscimos no mês', T.acr)}${lr('Total dos descontos no mês', -T.desc)}${lr('Valor bruto da NF', T.bruto, 'fo')}${lr('Total de retenção contratual', -T.ret)}${lr('Total de desconto de adiantamento', -T.adi)}${lr('Valor líquido antes da apuração de impostos', T.liquido, 'fo')}</table>`;
+  const rd = c.reidi || {}; const sim = rd.tem === 'SIM';
+  const reidiTit = sim ? 'REIDI — CONTRATADA COM BENEFÍCIO: NF COM SUSPENSÃO DE PIS/COFINS' : rd.tem === 'NÃO' ? 'REIDI — CONTRATADA SEM BENEFÍCIO: NF COM TRIBUTAÇÃO NORMAL DE PIS/COFINS' : 'REIDI — NÃO INFORMADO';
+  const reidiOri = sim ? 'EMITIR NF COM SUSPENSÃO DE PIS/COFINS (REIDI — INFORMAR ATO/ADE NA NF)' : rd.tem === 'NÃO' ? 'EMITIR NF COM PIS/COFINS NORMAL (SEM SUSPENSÃO — REIDI NÃO SE APLICA)' : '—';
+  const reidi = `<table class="reidi ${sim ? 'sim' : ''}"><thead><tr><th colspan="5" class="rt">${reidiTit}</th></tr><tr><th>Contratada</th><th>Benefício do REIDI? (sim / não)</th><th>Ato / ADE de habilitação</th><th>Vigência (a partir de)</th><th>Orientação para emissão da nota fiscal</th></tr></thead>`
+    + `<tbody><tr><td>${escH(c.fornecedor)}</td><td class="c"><b>${escH(rd.tem || '—')}</b></td><td class="c">${escH(rd.ato || '—')}</td><td class="c">${rd.vigencia ? escH(dt(rd.vigencia)) : '—'}</td><td><b>${reidiOri}</b></td></tr></tbody></table>`;
+  const ass = etapas(m).filter((e) => ehAss(e.k)).map((e) => {
+    const inf = (m.assInfo || {})[e.k] || {}; const nome = inf.nome || contato(m, e.k).nome || '';
+    return `<div class="ass"><div class="lin">${m[e.k] ? `<small>${escH(inf.forma || 'Assinado')} · ${escH(fdt(m[e.k]))}</small>` : ''}</div><b>${escH(nomeSetorAss(e))}</b><span>${escH(nome)}</span></div>`;
+  }).join('');
+  const css = `@page{size:A4 landscape;margin:9mm}*{box-sizing:border-box}body{font:11px/1.35 Segoe UI,Arial,sans-serif;color:#0f172a;margin:0;padding:14px}
+.barra{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}.barra button{font:600 13px Segoe UI,Arial;padding:8px 14px;border-radius:8px;border:1px solid #1e3a5f;background:#1e3a5f;color:#fff;cursor:pointer}
+header{display:flex;align-items:center;gap:16px;border-bottom:3px solid #1e3a5f;padding-bottom:8px}header img{height:46px}header h1{font-size:16px;margin:0;color:#1e3a5f}header .tit{flex:1;text-align:center}header .bm{margin-left:auto;text-align:right}header img.forn{height:50px;max-width:190px;object-fit:contain;margin-left:auto}header img.forn+.bm{margin-left:18px;padding-left:16px;border-left:1px solid #cbd5e1}header .bm b{font-size:20px;color:#1e3a5f}
+.info{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid #cbd5e1;margin:8px 0}.info div{padding:4px 7px;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}.info small{display:block;color:#64748b;font-size:9px;text-transform:uppercase}.info b{font-size:11.5px}
+table{width:100%;border-collapse:collapse;margin:4px 0 8px}th{background:#1e3a5f;color:#fff;font-weight:600;font-size:9.5px;padding:4px;border:1px solid #1e3a5f}td{border:1px solid #e2e8f0;padding:3px 4px;vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.c{text-align:center}td.d{min-width:200px}td.q{background:#f8fafc}td.b{font-weight:700}tr.med td{background:#fffbeb}tr.med td.q{background:#fef3c7}tfoot td{font-weight:700;background:#eef2f7}
+thead tr.g th{background:#334155}h3{font-size:11.5px;margin:10px 0 2px;color:#1e3a5f}
+.resumo{width:55%;margin-left:auto}.tot td{padding:4px 7px}.tot tr.fo td{font-weight:800;background:#eef2f7;color:#1e3a5f}
+table.reidi{margin-top:10px}table.reidi th{background:#334155;font-size:9.5px}table.reidi th.rt{background:#1e3a5f;font-size:11px;text-align:left;padding:6px 8px}table.reidi.sim th.rt{background:#15803d}table.reidi td{padding:5px 6px}
+.obs{white-space:pre-wrap;border:1px solid #cbd5e1;border-radius:4px;padding:8px 10px;min-height:46px}
+.asss{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:18px}.ass{text-align:center;font-size:10px}.ass .lin{border-bottom:1px solid #0f172a;height:34px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px;color:#15803d}.ass b{display:block;margin-top:3px}.ass span{color:#475569}
+footer{margin-top:12px;color:#94a3b8;font-size:9px;text-align:right}@media print{.barra{display:none}body{padding:0}}`;
+  const pp = tc ? (tacum / tc) * 100 : 0;
+  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>BM ${escH(m.numero)} - ${escH(c.fornecedor)}</title><style>${css}</style></head><body>
+<div class="barra"><button onclick="window.print()">Imprimir / salvar em PDF</button></div>
+<header><img src="${LOGO_FUNDO_CLARO || ''}" alt="Logo"><div class="tit"><h1>BOLETIM DE MEDIÇÃO DE SERVIÇOS TERCEIRIZADOS</h1><div>${escH(nomeObraBm())}</div></div>${c.logo ? `<img class="forn" src="${c.logo}" alt="Logo do fornecedor">` : ''}<div class="bm"><small>BM nº</small><br><b>${escH(m.numero)}</b></div></header>
+<div class="info"><div><small>Contratado</small><b>${escH(c.fornecedor)}</b>${c.cnpj ? `<br>CNPJ ${escH(c.cnpj)}` : ''}</div><div><small>Contrato / pedido nº</small><b>${escH(numCt(c))}</b></div><div><small>Período da medição</small><b>${escH(dt(m.ini))} a ${escH(dt(m.fim))}</b></div><div><small>Data</small><b>${escH(dt(m.data))}</b></div><div><small>Objeto</small><b>${escH(c.objeto || '')}</b></div>
+<div><small>Total contratado</small><b>R$ ${n2(tc)}</b></div><div><small>Valor medido no mês</small><b>R$ ${n2(T.serv)}</b></div><div><small>Acumulado atual</small><b>R$ ${n2(tacum)}</b></div><div><small>Saldo contratual</small><b>R$ ${n2(tc - tacum)}</b></div><div><small>% total medido</small><b>${fmtPct(pp)}</b></div></div>
+<table><thead><tr class="g"><th colspan="6">CONTRATO</th><th colspan="4">QUANTIDADES</th><th colspan="5">VALORES (R$)</th></tr><tr><th>Item</th><th>Descrição dos serviços</th><th class="n">Qtd</th><th>Un.</th><th class="n">P.U.</th><th class="n">Valor total</th><th class="n">Acum. ant.</th><th class="n">No mês</th><th class="n">Acum. atual</th><th class="n">Saldo</th><th class="n">Anterior</th><th class="n">No mês</th><th class="n">Acum. atual</th><th class="n">Saldo</th><th class="n">%</th></tr></thead>
+<tbody>${linhas}</tbody><tfoot><tr><td colspan="5">TOTAIS</td><td class="n">${n2(tc)}</td><td colspan="4"></td><td class="n">${n2(tant)}</td><td class="n">${n2(T.serv)}</td><td class="n">${n2(tacum)}</td><td class="n">${n2(tc - tacum)}</td><td class="n">${fmtPct(pp)}</td></tr></tfoot></table>
+${tabAj}<div class="resumo"><h3>Resumo da medição</h3>${resumo}</div>${reidi}<h3>Observação</h3><div class="obs">${escH(m.obs || '—')}</div>
+<div class="asss">${ass}<div class="ass"><div class="lin"></div><b>Contratada</b><span>${escH(c.fornecedor)}</span></div></div>
+<footer>Gerado pelo Controle de Medição em ${escH(fdt(agoraLocal()))}</footer><\/body><\/html>`;
+  w.document.open(); w.document.write(html); w.document.close();
+  logEv(m, 'BM em PDF gerado', `${moeda(T.serv)} · líquido ${moeda(T.liquido)}`);
+}
+
+/* ---- resumo para e-mail (posição do contrato após o BM) ---- */
+function resumoEmailBm(m) {
+  const c = ct(m.contratoId); const n2 = (v) => formatarNumero(v || 0, 2);
+  const assunto = `${nomeObraBm() ? `${nomeObraBm()} - ` : ''}${c.fornecedor} - posição do contrato após o BM ${m.numero}`;
+  const td = 'border:1px solid #cbd5e1;padding:4px 6px;font:12px Segoe UI,Arial'; const tdn = `${td};text-align:right`;
+  const th = 'border:1px solid #1e3a5f;padding:4px 6px;background:#1e3a5f;color:#fff;font:600 12px Segoe UI,Arial';
+  const cab = ['Item', 'Descrição', 'Qtd contr.', 'P.U. (R$)', 'Valor contratado (R$)', 'Acum. anterior', `BM ${m.numero}`, 'Acum. atual', 'Saldo', `Valor BM ${m.numero} (R$)`, 'Acum. atual (R$)', 'Saldo (R$)', '% medido'];
+  const txt = [cab.join('\t')]; let tc = 0; let tm = 0; let ta = 0;
+  const rows = c.itens.map((it) => {
+    const k = itemCalc(c, it); const pu = puItem(c, it); const a = anteriorItem(m, c, it);
+    const l = m.linhas.find((y) => y.itemId === it.id); const qm = qtdLinha(c, it, l); const vm = l ? l.valor : 0;
+    const qa = a.q + qm; const va = r2(a.v + vm); const saldoQ = k.qtdAtual - qa;
+    tc += k.contratado; tm += vm; ta += va;
+    const cel = [it.codigo, it.descricao, fmtQtd(k.qtdAtual), n2(pu), n2(k.contratado), fmtQtd(a.q), fmtQtd(qm), fmtQtd(qa), fmtQtd(saldoQ), n2(vm), n2(va), n2(k.contratado - va), k.contratado ? fmtPct((va / k.contratado) * 100) : '—'];
+    txt.push(cel.join('\t'));
+    const verde = saldoQ > 0.0001 ? ';background:#f0fdf4' : '';
+    return `<tr>${cel.map((v, i) => `<td style="${(i < 2 ? td : tdn) + verde}">${escH(v)}</td>`).join('')}</tr>`;
+  }).join('');
+  const T = bmTotais(m);
+  const tot = `<tr><td style="${td};font-weight:700" colspan="4">TOTAL</td><td style="${tdn};font-weight:700">${n2(tc)}</td><td style="${td}" colspan="4"></td><td style="${tdn};font-weight:700">${n2(tm)}</td><td style="${tdn};font-weight:700">${n2(ta)}</td><td style="${tdn};font-weight:700">${n2(tc - ta)}</td><td style="${tdn};font-weight:700">${tc ? fmtPct((ta / tc) * 100) : '—'}</td></tr>`;
+  const html = `<p style="font:13px Segoe UI,Arial"><b>${escH(assunto.toUpperCase())}</b><br>Período da medição: ${escH(dt(m.ini))} a ${escH(dt(m.fim))} · Valor bruto da NF: R$ ${n2(T.bruto)} · Líquido: R$ ${n2(T.liquido)}</p>`
+    + `<table style="border-collapse:collapse"><thead><tr>${cab.map((x) => `<th style="${th}">${escH(x)}</th>`).join('')}</tr></thead><tbody>${rows}${tot}</tbody></table>`
+    + '<p style="font:12px Segoe UI,Arial;color:#475569">Itens com saldo disponível para as próximas medições estão destacados em verde.</p>';
+  txt.unshift(assunto.toUpperCase(), `Período da medição: ${dt(m.ini)} a ${dt(m.fim)} · Valor bruto da NF: R$ ${n2(T.bruto)} · Líquido: R$ ${n2(T.liquido)}`, '');
+  return { assunto, html, texto: txt.join('\n') };
+}
+function abrirResumoEmail(m) {
+  const r = resumoEmailBm(m);
+  const prev = h('div', { class: 'ctc-table-wrap ctc-table-wrap--auto' }); prev.innerHTML = r.html;
+  async function copiar() {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([r.html], { type: 'text/html' }), 'text/plain': new Blob([r.texto], { type: 'text/plain' }) })]);
+      toast.sucesso('Resumo copiado', 'Cole no corpo do e-mail (Ctrl+V): a tabela vai junto.');
+    } catch (e) {
+      try { await navigator.clipboard.writeText(r.texto); toast.sucesso('Resumo copiado (texto)', 'Cole no corpo do e-mail (Ctrl+V).'); } catch (e2) { toast.erro('Não foi possível copiar', 'Selecione a tabela e copie com Ctrl+C.'); }
+    }
+  }
+  criarModal({
+    titulo: `Resumo para e-mail · BM ${m.numero}`, tamanho: 'xl', destruirAoFechar: true,
+    conteudo: [h('div', { class: 'ctc-text-sm ctc-text-muted' }, 'Assunto sugerido: ', h('b', {}, r.assunto)), prev],
+    acoes: [{ texto: 'Fechar', variante: 'outline' }, { texto: 'Copiar para o e-mail', icone: 'documento', variante: 'primary', fechar: false, onClick: copiar }],
+  }).abrir();
+}
+
+/* ---- etapa 2: aprovar dentro do controle (fica registrado quem aprovou e quando) ---- */
+async function aprovarNoControle(m, e) {
+  const quem = (usuarioKZ && usuarioKZ.nome) || operador || 'Setor de medição';
+  const agora = agoraLocal();
+  if (!(await confirmar({ titulo: `Aprovar: ${e.n}?`, mensagem: `Fica registrado na medição: aprovado no controle por ${quem}, em ${fdt(agora)}.`, textoConfirmar: 'Aprovar' }))) return;
+  m[e.k] = agora; m.assInfo = m.assInfo || {};
+  m.assInfo[e.k] = { nome: quem, forma: 'Aprovação no controle', obs: usuarioKZ ? `login do Portal KZ: ${usuarioKZ.email}` : '', rubrica: '', por: quem, em: agora };
+  logEv(m, 'Aprovado no controle', `${e.n} · ${quem}`);
+  sessao.marcarAlteracao();
+  toast.sucesso(`${e.n} aprovada`, 'Salve a base para manter.');
+  redesenhar();
+}
+
+/* ---- etapa 3: financeiro (fila "A pagar") ---- */
+let filtroPag = 'abertas';
+const aprovadaEm = (m) => { const { si } = estado(m); return si.t === 'done' ? si.E.filter((e) => e.data).map((e) => e.data).sort().pop() : ''; };
+function sitPag(m) {
+  const p = m.pag || {};
+  if (p.pagoEm) return { t: 'Paga', v: 'success', k: 'pagas' };
+  if (p.venc && p.venc < hojeISO()) return { t: 'Vencida', v: 'danger', k: 'vencidas' };
+  return p.venc ? { t: 'A pagar', v: 'warning', k: 'abertas' } : { t: 'A pagar · sem vencimento', v: 'info', k: 'abertas' };
+}
+const liquidoPagar = (m) => r2(bmTotais(m).liquido - (Number((m.pag || {}).impostos) || 0));
+function abrirPagamento(m) {
+  const c = ct(m.contratoId); const p = m.pag || {}; const T = bmTotais(m); const msg = criarMensagem();
+  const form = criarFormulario({
+    colunas: 3, semBotoes: true,
+    valores: { nf: p.nf || '', emissao: p.emissao || '', venc: p.venc || '', impostos: p.impostos ? formatarNumero(p.impostos, 2) : '', pagoEm: p.pagoEm || '', obs: p.obs || '' },
+    campos: [
+      { nome: 'nf', rotulo: 'Nº da nota fiscal' },
+      { nome: 'emissao', rotulo: 'Emissão da NF', tipo: 'data' },
+      { nome: 'venc', rotulo: 'Vencimento', tipo: 'data' },
+      { nome: 'impostos', rotulo: 'Impostos retidos (R$)', placeholder: 'ISS, PIS, Cofins, CSLL, IR' },
+      { nome: 'pagoEm', rotulo: 'Pago em', tipo: 'data' },
+      { nome: 'obs', rotulo: 'Observação', larguraTotal: true },
+    ],
+  });
+  const resumo = h('div', { class: 'ctc-text-sm' });
+  const atualizar = () => {
+    const imp = num(form.obterValores().impostos);
+    resumo.replaceChildren(`Valor bruto da NF: `, h('b', {}, moeda(T.bruto)), ` · líquido do BM: `, h('b', {}, moeda(T.liquido)), ` · a pagar: `, h('b', {}, moeda(r2(T.liquido - imp))));
+  };
+  form.elemento.addEventListener('input', atualizar); atualizar();
+  const modalPag = criarModal({
+    titulo: `Pagamento · ${c.fornecedor} · BM ${m.numero}`, tamanho: 'lg', destruirAoFechar: true,
+    conteudo: [form.elemento, resumo, msg.elemento],
+    acoes: [{ texto: 'Cancelar', variante: 'outline' }, {
+      texto: 'Salvar', variante: 'primary', fechar: false,
+      onClick: () => {
+        const v = form.obterValores();
+        const novo = { nf: (v.nf || '').trim(), emissao: v.emissao || '', venc: v.venc || '', impostos: r2(num(v.impostos)), pagoEm: v.pagoEm || '', obs: (v.obs || '').trim() };
+        const eraPaga = Boolean(p.pagoEm);
+        m.pag = novo;
+        logEv(m, novo.pagoEm && !eraPaga ? 'Pagamento registrado' : 'Dados de pagamento atualizados', [novo.nf ? `NF ${novo.nf}` : '', novo.venc ? `venc. ${dt(novo.venc)}` : '', novo.pagoEm ? `pago em ${dt(novo.pagoEm)}` : ''].filter(Boolean).join(' · '));
+        sessao.marcarAlteracao(); toast.sucesso('Pagamento salvo', 'Salve a base para manter.');
+        modalPag.fechar();
+        redesenhar();
+      },
+    }],
+  });
+  modalPag.abrir();
+}
+function paginaAPagar() {
+  const lista = S.medicoes.filter((m) => estado(m).si.t === 'done' || (m.pag && m.pag.pagoEm));
+  const hoje = hojeISO(); const mes = hoje.slice(0, 7);
+  const linhasDe = (filtro) => lista.map((m) => {
+    const c = ct(m.contratoId) || {}; const T = bmTotais(m); const p = m.pag || {}; const s = sitPag(m);
+    return { m, sit: s, fornecedor: c.fornecedor || '', contrato: numCt(c), numero: m.numero, aprovada: (aprovadaEm(m) || '').slice(0, 10), nf: p.nf || '', venc: p.venc || '', pagoEm: p.pagoEm || '', bruto: T.bruto, impostos: Number(p.impostos) || 0, liquido: liquidoPagar(m) };
+  }).filter((l) => filtro === 'todas' || (filtro === 'abertas' ? l.sit.k !== 'pagas' : l.sit.k === filtro))
+    .sort((a, b) => String(a.venc || '9999').localeCompare(String(b.venc || '9999')) || String(b.aprovada).localeCompare(String(a.aprovada)));
+  const todas = linhasDe('todas');
+  const soma = (xs) => r2(xs.reduce((s, l) => s + l.liquido, 0));
+  const abertas = todas.filter((l) => l.sit.k !== 'pagas'); const vencidas = todas.filter((l) => l.sit.k === 'vencidas');
+  const pagasMes = todas.filter((l) => l.sit.k === 'pagas' && String(l.pagoEm).startsWith(mes)); const pagas = todas.filter((l) => l.sit.k === 'pagas');
+  const k = (n, rotulo, sub, cor, fundo, icone) => comVars(h('div', { class: 'db-k' },
+    h('span', { class: 'db-k__ic' }, criarIcone(icone, 20)),
+    h('span', { class: 'db-k__txt' }, h('b', {}, n), h('span', {}, rotulo), h('em', {}, sub))), { '--cor': cor, '--fundo': fundo });
+  const kpis = h('div', { class: 'db-ks' },
+    k(String(abertas.length), 'a pagar', moeda(soma(abertas)), '#d97706', '#fffbeb', 'moeda'),
+    k(String(vencidas.length), 'vencidas', vencidas.length ? moeda(soma(vencidas)) : 'nenhuma', '#dc2626', '#fef2f2', 'alerta'),
+    k(String(pagasMes.length), 'pagas no mês', moeda(soma(pagasMes)), '#16a34a', '#f0fdf4', 'sucesso'),
+    k(moedaCurta(soma(pagas)), 'total pago', `${pagas.length} medição(ões)`, '#1e3a5f', '#eff6ff', 'grafico'));
+  const tabela = criarTabela({
+    dados: linhasDe(filtroPag), porPagina: 0, compacta: true,
+    vazio: { titulo: 'Nada por aqui', mensagem: 'As medições entram nesta lista quando todas as assinaturas estão feitas.' },
+    colunas: [
+      { campo: 'fornecedor', titulo: 'Fornecedor' },
+      { campo: 'contrato', titulo: 'Contrato' },
+      { campo: 'numero', titulo: 'BM' },
+      { campo: 'aprovada', titulo: 'Aprovada em', tipo: 'data' },
+      { campo: 'nf', titulo: 'NF' },
+      { campo: 'venc', titulo: 'Vencimento', tipo: 'data' },
+      { campo: 'bruto', titulo: 'Bruto da NF', tipo: 'moeda', total: 'soma' },
+      { campo: 'impostos', titulo: 'Impostos retidos', tipo: 'moeda', total: 'soma' },
+      { campo: 'liquido', titulo: 'Líquido a pagar', tipo: 'moeda', total: 'soma' },
+      { campo: 'sit', titulo: 'Situação', ordenavel: false, render: (v, l) => h('span', {}, criarBadge({ texto: v.t, variante: v.v }), l.pagoEm ? h('small', { class: 'ctc-text-muted' }, ` ${dt(l.pagoEm)}`) : null) },
+      {
+        campo: 'acoes', titulo: '', ordenavel: false, classe: 'ctc-col--actions',
+        render: (_, l) => h('div', { class: 'ctc-btn-group' },
+          criarBotao({ texto: l.sit.k === 'pagas' ? 'Editar' : 'Pagamento', icone: 'moeda', variante: l.sit.k === 'pagas' ? 'ghost' : 'outline', tamanho: 'sm', apenasEdicao: true, onClick: () => abrirPagamento(l.m) }),
+          criarBotao({ icone: 'documento', variante: 'ghost', tamanho: 'sm', titulo: `BM ${l.numero} em PDF`, onClick: () => gerarPdfBm(l.m) }),
+          criarBotao({ icone: 'olho', variante: 'ghost', tamanho: 'sm', titulo: 'Abrir a medição', onClick: () => abrirWork(l.m.id) })),
+      },
+    ],
+  });
+  const seg = criarSegmentado({
+    rotulo: 'Mostrar',
+    opcoes: [{ valor: 'abertas', texto: `A pagar (${abertas.length})` }, { valor: 'vencidas', texto: `Vencidas (${vencidas.length})` }, { valor: 'pagas', texto: `Pagas (${pagas.length})` }, { valor: 'todas', texto: `Todas (${todas.length})` }],
+    valor: filtroPag,
+    onMudar: (v) => { filtroPag = v; tabela.definirDados(linhasDe(v)); },
+  });
+  return [alertaFicticio(), kpis, h('div', { class: 'ct-abas' }, seg.elemento),
+    criarPainel({ titulo: 'Medições aprovadas para pagamento', icone: 'moeda', tag: 'entram aqui quando todas as assinaturas estão feitas', semEspaco: true, conteudo: tabela.elemento }).elemento];
+}
+
 function abrirMedicao(m = null, contratoInicial = '', preset = null) {
   if (!S.contratos.length) { abrirAviso('Sem contratos', 'Cadastre um contrato antes.'); return; }
   const editMed = m?.id || null;
   const msg = criarMensagem();
   const cid0 = m?.contratoId || contratoInicial || filtroMedicoes.contrato || S.contratos[0].id;
+  const pv = preset?.valores || {};
   const formulario = criarFormulario({
     colunas: 3, semBotoes: true,
-    valores: { contrato: cid0, numero: m?.numero || proxNumMed(cid0), ini: m?.ini || '', fim: m?.fim || '', data: m?.data || '', obs: m?.obs || '', ...(preset?.valores || {}) },
+    valores: { contrato: cid0, numero: m?.numero || proxNumMed(cid0), ini: m?.ini || '', fim: m?.fim || '', data: m?.data || (m ? '' : hojeISO()), ...pv },
     campos: [
-      { nome: 'contrato', rotulo: 'Contrato', tipo: 'select', opcoes: opcoesContrato(), obrigatorio: true, desabilitado: Boolean(m), larguraTotal: true },
-      { nome: 'numero', rotulo: 'Nº da medição', obrigatorio: true },
+      { nome: 'contrato', rotulo: 'Contrato', tipo: 'select', opcoes: opcoesContrato(), obrigatorio: true, desabilitado: Boolean(m) },
+      { nome: 'numero', rotulo: 'Nº do BM', obrigatorio: true },
       { nome: 'ini', rotulo: 'Período – início', tipo: 'data' },
       { nome: 'fim', rotulo: 'Período – fim', tipo: 'data' },
       { nome: 'data', rotulo: 'Data da medição', tipo: 'data' },
-      { nome: 'obs', rotulo: 'Observações', larguraTotal: true },
     ],
     onEnviar: (v) => salvar(v),
   });
-  const contratoAtual = () => (m ? m.contratoId : formulario.elemento.querySelector('[name="contrato"]').value);
-  const corpo = h('tbody', {});
-  const somaEl = h('td', { class: 'ctc-col--num ctc-text-strong' }, '0,00');
-  const rodape = h('tfoot', {}, h('tr', { class: 'ctc-row--subtotal' }, h('td', { colspan: 5 }, 'Total da medição'), somaEl, h('td', {})));
+  formulario.elemento.classList.add('nm-form');
+  const campo = (n) => formulario.elemento.querySelector(`[name="${n}"]`);
+  const contratoAtual = () => (m ? m.contratoId : campo('contrato').value);
+  /* v2.16: Nº do BM automático, conforme as medições já lançadas no contrato */
+  const autoNum = h('small', { class: 'nm-auto' });
+  function atualizarAutoNum() {
+    const l = medsDoContrato(contratoAtual(), editMed).sort((a, b) => numBm(a) - numBm(b)); const ult = l[l.length - 1];
+    autoNum.textContent = m ? 'número da medição lançada' : (ult ? `automático: último BM ${ult.numero} + 1` : 'automático: primeiro BM do contrato');
+  }
+  campo('numero').readOnly = !m; campo('numero').classList.add('nm-num');
+  campo('numero').title = m ? 'Número desta medição' : 'Calculado sozinho a partir das medições do contrato';
+  campo('numero').closest('.ctc-field').append(autoNum);
+  atualizarAutoNum();
 
-  function somar() {
-    let s = 0; let exc = 0;
+  /* v2.17: atalhos de período */
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const porMes = (desloc) => {
+    const hj = new Date(); const ini = new Date(hj.getFullYear(), hj.getMonth() + desloc, 1); const fim = new Date(hj.getFullYear(), hj.getMonth() + desloc + 1, 0);
+    [['ini', iso(ini)], ['fim', iso(fim)]].forEach(([n, v]) => { const el = campo(n); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); });
+  };
+  const atalhos = h('div', { class: 'nm-atalhos' }, 'Preencher o período:',
+    criarBotao({ texto: 'Mês anterior', icone: 'calendario', variante: 'outline', tamanho: 'sm', onClick: () => porMes(-1) }),
+    criarBotao({ texto: 'Mês atual', icone: 'calendario', variante: 'outline', tamanho: 'sm', onClick: () => porMes(0) }));
+
+  /* v2.17: resumo do contrato escolhido */
+  const resumoCt = h('div', { class: 'nm-ct' });
+  const logoBox = h('div', { class: 'nm-logo' });
+  const barra = (p, cor = '#16a34a') => comVars(h('span', { class: 'nm-bar__b' }, h('u', {})), { '--p': `${Math.max(0, Math.min(100, p))}%`, '--c': cor });
+  function desenharResumoCt() {
+    const cid = contratoAtual(); const c = ct(cid); if (!c) { resumoCt.replaceChildren(); return; }
+    let tot = 0; let ant = 0;
+    c.itens.forEach((it) => { tot += itemCalc(c, it).contratado; ant += medidoItem(cid, it.id, editMed); });
+    const nAnt = S.medicoes.filter((x) => x.contratoId === cid && x.id !== editMed).length;
+    logoBox.replaceChildren(h('small', {}, 'Logo do fornecedor no BM:'), campoLogoForn(() => c.logo || '', (v) => { c.logo = v; sessao.marcarAlteracao(); }));
+    const p = tot ? (ant / tot) * 100 : 0;
+    const d = (rot, val) => h('div', {}, h('small', {}, rot), h('b', {}, val));
+    resumoCt.replaceChildren(
+      d('Fornecedor', c.fornecedor || '—'), d('Valor do contrato', moeda(tot)), d('Já medido', moeda(ant)), d('Saldo', moeda(tot - ant)),
+      h('div', { class: 'nm-ct__p' }, h('small', {}, `${fmtPct(p)} medido · ${nAnt} BM(s) anteriores`), barra(p, p > 100 ? '#dc2626' : '#16a34a')));
+  }
+
+  /* itens: digite a quantidade, o % ou o valor — os outros são calculados */
+  const corpo = h('tbody', {});
+  const somaEl = h('td', {}, '0,00'); const somaPctEl = h('td', {}, '');
+  const rodape = h('tfoot', {}, h('tr', {}, h('td', { class: 'l', colspan: 5 }, 'Total desta medição'), h('td', {}), somaPctEl, somaEl, h('td', {})));
+  let filtroIt = 'todos'; let buscaIt = '';
+  const resumoIt = h('span', { class: 'nm-dica' });
+  function aplicarFiltro() {
+    const b = buscaIt.trim().toLowerCase();
     corpo.querySelectorAll('tr').forEach((tr) => {
-      const v = num(tr.querySelector('input').value); s += v;
+      const ok = (!b || tr.dataset.busca.includes(b))
+        && (filtroIt === 'todos' || (filtroIt === 'saldo' && Number(tr.dataset.saldo) > 0.009) || (filtroIt === 'medidos' && tr.classList.contains('is-ativo')));
+      tr.hidden = !ok;
+    });
+  }
+  function somar() {
+    let s = 0; let exc = 0; let n = 0; let tot = 0;
+    corpo.querySelectorAll('tr').forEach((tr) => {
+      const v = num(tr.querySelector('[data-v]').value); s += v; tot += Number(tr.dataset.contr);
       const sa = r2(Number(tr.dataset.saldo) - v);
-      const td = tr.querySelector('[data-sa]');
-      td.textContent = formatarNumero(sa, 2);
-      td.className = sa < -0.009 ? 'ctc-col--num ctc-text-danger' : 'ctc-col--num';
+      tr.querySelector('[data-sa]').textContent = formatarNumero(sa, 2);
+      tr.classList.toggle('is-ativo', v > 0);
+      tr.classList.toggle('is-excede', sa < -0.009);
+      if (v > 0) n += 1;
       if (sa < -0.009) exc += 1;
     });
     somaEl.textContent = formatarNumero(s, 2);
-    if (exc) msg.mostrar(`${exc} item(ns) ultrapassam o saldo contratado.`); else msg.limpar();
+    somaPctEl.textContent = tot ? fmtPct((s / tot) * 100) : '';
+    resumoIt.textContent = n ? `${n} item(ns) nesta medição` : 'Nenhum item preenchido ainda';
+    if (exc) msg.mostrar(`${exc} item(ns) ultrapassam o saldo contratado (linha em vermelho).`); else msg.limpar();
+    atualizarTotais(r2(s));
   }
+  const campoNum = (valor, titulo, onInput, onBlur) => h('input', { value: valor, inputmode: 'decimal', placeholder: '0', title: titulo, onInput, onBlur, onFocus: (e) => e.target.select() });
   function montarLinhas() {
     const cid = contratoAtual(); const c = ct(cid);
     corpo.replaceChildren(...c.itens.map((it) => {
-      const k = itemCalc(c, it); const ant = medidoItem(cid, it.id, editMed); const v = m?.linhas.find((l) => l.itemId === it.id)?.valor;
-      return h('tr', { dataset: { id: it.id, saldo: String(r2(k.contratado - ant)) } },
-        h('td', {}, it.codigo),
-        h('td', {}, it.descricao, it.origemAditivo ? h('span', {}, ' ', criarBadge({ texto: 'aditivo', variante: 'warning' })) : null),
-        h('td', { class: 'ctc-col--num' }, formatarNumero(k.contratado, 2)),
-        h('td', { class: 'ctc-col--num' }, formatarNumero(ant, 2)),
-        h('td', { class: 'ctc-col--num' }, formatarNumero(k.contratado - ant, 2)),
-        h('td', {}, inputCelula(v ? formatarNumero(v, 2) : '', { numero: true, onInput: somar })),
-        h('td', { class: 'ctc-col--num', dataset: { sa: '1' } }, formatarNumero(k.contratado - ant, 2)));
+      const k = itemCalc(c, it); const ant = medidoItem(cid, it.id, editMed); const pu = puItem(c, it); const saldo = r2(k.contratado - ant);
+      const pAnt = k.contratado ? (ant / k.contratado) * 100 : 0;
+      const l = m?.linhas.find((x) => x.itemId === it.id); const v = l?.valor; const q = l ? qtdLinha(c, it, l) : 0;
+      const deValor = (val, origem) => {
+        if (origem !== 'q') inQ.value = val && pu ? fmtQtd(val / pu) : '';
+        if (origem !== 'p') inP.value = val && k.contratado ? formatarNumero((val / k.contratado) * 100, 2) : '';
+        if (origem !== 'v') inV.value = val ? formatarNumero(val, 2) : '';
+        somar(); if (filtroIt === 'medidos') aplicarFiltro();
+      };
+      const inQ = campoNum(q ? fmtQtd(q) : '', `Quantidade medida (${it.unidade || 'un.'})`, () => deValor(inQ.value.trim() ? r2(num(inQ.value) * pu) : 0, 'q'), () => { if (inQ.value.trim()) inQ.value = fmtQtd(num(inQ.value)); });
+      const inP = campoNum(v && k.contratado ? formatarNumero((v / k.contratado) * 100, 2) : '', '% do item medido nesta medição', () => deValor(inP.value.trim() ? r2((k.contratado * num(inP.value)) / 100) : 0, 'p'), () => { if (inP.value.trim()) inP.value = formatarNumero(num(inP.value), 2); });
+      const inV = campoNum(v ? formatarNumero(v, 2) : '', 'Valor medido (R$)', () => deValor(r2(num(inV.value)), 'v'), () => { if (inV.value.trim()) inV.value = formatarNumero(num(inV.value), 2); });
+      inQ.dataset.q = '1'; inV.dataset.v = '1';
+      const tudo = saldo > 0.009 ? h('button', { type: 'button', class: 'nm-tudo', title: 'Medir todo o saldo deste item', onClick: () => deValor(saldo) }, 'Todo o saldo') : criarBadge({ texto: '100% medido', variante: 'success' });
+      return h('tr', { class: saldo <= 0.009 ? 'is-zerado' : null, dataset: { id: it.id, saldo: String(saldo), contr: String(k.contratado), busca: `${it.codigo} ${it.descricao}`.toLowerCase() } },
+        h('td', { class: 'l nm-it' },
+          h('b', {}, `${it.codigo}  ${it.descricao}`), it.origemAditivo ? h('span', {}, ' ', criarBadge({ texto: 'aditivo', variante: 'warning' })) : '',
+          h('small', {}, `${it.unidade || 'un.'} · qtd ${fmtQtd(k.qtdAtual)} · P.U. ${formatarNumero(pu, 2)}`)),
+        h('td', {}, formatarNumero(k.contratado, 2)),
+        h('td', {}, h('div', { class: 'nm-bar' }, h('span', {}, `${formatarNumero(ant, 2)}`), h('small', {}, fmtPct(pAnt)), barra(pAnt))),
+        h('td', {}, formatarNumero(saldo, 2)),
+        h('td', { class: 'nm-in' }, inQ),
+        h('td', { class: 'nm-in' }, inP),
+        h('td', { class: 'nm-in' }, inV),
+        h('td', {}, h('div', { class: 'nm-bar' }, h('span', { class: 'nm-sa', dataset: { sa: '1' } }, formatarNumero(saldo, 2)), tudo)));
     }));
-    somar();
+    somar(); aplicarFiltro();
   }
+  const segFiltro = criarSegmentado({
+    rotulo: 'Mostrar itens',
+    opcoes: [{ valor: 'todos', texto: 'Todos' }, { valor: 'saldo', texto: 'Com saldo' }, { valor: 'medidos', texto: 'Preenchidos' }],
+    valor: 'todos', onMudar: (v) => { filtroIt = v; aplicarFiltro(); },
+  });
+  const buscaEl = h('input', { class: 'ctc-input ctc-input--sm', type: 'search', placeholder: 'Buscar item (código ou descrição)', onInput: (e) => { buscaIt = e.target.value; aplicarFiltro(); } });
+  const tabelaItens = h('div', { class: 'nm-tab-wrap' }, h('table', { class: 'nm-tab' },
+    h('thead', {},
+      h('tr', {}, h('th', { class: 'l', rowspan: 2 }, 'Item'), h('th', { rowspan: 2 }, 'Contratado (R$)'), h('th', { rowspan: 2 }, 'Já medido (R$)'), h('th', { rowspan: 2 }, 'Saldo (R$)'),
+        h('th', { class: 'nm-g', colspan: 3 }, 'Nesta medição — preencha UM dos três'), h('th', { rowspan: 2 }, 'Saldo após (R$)')),
+      h('tr', {}, h('th', { class: 'nm-g2' }, 'Quantidade'), h('th', { class: 'nm-g2' }, '% do item'), h('th', { class: 'nm-g2' }, 'Valor (R$)'))),
+    corpo, rodape));
+
+  /* v2.16: fechamento do BM — obra, reajuste, descontos/acréscimos/retenções, REIDI, observação */
+  const ajustes = (m?.ajustes || []).map((a) => ({ ...a }));
+  let elaboracao = m ? Boolean(m.elaboracao) : false;
+  const segSit = criarSegmentado({
+    rotulo: 'Situação do BM',
+    opcoes: [{ valor: 'elab', texto: 'Em elaboração' }, { valor: 'pronto', texto: 'Pronto para assinar' }],
+    valor: elaboracao ? 'elab' : 'pronto', onMudar: (v) => { elaboracao = v === 'elab'; },
+  });
+  const inObra = h('input', { class: 'ctc-input', value: (S.cfg && S.cfg.obraBm) || '', placeholder: 'Ex.: nome da obra (sai no cabeçalho do BM)' });
+  const inReaj = h('input', { class: 'ctc-input ctc-input--num', inputmode: 'decimal', value: m?.reajuste ? formatarNumero(m.reajuste, 2) : '', placeholder: '0,00', onInput: () => somar() });
+  const inObs = h('textarea', { class: 'ctc-input', rows: 3, name: 'obs', placeholder: 'Ex.: 1. A medição não contempla aplicação de retenção.' });
+  inObs.value = m?.obs || pv.obs || '';
+  const corpoAj = h('tbody', {});
+  function desenharAjustes() {
+    corpoAj.replaceChildren(...ajustes.map((a, i) => {
+      const sel = h('select', { class: 'ctc-input ctc-input--sm', onChange: (ev) => { a.tipo = ev.target.value; somar(); } }, TIPOS_AJUSTE.map(([val, tx]) => h('option', { value: val }, tx)));
+      sel.value = a.tipo || 'desconto';
+      return h('tr', {},
+        h('td', {}, sel),
+        h('td', {}, inputCelula(a.descricao || '', { placeholder: 'Descrição', onInput: (ev) => { a.descricao = ev.target.value; } })),
+        h('td', {}, inputCelula(a.valor ? formatarNumero(a.valor, 2) : '', { numero: true, placeholder: '0,00', onInput: (ev) => { a.valor = r2(num(ev.target.value)); somar(); } })),
+        h('td', {}, criarBotao({ icone: 'lixeira', variante: 'ghost', tamanho: 'sm', titulo: 'Remover a linha', onClick: () => { ajustes.splice(i, 1); desenharAjustes(); somar(); } })));
+    }));
+    tabAj.hidden = !ajustes.length;
+  }
+  const tabAj = tabelaEditavel([['Tipo'], ['Descrição'], ['Valor (R$)', 1], ['']], corpoAj);
+  desenharAjustes();
+  const reidi0 = (ct(cid0) || {}).reidi || {};
+  const selReidi = h('select', { class: 'ctc-input' }, [['', 'Não informado'], ['SIM', 'Sim'], ['NÃO', 'Não']].map(([val, tx]) => h('option', { value: val }, tx)));
+  selReidi.value = reidi0.tem || '';
+  const inAto = h('input', { class: 'ctc-input', value: reidi0.ato || '', placeholder: 'Ato / ADE de habilitação' });
+  const inVig = h('input', { class: 'ctc-input', type: 'date', value: reidi0.vigencia || '' });
+  const totaisEl = h('div', { class: 'nm-tot' });
+  const barraServ = h('b', {}, moeda(0)); const barraLiq = h('b', {}, moeda(0));
+  function atualizarTotais(serv) {
+    const T = bmTotais({ linhas: [{ valor: serv }], ajustes, reajuste: num(inReaj.value) });
+    const lin = (tx, v, cls) => h('div', { class: cls || null }, h('span', {}, tx), h('span', {}, moeda(v || 0)));
+    totaisEl.replaceChildren(
+      lin('Serviços medidos', T.serv), T.reaj ? lin('Reajuste', T.reaj) : '', lin('Acréscimos', T.acr), lin('Descontos', -T.desc),
+      lin('Valor bruto da NF', T.bruto, 'f'), lin('Retenção contratual', -T.ret), lin('Desconto de adiantamento', -T.adi),
+      lin('Valor líquido (antes dos impostos)', T.liquido, 'liq'));
+    barraServ.textContent = moeda(T.serv); barraLiq.textContent = moeda(T.liquido);
+  }
+  const conteudoFech = h('div', { class: 'nm-fech' },
+    h('div', { class: 'ctc-stack' },
+      h('div', { class: 'ctc-form-grid' }, campoLivre('Obra (cabeçalho do BM)', inObra), campoLivre('Reajuste (R$)', inReaj)),
+      h('div', { class: 'nm-sub' }, 'Descontos, acréscimos e retenções'),
+      tabAj,
+      h('div', {}, criarBotao({ texto: 'Adicionar desconto, acréscimo ou retenção', icone: 'mais', variante: 'outline', tamanho: 'sm', onClick: () => { ajustes.push({ tipo: 'desconto', descricao: '', valor: 0 }); desenharAjustes(); } })),
+      h('div', { class: 'nm-sub' }, 'REIDI da contratada'),
+      h('div', { class: 'ctc-form-grid ctc-form-grid--3' }, campoLivre('Tem REIDI?', selReidi), campoLivre('Ato / ADE', inAto), campoLivre('Vigência (a partir de)', inVig)),
+      campoLivre('Observação (sai no BM em PDF)', inObs, true)),
+    h('div', {}, h('div', { class: 'nm-sub' }, 'Resumo do BM'), totaisEl));
   montarLinhas();
+  desenharResumoCt();
   /* ordem de assinatura definida já na criação da medição */
   const ordem = ordemDe(m || { contratoId: cid0 }).map((x) => ({ ...x }));
   const edOrdem = editorOrdem(ordem, () => m || { contratoId: contratoAtual() });
   if (!m) {
-    formulario.elemento.querySelector('[name="contrato"]').addEventListener('change', () => {
-      formulario.elemento.querySelector('[name="numero"]').value = proxNumMed(contratoAtual());
-      montarLinhas();
+    campo('contrato').addEventListener('change', () => {
+      campo('numero').value = proxNumMed(contratoAtual()); atualizarAutoNum();
+      montarLinhas(); desenharResumoCt();
       edOrdem.trocar(ordemDe({ contratoId: contratoAtual() }));
+      const rd = (ct(contratoAtual()) || {}).reidi || {}; selReidi.value = rd.tem || ''; inAto.value = rd.ato || ''; inVig.value = rd.vigencia || '';
     });
   }
 
+  function coletarLinhas(cid) {
+    const linhas = []; let exc = 0;
+    corpo.querySelectorAll('tr').forEach((tr) => {
+      const val = r2(num(tr.querySelector('[data-v]').value)); const qt = tr.querySelector('[data-q]').value.trim();
+      if (val) {
+        const it = ct(cid).itens.find((x) => x.id === tr.dataset.id); const pu = it ? puItem(ct(cid), it) : 0;
+        linhas.push({ itemId: tr.dataset.id, valor: val, qtd: Math.round((qt ? num(qt) : (pu ? val / pu : 0)) * 10000) / 10000 });
+        if (val > Number(tr.dataset.saldo) + 0.009) exc += 1;
+      }
+    });
+    return { linhas, exc };
+  }
+  const ajustesValidos = () => ajustes.filter((a) => a.valor).map((a) => ({ tipo: a.tipo || 'desconto', descricao: (a.descricao || '').trim(), valor: r2(a.valor) }));
+  /* v2.16: prévia do BM em PDF com o que está na tela, sem salvar */
+  function previaPdf() {
+    const v = formulario.obterValores(); const cid = contratoAtual(); const c = ct(cid);
+    const tmp = { ...(m || {}), id: editMed || '__previa', criadoEm: m?.criadoEm || '9999', contratoId: cid, numero: String(v.numero || '').trim() || '—', ini: v.ini || '', fim: v.fim || '', data: v.data || '', obs: inObs.value.trim(), linhas: coletarLinhas(cid).linhas, ajustes: ajustesValidos(), reajuste: r2(num(inReaj.value)), elaboracao };
+    const bkR = c.reidi; const bkO = S.cfg.obraBm;
+    c.reidi = { tem: selReidi.value, ato: inAto.value.trim(), vigencia: inVig.value }; S.cfg.obraBm = inObra.value.trim();
+    try { gerarPdfBm(tmp); } finally { c.reidi = bkR; S.cfg.obraBm = bkO; }
+  }
   async function salvar(v) {
     const cid = contratoAtual(); const numero = String(v.numero || '').trim();
     if (S.medicoes.some((x) => x.contratoId === cid && x.numero === numero && x.id !== editMed)) { msg.mostrar('Já existe medição com esse número neste contrato.'); return; }
-    const linhas = []; let exc = 0;
-    corpo.querySelectorAll('tr').forEach((tr) => {
-      const val = r2(num(tr.querySelector('input').value));
-      if (val) { linhas.push({ itemId: tr.dataset.id, valor: val }); if (val > Number(tr.dataset.saldo) + 0.009) exc += 1; }
-    });
-    if (!linhas.length) { msg.mostrar('Informe o valor medido em ao menos um item.'); return; }
+    const { linhas, exc } = coletarLinhas(cid);
+    if (!linhas.length && !elaboracao) { msg.mostrar('Preencha a quantidade, o % ou o valor de ao menos um item. Para salvar sem itens, marque "Em elaboração" na barra de baixo.'); return; }
     if (!ordem.some((x) => x.on)) { msg.mostrar('Na ordem de assinatura, deixe pelo menos um setor participando.'); return; }
     if (exc && !(await confirmar({ titulo: 'Acima do saldo', mensagem: `${exc} item(ns) ultrapassam o saldo do contrato. Salvar mesmo assim?`, textoConfirmar: 'Salvar mesmo assim', perigo: true }))) return;
     const ordemAss = ordem.map((x) => ({ k: x.k, on: x.on }));
-    const base = { contratoId: cid, numero, ini: v.ini || '', fim: v.fim || '', data: v.data || '', obs: v.obs || '', linhas, ordemAss };
-    if (m) Object.assign(m, base);
+    const base = {
+      contratoId: cid, numero, ini: v.ini || '', fim: v.fim || '', data: v.data || '', obs: inObs.value.trim(), linhas, ordemAss,
+      ajustes: ajustesValidos(),
+      reajuste: r2(num(inReaj.value)), elaboracao,
+    };
+    const cc = ct(cid); cc.reidi = { tem: selReidi.value, ato: inAto.value.trim(), vigencia: inVig.value };
+    S.cfg.obraBm = inObra.value.trim();
+    let idSalvo = editMed;
+    if (m) { Object.assign(m, base); edOrdem.aplicarNomes(m); }
     else {
       const nm = { id: gerarId('m'), criadoEm: formatarData(new Date(), 'iso'), ...base };
-      S.medicoes.push(nm);
+      edOrdem.aplicarNomes(nm);
+      S.medicoes.push(nm); idSalvo = nm.id;
       logEv(nm, 'Medição lançada', `BM ${nm.numero} · ${moeda(medTotal(nm))}`);
       if (preset?.aoSalvar) preset.aoSalvar(nm);
     }
-    toast.sucesso(m ? 'Medição atualizada' : 'Medição lançada', `BM ${numero} – ${ct(cid).fornecedor}`);
+    toast.sucesso(m ? 'Medição atualizada' : 'Medição lançada', `BM ${numero} – ${ct(cid).fornecedor}. Clique em "BM em PDF" para ver o boletim.`);
     modal.fechar();
     alterou();
+    /* v2.16: abre a janela da medição, onde ficam "BM em PDF", "Resumo para e-mail" e as assinaturas */
+    if (!m && !preset?.aoSalvar) setTimeout(() => abrirWork(idSalvo), 250);
   }
+
+  const secao = (n, titulo, sub, conteudo, acoes, semEspaco) => h('section', { class: 'nm-sec' },
+    h('header', { class: 'nm-sec__cab' }, h('span', { class: 'nm-sec__n' }, String(n)), h('div', {}, h('b', {}, titulo), sub ? h('small', {}, sub) : ''), acoes ? h('div', { class: 'nm-sec__ac' }, acoes) : ''),
+    h('div', { class: semEspaco ? 'nm-sec__corpo nm-sec__corpo--tab' : 'nm-sec__corpo' }, conteudo));
+  const barraFixa = h('div', { class: 'nm-barra' },
+    h('div', { class: 'nm-barra__n' }, h('small', {}, 'Esta medição'), barraServ),
+    h('div', { class: 'nm-barra__n liq' }, h('small', {}, 'Líquido do BM'), barraLiq),
+    h('div', { class: 'nm-barra__sit' }, segSit.elemento),
+    criarBotao({ texto: 'Ver BM em PDF', icone: 'documento', variante: 'outline', titulo: 'Prévia do boletim com o que está preenchido (não salva)', onClick: previaPdf }));
 
   const modal = criarModal({
     titulo: m ? `Editar medição ${m.numero}` : 'Nova medição',
     tamanho: 'xl', destruirAoFechar: true,
     conteudo: [
-      formulario.elemento,
-      tabelaEditavel([['Código'], ['Descrição'], ['Contratado (R$)', 1], ['Medido anterior (R$)', 1], ['Saldo (R$)', 1], ['Esta medição (R$)', 1], ['Saldo após (R$)', 1]], corpo, rodape),
-      criarPainel({
-        titulo: 'Ordem de assinatura na ForSign', icone: 'check', tag: 'o SLA de cada setor conta a partir de quem vem antes',
-        acoes: [{ texto: 'Ordem padrão', variante: 'ghost', tamanho: 'sm', onClick: () => edOrdem.trocar(edOrdem.padrao()) }],
-        conteudo: edOrdem.elemento,
-      }).elemento,
+      secao(1, 'Contrato e período', 'escolha o contrato; o número do BM é automático', [formulario.elemento, h('div', { class: 'nm-linha2' }, atalhos, logoBox), resumoCt]),
+      secao(2, 'Itens medidos', 'digite a quantidade, o % ou o valor — os outros são calculados pelo P.U.',
+        [h('div', { class: 'nm-ferr' }, buscaEl, segFiltro.elemento, resumoIt), tabelaItens], null, true),
+      secao(3, 'Fechamento do BM', 'tudo o que está aqui sai no BM em PDF', conteudoFech),
+      secao(4, 'Ordem de assinatura na ForSign', 'edite o nome de quem assina ou inclua um assinante; o SLA conta a partir de quem vem antes', edOrdem.elemento,
+        criarBotao({ texto: 'Ordem padrão', variante: 'ghost', tamanho: 'sm', onClick: () => edOrdem.trocar(edOrdem.padrao()) })),
       msg.elemento,
+      barraFixa,
     ],
     acoes: [
       { texto: 'Cancelar', variante: 'outline' },
@@ -9439,7 +9958,10 @@ function rWork() {
       criarBotao({ texto: 'Revisar alerta', variante: 'outline', tamanho: 'sm', onClick: () => abrirAlerta(m) }),
       editavel ? criarBotao({ texto: 'Ler print da ForSign', variante: 'outline', tamanho: 'sm', onClick: () => abrirPrint(m.id) }) : null,
       editavel ? criarBotao({ texto: 'Ordem de assinatura', variante: 'outline', tamanho: 'sm', onClick: () => abrirOrdem(m) }) : null,
-      editavel ? criarBotao({ texto: 'Editar medição', variante: 'outline', tamanho: 'sm', onClick: () => abrirMedicao(m) }) : null),
+      editavel ? criarBotao({ texto: 'Editar medição', variante: 'outline', tamanho: 'sm', onClick: () => abrirMedicao(m) }) : null,
+      criarBotao({ texto: 'BM em PDF', icone: 'documento', variante: 'primary', tamanho: 'sm', onClick: () => gerarPdfBm(m) }),
+      criarBotao({ texto: 'Resumo para e-mail', icone: 'documento', variante: 'outline', tamanho: 'sm', onClick: () => abrirResumoEmail(m) }),
+      si.t === 'done' && editavel ? criarBotao({ texto: (m.pag && m.pag.pagoEm) ? 'Pagamento (pago)' : 'Pagamento', icone: 'moeda', variante: 'outline', tamanho: 'sm', onClick: () => abrirPagamento(m) }) : null),
     passos(si, cur));
 
   /* etapas: checklist vertical, cada etapa com responsável, SLA e ações */
@@ -9462,6 +9984,7 @@ function rWork() {
         : (ehAss(e.k) && e.ref) || editavel ? h('div', { class: 'ctc-cluster' },
           ehAss(e.k) && e.ref ? botoesCob(m, e, Boolean(e.atraso)) : null,
           ehAss(e.k) && e.ref ? criarBotao({ texto: 'Revisar texto', variante: 'ghost', tamanho: 'sm', onClick: () => abrirCob(m, e.k) }) : null,
+          editavel && ehAss(e.k) && isCur ? criarBotao({ texto: 'Aprovar no controle', icone: 'check', variante: 'outline', tamanho: 'sm', titulo: 'Registra agora, com o seu nome do Portal KZ', onClick: () => aprovarNoControle(m, e) }) : null,
           editavel ? criarBotao({ texto: ehAss(e.k) ? 'Registrar assinatura' : 'Registrar envio', variante: 'primary', tamanho: 'sm', onClick: () => abrirAss(m, e.k) }) : null) : null;
       return {
         rotulo: e.n,
@@ -9536,7 +10059,7 @@ function abrirAss(m, k) {
     colunas: 2, semBotoes: true,
     valores: { nome: inf.nome || contato(m, k).nome || '', forma: inf.forma || 'ForSign', loc: m.forsign || '', obs: inf.obs || '' },
     campos: [
-      ...(ass ? [{ nome: 'nome', rotulo: 'Quem assinou', larguraTotal: true }, { nome: 'forma', rotulo: 'Forma', tipo: 'select', opcoes: ['ForSign', 'Assinatura física', 'E-mail', 'Outro'] }] : []),
+      ...(ass ? [{ nome: 'nome', rotulo: 'Quem assinou', larguraTotal: true }, { nome: 'forma', rotulo: 'Forma', tipo: 'select', opcoes: ['ForSign', 'Aprovação no controle', 'Assinatura física', 'E-mail', 'Outro'] }] : []),
       ...(k === 'envioAss' ? [{ nome: 'loc', rotulo: 'Localizador ForSign', placeholder: 'Ex.: 163' }] : []),
       { nome: 'obs', rotulo: 'Observação', larguraTotal: true },
     ],
@@ -9915,26 +10438,84 @@ function blocoPendencias() {
  * @param {() => object} medRef medição (ou {contratoId}) usada para mostrar os nomes
  */
 function editorOrdem(lista, medRef) {
+  /* v2.16: nome de cada assinante editável e botão "Incluir assinante" */
   const area = h('div', { class: 'ctc-stack' });
+  const resp = {}; // k -> nome digitado (só os alterados)
+  const nomePadrao = (k) => contato(medRef(), k).nome || '';
+  const guardar = h('input', { type: 'checkbox', checked: true });
   function render() {
     let p = 0; const m = medRef();
-    area.replaceChildren(...lista.map((x, i) => {
-      const ctt = contato(m, x.k); if (x.on) p += 1;
+    const linhas = lista.map((x, i) => {
+      if (x.on) p += 1;
+      const atual = resp[x.k] !== undefined ? resp[x.k] : nomePadrao(x.k);
+      const inNome = h('input', {
+        class: 'ctc-input ctc-input--sm or-nome', value: atual, placeholder: 'Nome de quem assina',
+        title: `Nome de quem assina por ${nomeSetor(x.k)}`, onInput: (ev) => { resp[x.k] = ev.target.value; ev.target.classList.toggle('is-mudou', ev.target.value.trim() !== nomePadrao(x.k)); },
+      });
+      if (resp[x.k] !== undefined && resp[x.k].trim() !== nomePadrao(x.k)) inNome.classList.add('is-mudou');
       return criarCard({
-        conteudo: h('div', { class: 'ctc-cluster' },
-          h('b', {}, x.on ? `${p}º` : '—'),
-          h('div', {}, h('div', { class: x.on ? 'ctc-text-strong' : 'ctc-text-muted' }, nomeSetor(x.k)), textoPequeno(`${ctt.nome || ''}${m[x.k] ? ` · assinou ${fdt(m[x.k])}` : ''}`)),
+        conteudo: h('div', { class: 'ctc-cluster or-linha' },
+          h('b', { class: 'or-pos' }, x.on ? `${p}º` : '—'),
+          h('div', { class: 'or-txt' }, h('div', { class: x.on ? 'ctc-text-strong' : 'ctc-text-muted' }, nomeSetor(x.k)), inNome, m[x.k] ? textoPequeno(`assinou ${fdt(m[x.k])}`) : ''),
           h('span', { class: 'ctc-spacer' }),
           h('label', { class: 'ctc-check' }, h('input', { type: 'checkbox', checked: x.on, onChange: (ev) => { lista[i].on = ev.target.checked; render(); } }), ' participa'),
           criarBotao({ texto: '↑', variante: 'outline', tamanho: 'sm', desabilitado: i === 0, titulo: `Subir ${nomeSetor(x.k)}`, onClick: () => { [lista[i - 1], lista[i]] = [lista[i], lista[i - 1]]; render(); } }),
           criarBotao({ texto: '↓', variante: 'outline', tamanho: 'sm', desabilitado: i === lista.length - 1, titulo: `Descer ${nomeSetor(x.k)}`, onClick: () => { [lista[i + 1], lista[i]] = [lista[i], lista[i + 1]]; render(); } })),
       });
-    }));
+    });
+    area.replaceChildren(...linhas,
+      h('div', { class: 'or-rodape' },
+        criarBotao({ texto: 'Incluir assinante', icone: 'mais', variante: 'outline', tamanho: 'sm', onClick: incluir }),
+        h('label', { class: 'ctc-check or-guardar' }, guardar, ' Usar os nomes alterados também nas próximas medições')));
+  }
+  function incluir() {
+    const msg = criarMensagem();
+    const f = criarFormulario({
+      colunas: 2, semBotoes: true, valores: {},
+      campos: [
+        { nome: 'setor', rotulo: 'Setor / função', obrigatorio: true, placeholder: 'Ex.: Segurança do trabalho' },
+        { nome: 'nome', rotulo: 'Nome de quem assina', obrigatorio: true },
+        { nome: 'email', rotulo: 'E-mail', tipo: 'email' },
+        { nome: 'tel', rotulo: 'WhatsApp', placeholder: '(DDD) número' },
+      ],
+      onEnviar: (v) => {
+        const k = `assX${gerarId('a')}`;
+        assExtras().push({ k, setor: v.setor.trim(), padrao: false });
+        aprov()[k] = { nome: v.nome.trim(), cargo: '', email: (v.email || '').trim(), tel: (v.tel || '').trim() };
+        const posForn = lista.findIndex((x) => x.k === 'assForn');
+        lista.splice(posForn < 0 ? lista.length : posForn, 0, { k, on: true });
+        sessao.marcarAlteracao(); md.fechar(); render();
+        toast.sucesso('Assinante incluído', `${v.setor} · ${v.nome}. Ele também fica no cadastro de Assinantes.`);
+      },
+    });
+    const md = criarModal({
+      titulo: 'Incluir assinante', tamanho: 'md', destruirAoFechar: true,
+      conteudo: [criarAlerta({ tipo: 'info', mensagem: 'Entra nesta ordem antes do fornecedor (use ↑ ↓ para mudar a posição) e fica no cadastro de Assinantes para as próximas medições, desmarcado por padrão.' }), f.elemento, msg.elemento],
+      acoes: [{ texto: 'Cancelar', variante: 'outline' }, { texto: 'Incluir', variante: 'primary', fechar: false, onClick: () => f.enviar() }],
+    });
+    md.abrir();
+  }
+  /** Grava os nomes alterados: só nesta medição, ou também no cadastro (as medições antigas guardam o nome que tinham). */
+  function aplicarNomes(m) {
+    Object.entries(resp).forEach(([k, nomeNovo]) => {
+      const novo = String(nomeNovo || '').trim(); const antigo = contato(m, k);
+      if (!novo || novo === (antigo.nome || '')) return;
+      const achado = acharContato(novo, '');
+      const dado = { nome: novo, email: achado?.email || '', tel: achado?.tel || '' };
+      if (guardar.checked && k !== 'assForn') {
+        const A = aprov(); const velho = { nome: '', email: '', tel: '', ...(A[k] || {}) };
+        S.medicoes.forEach((x) => { if (x !== m && x.id && !(x.responsavel || {})[k] && velho.nome) { x.responsavel = x.responsavel || {}; x.responsavel[k] = { nome: velho.nome, email: velho.email || '', tel: velho.tel || '' }; } });
+        A[k] = { ...velho, nome: novo, email: dado.email || velho.email || '', tel: dado.tel || velho.tel || '' };
+        if (m.responsavel) delete m.responsavel[k];
+      } else { m.responsavel = m.responsavel || {}; m.responsavel[k] = dado; }
+      logEv(m, 'Assinante alterado', `${nomeSetor(k)}: ${antigo.nome || '—'} → ${novo}`);
+    });
   }
   render();
   return {
     elemento: area,
     render,
+    aplicarNomes,
     trocar: (nova) => { lista.splice(0, lista.length, ...nova.map((x) => ({ ...x }))); render(); },
     padrao: () => ASSIN().map(([k]) => ({ k, on: !OPCIONAIS().includes(k) })),
   };
@@ -9949,8 +10530,8 @@ function abrirOrdem(m) {
     opcoes: [{ valor: 'med', texto: 'Somente esta medição' }, { valor: 'ct', texto: `Padrão do contrato ${numCt(c)} (medições sem ordem própria)` }, { valor: 'todas', texto: 'Todas as medições deste contrato' }],
   });
   criarModal({
-    titulo: `Ordem de assinatura · ${c.fornecedor} · BM ${m.numero}`, tamanho: 'md', destruirAoFechar: true,
-    conteudo: [criarAlerta({ tipo: 'info', mensagem: 'Use ↑ ↓ para colocar os setores na ordem em que assinam na ForSign. Desmarque quem não participa desta medição. O SLA de cada um passa a contar a partir da aprovação de quem vem antes nesta ordem.' }), ed.elemento, escopo, msg.elemento],
+    titulo: `Ordem de assinatura · ${c.fornecedor} · BM ${m.numero}`, tamanho: 'lg', destruirAoFechar: true,
+    conteudo: [criarAlerta({ tipo: 'info', mensagem: 'Use ↑ ↓ para colocar os setores na ordem em que assinam na ForSign. Desmarque quem não participa desta medição. Para trocar quem assina, edite o nome; para um setor novo, use Incluir assinante. O SLA de cada um passa a contar a partir da aprovação de quem vem antes nesta ordem.' }), ed.elemento, escopo, msg.elemento],
     acoes: [
       { texto: 'Voltar à ordem padrão', variante: 'outline', fechar: false, onClick: () => ed.trocar(ed.padrao()) },
       { texto: 'Cancelar', variante: 'outline' },
@@ -9958,6 +10539,7 @@ function abrirOrdem(m) {
         texto: 'Salvar ordem', variante: 'primary', fechar: false,
         onClick: (md) => {
           if (!lista.some((x) => x.on)) { msg.mostrar('Deixe pelo menos um setor participando.'); return; }
+          ed.aplicarNomes(m);
           const esc = escopo.querySelector('select').value; const o = lista.map((x) => ({ k: x.k, on: x.on }));
           const txt = o.filter((x) => x.on).map((x) => nomeSetor(x.k)).join(' › ');
           if (esc === 'med') { m.ordemAss = o; logEv(m, 'Ordem de assinatura alterada', txt); } else if (esc === 'ct') {
@@ -11905,6 +12487,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
             { id: 'painel', texto: 'Painel de controle', emoji: '📊' },
             { id: 'contrato', texto: 'Contrato', emoji: '📐' },
             { id: 'medicoes', texto: 'Medições', emoji: '🧾' },
+            { id: 'apagar', texto: 'A pagar', emoji: '💰' },
             { id: 'previsao', texto: 'Previsão de medições', emoji: '📈' },
           ],
         },
@@ -11928,7 +12511,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.15.0 · CTC App Standard v1.12',
+      rodape: 'Controle de Medição v2.16.0 · CTC App Standard v1.12',
     },
     paginas: {
       dashboard: {
@@ -11956,6 +12539,10 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           { texto: 'Criar medição', icone: 'mais', variante: 'primary', apenasEdicao: true, onClick: () => abrirMedicao() },
         ],
         render: paginaMedicoesMenu,
+      },
+      apagar: {
+        titulo: 'A pagar', caminho: ['Controle'],
+        render: paginaAPagar,
       },
       previsao: {
         titulo: 'Previsão de medições', caminho: ['Controle'],
@@ -12092,7 +12679,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.15.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.16.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   nomeControle: NOME_CONTROLE_KZ,
@@ -12237,10 +12824,11 @@ const guia = (() => {
       pMenu(), pItem('contrato', 'Contrato', 'Clique em <b>📐 Contrato</b>. É lá que ficam os contratos e as medições.'),
       pBotaoTela('contrato', 'Criar medição', 'Criar medição', 'Clique em <b>+ Criar medição</b>, no canto de cima da tela.'),
       pCampo('contrato', 'Escolha o contrato', 'Escolha o contrato do fornecedor. Os itens dele aparecem logo abaixo.'),
-      pCampo('numero', 'Nº da medição', 'Confira o número do BM. O controle já sugere o próximo.'),
+      pCampo('numero', 'Nº da medição', 'O número do BM é <b>automático</b>: o último BM do contrato + 1.'),
       pCampo('ini', 'Período', 'Informe o <b>início</b> e o <b>fim</b> do período medido.'),
       pCampo('data', 'Data da medição', 'Informe a data do boletim.'),
-      { t: 'Quantidades dos itens', x: 'Preencha a <b>quantidade medida</b> de cada item. O valor do BM é calculado sozinho e o controle avisa se passar do saldo.', alvo: () => { const j = janela(); return j && j.querySelector('table'); } },
+      { t: 'Quantidades dos itens', x: 'Em cada item, preencha <b>um</b> dos três campos amarelos: <b>quantidade</b>, <b>% do item</b> ou <b>valor</b>. Os outros são calculados pelo P.U. O botão <b>Todo o saldo</b> mede o que falta do item, e a linha fica vermelha se passar do saldo.', alvo: () => { const j = janela(); return j && j.querySelector('table'); } },
+      { t: 'Fechamento do BM', x: 'Embaixo, no <b>Fechamento do BM</b>, lance descontos, acréscimos, retenção e adiantamento, o reajuste e o REIDI. O valor bruto da NF e o líquido são calculados sozinhos.', alvo: () => { const j = janela(); return j && [...j.querySelectorAll('.ctc-panel, .ctc-painel, section')].find((x) => x.textContent.includes('Fechamento do BM')); } },
       pJanela('Salvar medição', 'Salve', 'Confira e clique em <b>Salvar medição</b>. A medição passa a aparecer no Dashboard como <b>recebida</b>.<br><i>O guia não salva por você.</i>'),
     ],
     'Criar um contrato': [
@@ -12321,8 +12909,16 @@ const assistente = (() => {
   const TAREFAS = [
     { t: 'Criar um contrato', p: 'criar novo contrato cadastrar fornecedor valor original incluir', tela: 'contrato',
       passos: ['Abra <b>☰ Menu → Controle → Contrato</b>.', 'Clique em <b>➕ Criar contrato</b> (só Controlador).', 'Preencha fornecedor, número, objeto, valor e o contato de cobrança.', 'Clique em <b>Salvar contrato</b>.'] },
+    { t: 'Gerar o BM em PDF', p: 'gerar bm boletim pdf imprimir exportar boletim de medicao forsign assinatura documento', tela: 'medicoes',
+      passos: ['Abra <b>☰ Menu → Controle → Medições</b>.', 'Na linha da medição, clique no ícone de <b>documento</b> (ou abra a medição e clique em <b>BM em PDF</b>).', 'Abre o boletim pronto: clique em <b>Imprimir / salvar em PDF</b> e escolha <b>Salvar como PDF</b>.', 'Envie o PDF para assinatura (ForSign) ou aprove as etapas internas com <b>Aprovar no controle</b>.'] },
+    { t: 'Copiar o resumo do BM para o e-mail', p: 'resumo email e-mail posicao contrato copiar tabela enviar fornecedor financeiro', tela: 'medicoes',
+      passos: ['Abra a medição (Dashboard ou ☰ Menu → Medições → Abrir).', 'Clique em <b>Resumo para e-mail</b>.', 'Clique em <b>Copiar para o e-mail</b> e cole no corpo do e-mail (Ctrl+V): a tabela vai junto.'] },
+    { t: 'Aprovar uma etapa dentro do controle', p: 'aprovar aprovacao assinar assinatura interna controle portal sem forsign', tela: 'dashboard',
+      passos: ['Abra a medição.', 'Na etapa atual, clique em <b>Aprovar no controle</b>.', 'Confirme: fica registrado o seu nome do Portal KZ, a data e a hora.', 'Salve a base.'] },
+    { t: 'Registrar o pagamento de uma medição', p: 'pagamento pagar pago financeiro nota fiscal nf vencimento a pagar liquido impostos', tela: 'apagar',
+      passos: ['Abra <b>☰ Menu → Controle → A pagar</b>. Ali estão as medições com todas as assinaturas feitas.', 'Na linha da medição, clique em <b>Pagamento</b>.', 'Informe a NF, o vencimento, os impostos retidos e, quando pagar, a data em <b>Pago em</b>.', 'Salve. A medição passa para <b>Pagas</b> e os números do topo se atualizam.'] },
     { t: 'Criar (lançar) uma medição', p: 'criar nova medicao lancar bm boletim registrar incluir', tela: 'contrato',
-      passos: ['Abra <b>☰ Menu → Controle → Contrato</b>.', 'Clique em <b>➕ Criar medição</b> (ou, dentro do contrato, em <b>Nova medição neste contrato</b>).', 'Escolha o contrato, informe o número do BM, o período e os valores.', 'Clique em <b>Salvar medição</b>. Ela entra no Dashboard como <b>medição recebida</b> até ser enviada para assinatura.'] },
+      passos: ['Abra <b>☰ Menu → Controle → Contrato</b>.', 'Clique em <b>➕ Criar medição</b> (ou, dentro do contrato, em <b>Nova medição neste contrato</b>).', 'Etapa 1: escolha o contrato, confira o número do BM e o período (os botões <b>Mês anterior</b> / <b>Mês atual</b> preenchem as datas).', 'Etapa 2: em cada item, preencha a <b>quantidade</b>, o <b>%</b> ou o <b>valor</b> (os outros são calculados). Use <b>Todo o saldo</b> para medir o que falta.', 'Etapa 3: no <b>Fechamento do BM</b>, lance descontos, acréscimos, retenções, o REIDI e a observação. Se ainda não estiver pronto, marque <b>Em elaboração</b> na barra de baixo.', 'Clique em <b>Salvar medição</b>. Ela entra no Dashboard como <b>medição recebida</b> até ser enviada para assinatura.'] },
     { t: 'Medições em preparação e cobrança do dia 20', p: 'medicao preparacao preparar cobranca dia 20 documentacao pedir fornecedor pronta lancar', tela: 'contrato',
       passos: ['Abra <b>Contrato → Medições em preparação</b>.', 'Use <b>Nova medição em preparação</b> para acompanhar o que o fornecedor ainda vai mandar.', 'No dia 20, use <b>Cobrança dia 20</b> para pedir a documentação e depois <b>Registrar cobrança do mês</b>.', 'Quando estiver <b>Pronta</b>, clique em <b>Lançar medição</b>.'] },
     { t: 'Registrar o envio e as assinaturas pelo print da ForSign', p: 'ler print forsign assinatura registrar envio assinado data imagem captura', tela: 'painel',
