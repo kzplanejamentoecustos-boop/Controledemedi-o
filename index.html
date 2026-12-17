@@ -129,28 +129,30 @@
 @media (max-width:600px){.db-cards{grid-template-columns:1fr 1fr}.db-cc{flex-direction:column;text-align:center;padding:10px;gap:8px}.db-cc__txt{align-items:center;width:100%}.db-cc__quem{justify-content:center;max-width:100%}}
 .db-cc__sla{font-size:11px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .db-cc.is-late .db-cc__sla{color:#b91c1c}
-/* v2.13: painel "SLA das aprovações" (meta 24 h por assinatura, sem sábado e domingo) */
-.db-sla{background:#fff;border:1px solid var(--ctc-color-border);border-radius:14px;padding:14px 16px}
-.db-sla__top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
-.db-sla__top h3{margin:0;font-size:15px;color:#1e3a5f;display:flex;align-items:center;gap:8px}
-.db-sla__top small{font-size:12px;color:#64748b;font-weight:400}
-.db-sla__res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 6px}
-.db-sla__res div{background:#f8fafc;border:1px solid #eef2f6;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
-.db-sla__res b{font-size:22px;line-height:1.1;color:#0f172a;font-variant-numeric:tabular-nums}
-.db-sla__res b.is-ok{color:#15803d}.db-sla__res b.is-med{color:#b45309}.db-sla__res b.is-ruim{color:#b91c1c}
-.db-sla__res span{font-size:12px;color:#64748b;margin-top:2px}
-.db-sla__lin{display:grid;grid-template-columns:minmax(120px,170px) 1fr 72px 92px 92px 92px;gap:10px;align-items:center;font-size:12.5px;padding:8px 0;border-top:1px solid #f1f5f9}
-.db-sla__lin>span:not(:first-child):not(.db-sla__barra){text-align:right;font-variant-numeric:tabular-nums}
-.db-sla__lin.is-cab{font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.04em;border-top:0;padding-bottom:4px}
-.db-sla__nome{font-weight:600;color:#0f172a}
-.db-sla__barra{position:relative;height:12px;background:#f1f5f9;border-radius:6px}
-.db-sla__barra i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
-.db-sla__barra u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#1e3a5f;border-radius:1px}
-.db-sla__media{font-weight:700}
-.db-sla__media.is-ruim{color:#b91c1c}
-.db-sla__nota{font-size:11.5px;color:#64748b;margin-top:8px}
-.db-sla__vazio{font-size:12.5px;color:#64748b;padding:10px 0}
-@media (max-width:760px){.db-sla__res{grid-template-columns:1fr}.db-sla__lin{grid-template-columns:1fr auto auto}.db-sla__lin .db-sla__barra{grid-column:1/-1;order:5}.db-sla__lin>.db-sla__esc{display:none}}
+/* v2.13.1: quadro gerencial dos contratos no Dashboard */
+.db-ctg{background:#fff;border:1px solid var(--ctc-color-border);border-radius:14px;padding:14px 16px}
+.db-ctg__top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.db-ctg__top h3{margin:0;font-size:15px;color:#1e3a5f;display:flex;align-items:center;gap:8px}
+.db-ctg__top small{font-size:12px;color:#64748b;font-weight:400}
+.db-ctg__res{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+.db-ctg__res-it{background:#f8fafc;border:1px solid #eef2f6;border-radius:12px;padding:9px 12px;display:flex;flex-direction:column}
+.db-ctg__res-it b{font-size:19px;line-height:1.15;color:#0f172a;font-variant-numeric:tabular-nums}
+.db-ctg__res-it span{font-size:11.5px;color:#64748b}
+.db-ctg__res-it.is-ok b{color:#15803d}.db-ctg__res-it.is-ruim b{color:#b91c1c}
+.db-ctg__lin{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(180px,1.3fr) 2fr 62px 96px 150px;gap:12px;align-items:center;padding:8px 6px;border-top:1px solid #f1f5f9;cursor:pointer;border-radius:8px}
+.db-ctg__lin:hover{background:#f8fafc}.db-ctg__lin:focus-visible{outline:2px solid #fdb913}
+.db-ctg__nome{display:flex;flex-direction:column;min-width:0}
+.db-ctg__nome b{font-size:12.5px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-ctg__nome small{font-size:11px;color:#64748b}
+.db-ctg__barra{position:relative;height:12px;background:#f1f5f9;border-radius:6px}
+.db-ctg__barra i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.db-ctg__barra u{position:absolute;top:-4px;bottom:-4px;width:2px;background:#0f172a;border-radius:1px}
+.db-ctg__pct{font-weight:800;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.db-ctg__saldo{display:flex;flex-direction:column;align-items:flex-end;font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums}
+.db-ctg__saldo small{font-weight:400;font-size:10.5px;color:#64748b}
+.db-ctg__sit{display:flex;justify-content:flex-end}
+.db-ctg__mais{display:flex;justify-content:center;margin-top:6px}
+@media (max-width:760px){.db-ctg__res{grid-template-columns:repeat(2,minmax(0,1fr))}.db-ctg__lin{grid-template-columns:1fr auto;gap:6px 10px}.db-ctg__barra{grid-column:1/-1;order:5}.db-ctg__saldo{display:none}}
 @media (prefers-reduced-motion:reduce){.db-k{transition:none}.db-cc{transition:none}.db-cc:hover{transform:none}}
 </style>
 <style id="v28-privacidade">
@@ -7093,7 +7095,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.13.0  (v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.13.1  (v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -7909,7 +7911,7 @@ function paginaPainel() {
    no prazo, aguardando (sem envio ou esperando a etapa anterior).
    Clique numa situação para filtrar; clique numa medição para abrir.
    ========================================================================== */
-const dbFiltro = { sit: '', per: 'mes' }; // sit: '', 'rec', 'ass' ou 'late' · per (SLA): 'mes', '3m' ou 'tudo'
+const dbFiltro = { sit: '' }; // '', 'rec', 'ass' ou 'late'
 /* balão escuro único (detalhe ao passar o mouse); conteúdo montado com h(), nunca HTML solto */
 let dbBalao = null;
 function dbTip(el, linhas) {
@@ -7962,6 +7964,48 @@ const iniciais = (nome) => {
 function mesConclusao(m, E) {
   const ds = E.map((e) => (e.data || '').slice(0, 10)).filter(Boolean).sort();
   return ds.length ? ds[ds.length - 1].slice(0, 7) : '';
+}
+
+/* v2.13.1: quadro gerencial dos contratos no Dashboard — resumo por contrato, sem a tabela completa.
+   Ordem: os que pedem atenção primeiro (acima de 70% medido, BM atrasado), depois pelo valor. */
+let dbCtTodos = false;
+function painelContratosGerencial() {
+  const lista = S.contratos.map((c) => {
+    const r = ctResumo(c); const pp = r.contratado ? (r.medido / r.contratado) * 100 : 0;
+    return { c, r, pp, sit: sitContrato(c.id) };
+  });
+  if (!lista.length) return h('div', { class: 'db-vazio' }, criarIcone('documento', 28), h('b', {}, 'Nenhum contrato cadastrado'), h('span', {}, 'Cadastre os contratos na tela Contrato.'));
+  const peso = (x) => (x.pp >= LIM_ADITIVO ? 2 : 0) + (x.sit.v === 'danger' ? 1 : 0);
+  lista.sort((a, b) => peso(b) - peso(a) || b.r.contratado - a.r.contratado);
+  const tc = r2(lista.reduce((s, x) => s + x.r.contratado, 0)); const tm = r2(lista.reduce((s, x) => s + x.r.medido, 0));
+  const acima = lista.filter((x) => x.pp >= LIM_ADITIVO).length;
+  const comAtraso = lista.filter((x) => x.sit.v === 'danger').length;
+  const MAX = 8; const vis = dbCtTodos ? lista : lista.slice(0, MAX);
+  const res = (n, rot, cls) => h('div', { class: classes('db-ctg__res-it', cls) }, h('b', {}, n), h('span', {}, rot));
+  const cor = (p) => (p >= 90 ? '#dc2626' : p >= LIM_ADITIVO ? '#f59e0b' : '#1e3a5f');
+  const linha = (x) => {
+    const el = h('button', { type: 'button', class: 'db-ctg__lin', onClick: () => abrirContratoPainel(x.c) },
+      h('span', { class: 'db-ctg__nome' }, h('b', {}, x.c.fornecedor || '—'), h('small', {}, `Contrato ${numCt(x.c)} · ${moedaCurta(x.r.contratado)}`)),
+      h('span', { class: 'db-ctg__barra' }, h('i', { style: { width: `${Math.min(100, x.pp)}%`, background: cor(x.pp) } }), h('u', { style: { left: `${LIM_ADITIVO}%` } })),
+      h('span', { class: 'db-ctg__pct', style: { color: cor(x.pp) } }, fmtPct(x.pp)),
+      h('span', { class: 'db-ctg__saldo' }, moedaCurta(x.r.saldo), h('small', {}, 'saldo')),
+      h('span', { class: 'db-ctg__sit' }, criarBadge({ texto: x.sit.t, variante: x.sit.v })));
+    return dbTip(el, () => [`${x.c.fornecedor} · contrato ${numCt(x.c)}`,
+      ['Valor atual', moeda(x.r.contratado)], ['Medido', `${moeda(x.r.medido)} (${fmtPct(x.pp)})`], ['Saldo', moeda(x.r.saldo)],
+      ['Aditivos', moeda(x.r.ad)], 'Clique para ver as medições do contrato']);
+  };
+  return h('section', { class: 'db-ctg', 'aria-label': 'Contratos — visão gerencial' },
+    h('div', { class: 'db-ctg__top' },
+      h('h3', {}, criarIcone('documento', 18), 'Contratos', h('small', {}, `traço = ${LIM_ADITIVO}% medido (hora de ver aditivo)`)),
+      criarBotao({ texto: 'Abrir Contratos', icone: 'seta-direita', variante: 'outline', tamanho: 'sm', onClick: () => { abaContrato = 'contratos'; app.navegar('contrato'); window.scrollTo(0, 0); } })),
+    h('div', { class: 'db-ctg__res' },
+      res(String(lista.length), `contratos · ${moedaCurta(tc)}`),
+      res(fmtPct(tc ? (tm / tc) * 100 : 0), `medido · ${moedaCurta(tm)}`, 'is-ok'),
+      res(moedaCurta(r2(tc - tm)), 'saldo a medir'),
+      res(String(acima), `acima de ${LIM_ADITIVO}%`, acima ? 'is-ruim' : ''),
+      res(String(comAtraso), comAtraso === 1 ? 'com BM atrasado' : 'com BM atrasado', comAtraso ? 'is-ruim' : '')),
+    h('div', { class: 'db-ctg__lista' }, vis.map(linha)),
+    lista.length > MAX ? h('div', { class: 'db-ctg__mais' }, criarBotao({ texto: dbCtTodos ? 'Mostrar só os 8 principais' : `Ver os ${lista.length} contratos`, variante: 'ghost', tamanho: 'sm', onClick: () => { dbCtTodos = !dbCtTodos; dbRedesenhar(); } })) : null);
 }
 
 function paginaDashboard() {
@@ -8044,72 +8088,11 @@ function paginaDashboard() {
     h('span', {}, 'Passe o mouse no cartão para ver todas as etapas'),
     F.sit ? criarBotao({ texto: 'Ver todas', icone: 'fechar', variante: 'ghost', tamanho: 'sm', onClick: () => { F.sit = ''; dbRedesenhar(); } }) : null);
 
-  /* ---- SLA das aprovações: assinaturas feitas no período, por setor (meta SLA_MIN h, sem sábado e domingo) ---- */
-  const per = F.per || 'mes';
-  const d3 = new Date(); d3.setDate(1); d3.setMonth(d3.getMonth() - 2);
-  const ini3 = `${d3.getFullYear()}-${p2(d3.getMonth() + 1)}-01`;
-  const noPer = (iso) => { const d = String(iso || '').slice(0, 10); if (!d) return false; return per === 'tudo' || (per === '3m' ? d >= ini3 : d.slice(0, 7) === mesAtual); };
-  const grupos = new Map();
-  todas.forEach((x) => x.si.E.forEach((e) => {
-    if (e.k === 'envioAss') return;
-    const g = grupos.get(e.k) || { k: e.k, nome: e.setor, n: 0, soma: 0, noPrazo: 0, atrasadas: 0 };
-    if (e.data && e.dur != null && noPer(e.data)) { g.n += 1; g.soma += e.dur; if (!e.foraPrazo) g.noPrazo += 1; }
-    if (!e.data && e.atraso > 0) g.atrasadas += 1;
-    grupos.set(e.k, g);
-  }));
-  const setoresSla = [...grupos.values()].filter((g) => g.n || g.atrasadas)
-    .map((g) => ({ ...g, media: g.n ? g.soma / g.n : null }))
-    .sort((a, b) => (b.media ?? -1) - (a.media ?? -1));
-  const totN = setoresSla.reduce((s, g) => s + g.n, 0);
-  const totPrazo = setoresSla.reduce((s, g) => s + g.noPrazo, 0);
-  const totSoma = setoresSla.reduce((s, g) => s + g.soma, 0);
-  const pctGeral = totN ? Math.round((totPrazo / totN) * 100) : null;
-  const totaisBm = todas.filter((x) => x.si.t === 'done').filter((x) => {
-    const ds = x.si.E.map((e) => String(e.data || '').slice(0, 10)).filter(Boolean).sort();
-    return ds.length && noPer(ds[ds.length - 1]);
-  }).map((x) => tempoTotal(x.m)).filter((v) => v != null);
-  const mediaBm = totaisBm.length ? totaisBm.reduce((a, b) => a + b, 0) / totaisBm.length : null;
-  const nivel = (pct) => (pct == null ? '' : pct >= 80 ? 'is-ok' : pct >= 50 ? 'is-med' : 'is-ruim');
-  const escala = Math.max(SLA_MIN * 2, ...setoresSla.map((g) => g.media || 0)) * 1.08;
-  const corBarra = (m) => (m > SLA_MIN ? '#dc2626' : m > SLA_MIN / 2 ? '#f59e0b' : '#16a34a');
-  const seletorPer = criarSegmentado({
-    rotulo: 'Período do SLA',
-    opcoes: [{ valor: 'mes', texto: 'Este mês' }, { valor: '3m', texto: 'Últimos 3 meses' }, { valor: 'tudo', texto: 'Tudo' }],
-    valor: per,
-    onMudar: (v) => { F.per = v; dbRedesenhar(); },
-  });
-  const painelSla = h('section', { class: 'db-sla', 'aria-label': 'SLA das aprovações' },
-    h('div', { class: 'db-sla__top' },
-      h('h3', {}, criarIcone('grafico', 18), 'SLA das aprovações', h('small', {}, `meta ${SLA_MIN} h por assinatura · sem sábado e domingo`)),
-      seletorPer.elemento),
-    h('div', { class: 'db-sla__res' },
-      h('div', {}, h('b', { class: nivel(pctGeral) }, pctGeral == null ? '—' : `${pctGeral}%`), h('span', {}, `das assinaturas dentro do SLA (${totPrazo} de ${totN})`)),
-      h('div', {}, h('b', { class: totN && totSoma / totN > SLA_MIN ? 'is-ruim' : '' }, totN ? fdur(totSoma / totN) : '—'), h('span', {}, 'tempo médio por assinatura')),
-      h('div', {}, h('b', {}, mediaBm == null ? '—' : fdur(mediaBm)), h('span', {}, `tempo médio da BM inteira, do envio à última assinatura (${totaisBm.length} ${totaisBm.length === 1 ? 'BM concluída' : 'BMs concluídas'})`))),
-    setoresSla.length ? [
-      h('div', { class: 'db-sla__lin is-cab' }, h('span', {}, 'Setor'), h('span', { class: 'db-sla__esc' }, `Tempo médio (traço = ${SLA_MIN} h)`), h('span', {}, 'Média'), h('span', {}, 'No prazo'), h('span', {}, 'Assinaturas'), h('span', {}, 'Atrasadas agora')),
-      ...setoresSla.map((g) => {
-        const pct = g.n ? Math.round((g.noPrazo / g.n) * 100) : null;
-        const lin = h('div', { class: 'db-sla__lin' },
-          h('span', { class: 'db-sla__nome' }, g.nome),
-          h('span', { class: 'db-sla__barra' },
-            g.media != null ? h('i', { style: { width: `${Math.min(100, (g.media / escala) * 100)}%`, background: corBarra(g.media) } }) : null,
-            h('u', { style: { left: `${(SLA_MIN / escala) * 100}%` } })),
-          h('span', { class: classes('db-sla__media', g.media > SLA_MIN && 'is-ruim') }, g.media == null ? '—' : fdur(g.media)),
-          h('span', {}, pct == null ? '—' : criarBadge({ texto: `${pct}%`, variante: pct >= 80 ? 'success' : pct >= 50 ? 'warning' : 'danger' })),
-          h('span', {}, String(g.n)),
-          h('span', {}, g.atrasadas ? criarBadge({ texto: String(g.atrasadas), variante: 'danger' }) : '0'));
-        return dbTip(lin, () => [g.nome,
-          ['Assinaturas no período', String(g.n)],
-          ['Dentro do SLA', `${g.noPrazo}${pct == null ? '' : ` (${pct}%)`}`],
-          ['Tempo médio', g.media == null ? '—' : fdur(g.media)],
-          ['Atrasadas agora', String(g.atrasadas)]]);
-      }),
-    ] : h('div', { class: 'db-sla__vazio' }, 'Nenhuma assinatura registrada neste período.'),
-    h('div', { class: 'db-sla__nota' }, 'Conta o tempo desde a assinatura anterior (ou o envio) até a assinatura do setor. Ordenado do setor mais lento para o mais rápido.'));
+  /* v2.13.1: no lugar do painel de SLA, o quadro gerencial (resumido) dos contratos */
+  const quadroContratos = [painelContratosGerencial()];
 
-  if (vazio) return [alertaFicticio(), kpis, vazio, painelSla];
-  return [alertaFicticio(), kpis, ...tabela, legenda, painelSla];
+  if (vazio) return [alertaFicticio(), kpis, vazio, ...quadroContratos];
+  return [alertaFicticio(), kpis, ...tabela, legenda, ...quadroContratos];
 }
 
 /** Medições de um contrato, com o checklist de aprovação de cada uma e o peso no contrato. */
@@ -11846,7 +11829,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.13.0 · CTC App Standard v1.12',
+      rodape: 'Controle de Medição v2.13.1 · CTC App Standard v1.12',
     },
     paginas: {
       dashboard: {
@@ -12002,7 +11985,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.13.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.13.1 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   nomeControle: NOME_CONTROLE_KZ,
@@ -12278,7 +12261,7 @@ const assistente = (() => {
     { t: 'O que é SLA e quando uma medição fica atrasada', p: 'o que e sla prazo atrasada atraso 24 horas vencido tempo assinatura',
       texto: '<b>SLA</b> é o prazo de cada setor para assinar: <b>24 horas</b> a partir da assinatura anterior. Passou do prazo, a etapa fica <b>vermelha</b> e a medição conta como <b>atrasada</b>.' },
     { t: 'O que significam as cores do Dashboard', p: 'o que significa cores anel cartao verde amarela vermelha faixa dashboard legenda iniciais sla', tela: 'dashboard',
-      texto: 'Cada <b>cartão</b> é um boletim. O <b>anel verde</b> mostra quantas assinaturas já foram feitas (ex.: 3/8). A faixa de cima é <b>vermelha</b> quando está atrasado, <b>amarela</b> quando está em assinatura no prazo e <b>verde-escura</b> quando foi recebido e falta enviar. Embaixo dos cartões fica o painel <b>SLA das aprovações</b>, com o tempo médio e o % no prazo de cada setor.' },
+      texto: 'Cada <b>cartão</b> é um boletim. O <b>anel verde</b> mostra quantas assinaturas já foram feitas (ex.: 3/8). A faixa de cima é <b>vermelha</b> quando está atrasado, <b>amarela</b> quando está em assinatura no prazo e <b>verde-escura</b> quando foi recebido e falta enviar. Embaixo dos cartões fica o quadro dos <b>contratos</b>: quanto já foi medido (o traço marca 70%), o saldo e a situação de cada um.' },
     { t: 'O que são os perfis de acesso', p: 'o que e visualizador controlador administrador perfil acesso permissao papel leitor editor admin portal',
       texto: '<b>Visualizador:</b> só consulta. <b>Controlador:</b> edita e salva (papel Editor ou Admin no Portal KZ). <b>Administrador:</b> acessos e versões da nuvem (papel Admin no Portal KZ).' },
     { t: 'O que é o alerta de 70% do contrato', p: 'o que e alerta 70 setenta por cento aditivo limite contrato medido acima',
