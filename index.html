@@ -7096,7 +7096,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.14.0  (v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.15.0  (v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -8076,7 +8076,7 @@ function painelContratosGerencial() {
   return h('section', { class: 'db-ctg', 'aria-label': 'Contratos — visão gerencial' },
     h('div', { class: 'db-ctg__top' },
       h('h3', {}, criarIcone('documento', 18), 'Contratos', h('small', {}, `traço = ${LIM_ADITIVO}% medido (hora de ver aditivo)`)),
-      criarBotao({ texto: 'Abrir Contratos', icone: 'seta-direita', variante: 'outline', tamanho: 'sm', onClick: () => { abaContrato = 'contratos'; app.navegar('contrato'); window.scrollTo(0, 0); } })),
+      criarBotao({ texto: 'Abrir Contratos', icone: 'seta-direita', variante: 'outline', tamanho: 'sm', onClick: () => { app.navegar('contrato'); window.scrollTo(0, 0); } })),
     h('div', { class: 'db-ctg__res' },
       res(String(lista.length), `contratos · ${moedaCurta(tc)}`),
       res(fmtPct(tc ? (tm / tc) * 100 : 0), `medido · ${moedaCurta(tm)}`, 'is-ok'),
@@ -8240,7 +8240,6 @@ function abrirContratoPainel(c) {
 
 /** Página Contrato: contratos e medições numa única tela. */
 /* v2.13: Modelo B — KPIs no topo e abas Contratos | Medições (antes ficavam uma embaixo da outra) */
-let abaContrato = 'contratos';
 /** Situação dos BMs em andamento de um contrato: o pior caso (atrasado > em assinatura > recebido). */
 function sitContrato(cid) {
   const ms = S.medicoes.filter((m) => m.contratoId === cid);
@@ -8282,19 +8281,26 @@ function kpisContrato() {
 const fmtPct = (v) => `${(Math.round((v || 0) * 10) / 10).toLocaleString('pt-BR')}%`;
 
 function paginaContrato() {
-  const abas = criarSegmentado({
-    rotulo: 'Contratos ou medições',
-    opcoes: [{ valor: 'contratos', texto: `Contratos (${S.contratos.length})` }, { valor: 'medicoes', texto: `Medições (${S.medicoes.length})` }],
-    valor: abaContrato,
-    onMudar: (v) => { abaContrato = v; if (app) app.navegar('contrato'); },
-  });
-  return [
-    alertaFicticio(),
-    avisoDia20(true),
-    kpisContrato(),
-    h('div', { class: 'ct-abas', id: 'ct-abas' }, abas.elemento),
-    ...(abaContrato === 'medicoes' ? paginaMedicoes() : paginaContratos()),
-  ];
+  // v2.15: as medições saíram daqui e viraram o item "Medições" do menu
+  return [alertaFicticio(), avisoDia20(true), kpisContrato(), ...paginaContratos()];
+}
+
+/* v2.15: página "Medições" (item próprio no menu) — KPIs por situação e a tabela por BM */
+function kpisMedicoes() {
+  const cont = { success: 0, warning: 0, danger: 0, info: 0 };
+  S.medicoes.forEach((m) => { const v = sitMedicao(m).v; cont[v] = (cont[v] || 0) + 1; });
+  const k = (n, rotulo, sub, cor, fundo, icone) => comVars(h('div', { class: 'db-k' },
+    h('span', { class: 'db-k__ic' }, criarIcone(icone, 20)),
+    h('span', { class: 'db-k__txt' }, h('b', {}, n), h('span', {}, rotulo), h('em', {}, sub))), { '--cor': cor, '--fundo': fundo });
+  const pct = (n) => (S.medicoes.length ? fmtPct((n / S.medicoes.length) * 100) : '0%');
+  return h('div', { class: 'db-ks' },
+    k(String(S.medicoes.length), S.medicoes.length === 1 ? 'medição lançada' : 'medições lançadas', `${S.contratos.length} contrato(s)`, '#1e3a5f', '#eff6ff', 'tabela'),
+    k(String(cont.success), 'concluídas', `${pct(cont.success)} do total`, '#16a34a', '#f0fdf4', 'sucesso'),
+    k(String(cont.warning + cont.info), 'em andamento', `${cont.info} recebida(s) · ${cont.warning} em assinatura`, '#d97706', '#fffbeb', 'editar'),
+    k(String(cont.danger), 'atrasadas', cont.danger ? 'passaram do SLA' : 'nenhuma', '#dc2626', '#fef2f2', 'alerta'));
+}
+function paginaMedicoesMenu() {
+  return [alertaFicticio(), kpisMedicoes(), ...paginaMedicoes().slice(1)];
 }
 
 function paginaContratos() {
@@ -11898,6 +11904,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
             { id: 'dashboard', texto: 'Dashboard', emoji: '🧭' },
             { id: 'painel', texto: 'Painel de controle', emoji: '📊' },
             { id: 'contrato', texto: 'Contrato', emoji: '📐' },
+            { id: 'medicoes', texto: 'Medições', emoji: '🧾' },
             { id: 'previsao', texto: 'Previsão de medições', emoji: '📈' },
           ],
         },
@@ -11921,7 +11928,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.14.0 · CTC App Standard v1.12',
+      rodape: 'Controle de Medição v2.15.0 · CTC App Standard v1.12',
     },
     paginas: {
       dashboard: {
@@ -11941,6 +11948,14 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           { texto: 'Criar medição', icone: 'mais', variante: 'primary', apenasEdicao: true, onClick: () => abrirMedicao() },
         ],
         render: paginaContrato,
+      },
+      medicoes: {
+        titulo: 'Medições', caminho: ['Controle'],
+        acoes: [
+          { texto: 'Medições em preparação', icone: 'calendario', variante: 'outline', onClick: abrirPreparacao },
+          { texto: 'Criar medição', icone: 'mais', variante: 'primary', apenasEdicao: true, onClick: () => abrirMedicao() },
+        ],
+        render: paginaMedicoesMenu,
       },
       previsao: {
         titulo: 'Previsão de medições', caminho: ['Controle'],
@@ -12077,7 +12092,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.14.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.15.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   nomeControle: NOME_CONTROLE_KZ,
@@ -12259,7 +12274,7 @@ const guia = (() => {
     ],
     'Lançar um aditivo no contrato': [
       pMenu(), pItem('contrato', 'Contrato', 'Clique em <b>📐 Contrato</b>.'),
-      { t: 'Aditivos do contrato', x: 'Na linha do contrato, clique no botão de <b>Aditivos</b> (folha com +).', clique: true, alvo: () => botao('Aditivos do contrato', { inicio: true }), antes: () => { abaContrato = 'contratos'; if (app) app.navegar('contrato'); } },
+      { t: 'Aditivos do contrato', x: 'Na linha do contrato, clique no botão de <b>Aditivos</b> (folha com +).', clique: true, alvo: () => botao('Aditivos do contrato', { inicio: true }), antes: () => { if (app) app.navegar('contrato'); } },
       { t: 'Informe o aditivo', x: 'Informe o valor e os itens do aditivo e clique em <b>Salvar aditivo</b>.', alvo: () => janela() },
     ],
     'Cadastrar assinantes': [
