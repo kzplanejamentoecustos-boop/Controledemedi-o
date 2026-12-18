@@ -329,6 +329,61 @@
 @media (max-width:1100px){.mdb-filtros{grid-template-columns:1fr 1fr}.mdb-emp__cab{grid-template-columns:auto 1fr auto}.mdb-trilha,.mdb-emp__val,.mdb-emp__sit{grid-column:2/4}.mdb-seta{grid-row:1;grid-column:3}}
 @media (max-width:640px){.mdb-filtros{grid-template-columns:1fr}.mdb-legenda__dica{margin-left:0}}
 </style>
+<style id="v219-padronizar">
+/* v2.19: Padronizador de BM dentro do controle */
+.pdz{display:flex;flex-direction:column;gap:14px}
+.pdz-passos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pdz-passo{display:flex;align-items:center;gap:10px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+.pdz-passo__n{flex:none;width:28px;height:28px;border-radius:50%;background:#1e3a5f;color:#fbbf24;font-weight:800;display:grid;place-items:center}
+.pdz-passo b{display:block;color:#1e3a5f;font-size:.92rem}.pdz-passo small{color:#64748b;font-size:.78rem}
+.pdz-colunas{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+.pdz-colunas[hidden]{display:none}
+.pdz-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pdz-card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;min-width:0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.pdz-card__cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pdz-card__cab h4{margin:0;font-size:1.02rem;color:#1e3a5f;flex:1}
+.pdz-etapa{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1e3a5f;background:#fde68a;border-radius:999px;padding:2px 9px}
+.pdz-dica{color:#64748b;font-size:.84rem;margin:6px 0 12px}
+.pdz-drop{display:flex;align-items:center;gap:12px;border:2px dashed #cbd5e1;border-radius:12px;padding:14px;background:#f8fafc;transition:border-color .15s,background .15s}
+.pdz-drop>svg{color:#1e3a5f;width:26px;height:26px;flex:none}
+.pdz-drop>div{flex:1;min-width:0}.pdz-drop b{display:block;color:#1e3a5f}.pdz-drop small{color:#64748b}
+.pdz-drop.is-over{border-color:#2563eb;background:#eff6ff}
+.pdz-linha{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0}
+.pdz-status{font-size:.84rem;color:#64748b;min-height:1.2em}.pdz-status.is-ok{color:#15803d}.pdz-status.is-err{color:#b91c1c}
+.pdz-resumo{font-size:.8rem;font-weight:600;color:#1e3a5f}
+.pdz-lista{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pdz-item{display:grid;grid-template-columns:26px 56px minmax(0,1fr);gap:10px;align-items:start;border:1px solid #e2e8f0;border-left:4px solid #1e3a5f;border-radius:10px;padding:9px;background:#fff;cursor:grab}
+.pdz-item.is-amp{border-left-color:#f59e0b}
+.pdz-item.is-arrastando{opacity:.4}.pdz-item.is-alvo{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.25)}
+.pdz-num-ord{width:26px;height:26px;border-radius:7px;background:#e0e7ff;color:#1e3a5f;font-weight:800;font-size:.8rem;display:grid;place-items:center;margin-top:14px}
+.pdz-thumb{width:56px;height:56px;border:1px solid #e2e8f0;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.7rem;color:#94a3b8}
+.pdz-thumb canvas{max-width:100%;max-height:100%}
+.pdz-meta{min-width:0;display:flex;flex-direction:column;gap:5px}
+.pdz-titulo{width:100%;font:inherit;font-weight:600;color:#0f172a;background:transparent;border:1px solid transparent;border-radius:6px;padding:3px 6px;margin-left:-6px}
+.pdz-titulo:hover{border-color:#cbd5e1}.pdz-titulo:focus{border-color:#2563eb;background:#eff6ff;outline:none}
+.pdz-sub{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;font-size:.76rem;color:#64748b}
+.pdz-tipo{font-weight:700;color:#1e3a5f;background:#e0f2fe;border-radius:999px;padding:1px 8px}
+.pdz-tipo.is-outro{background:#f1f5f9;color:#475569}
+.pdz-pg{font-variant-numeric:tabular-nums;background:#f1f5f9;border-radius:4px;padding:1px 6px;color:#0f172a}
+.pdz-src{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.pdz-amp{font-weight:700;color:#92400e;background:#fef3c7;border-radius:999px;padding:1px 8px}
+.pdz-acoes{display:flex;flex-wrap:wrap;gap:4px}
+.pdz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.pdz-largo{grid-column:1/-1}.pdz-num{font-variant-numeric:tabular-nums}
+.pdz-botoes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+.pdz-previa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.pdz-previa figure{margin:0;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pdz-folha{border:1px solid #e2e8f0;border-radius:6px;background:#fff;aspect-ratio:841.92/595.32;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.08)}
+.pdz-folha canvas{width:100%;height:100%;display:block}
+.pdz-previa figcaption{font-size:.76rem;color:#64748b;text-align:center}
+.pdz-viewer{margin-top:12px;border:1px solid #e2e8f0;border-radius:10px;background:#f1f5f9;max-height:70vh;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.pdz-viewer[hidden]{display:none}
+.pdz-viewer canvas{width:100%;height:auto;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.pdz-pn{font-size:.74rem;color:#64748b}
+.pdz-notas{margin:12px 0 0;padding-left:18px;color:#64748b;font-size:.8rem}
+@media (max-width:900px){.pdz-colunas{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.pdz-passos{grid-template-columns:1fr}.pdz-grid{grid-template-columns:minmax(0,1fr)}.pdz-drop{flex-wrap:wrap}}
+</style>
 <style id="v213-contrato-guia">
 /* v2.13: tela de Contrato no Modelo B (KPIs, abas Contratos | Medições, barra de medido, situação) */
 .ct-abas{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -7237,7 +7292,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.18.0  (v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.19.0  (v2.19: botão Padronizar BM na medição — capa e sumário no padrão CSD + anexos e PDFs na ordem escolhida, igual ao Padronizador de BM; v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -8554,6 +8609,7 @@ function paginaMedicoesMenu() {
           criarBotao({ texto: 'Abrir', variante: 'ghost', tamanho: 'sm', onClick: () => abrirWork(m.id) }),
           criarBotao({ texto: 'Detalhe', variante: 'ghost', tamanho: 'sm', onClick: () => abrirDetalheMedicao(m) }),
           criarBotao({ icone: 'documento', variante: 'ghost', tamanho: 'sm', titulo: `BM ${m.numero} em PDF`, onClick: () => gerarPdfBm(m) }),
+          criarBotao({ texto: 'Padronizar', icone: 'pasta', variante: 'ghost', tamanho: 'sm', titulo: 'Padronizar o BM: capa, sumário e documentos em um PDF', onClick: () => abrirPadronizar(m) }),
           criarBotao({ icone: 'editar', variante: 'ghost', tamanho: 'sm', titulo: 'Editar', apenasEdicao: true, onClick: () => abrirMedicao(m) }),
           criarBotao({ icone: 'lixeira', variante: 'ghost', tamanho: 'sm', titulo: 'Excluir', apenasEdicao: true, onClick: () => excluirMedicao(m) }))));
       })),
@@ -10287,6 +10343,558 @@ const botoesAlerta = (m) => [
 
 /* ---- área de trabalho (modal) ---- */
 let workAberto = null;   // { mid, modal }
+/* ---- v2.19: Padronizador de BM dentro do controle ----
+   A partir da medição: capa e sumário no padrão CSD + documentos da medição (anexos em PDF e outros
+   que a pessoa incluir), na ordem escolhida. Mesma lógica do site "Padronizador de BM CSD"; os dados
+   do BM vêm do próprio controle (não é preciso ler do PDF). As bibliotecas de PDF e o arquivo
+   padronizador-assets.js (logos e fonte) só são carregados quando a pessoa clica em Padronizar. */
+const PADR_LIBS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',
+  'https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
+  './padronizador-assets.js',
+];
+let padrLibs = null;
+function carregarScriptPadr(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = src;
+    s.onload = res; s.onerror = () => rej(new Error(`Não foi possível carregar ${src.split('/').pop()}`));
+    document.head.appendChild(s);
+  });
+}
+function carregarPadronizador() {
+  if (!padrLibs) {
+    padrLibs = (async () => {
+      for (const s of PADR_LIBS) await carregarScriptPadr(s);
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    })().catch((e) => { padrLibs = null; throw e; });
+  }
+  return padrLibs;
+}
+const PADR_ORDEM = ['bmcsd', 'memoria', 'contrato', 'fotos', 'bmcontratada', 'nf', 'romaneio', 'controle', 'ld'];
+const PADR_TIPOS = {
+  bmcsd: 'BM da CSD', memoria: 'Memória de cálculo', fotos: 'Relatório fotográfico', controle: 'Controle de documentos',
+  ld: 'Lista de documentos', romaneio: 'Romaneio', nf: 'Nota fiscal', contrato: 'Contrato', bmcontratada: 'BM da contratada',
+};
+const padrNorm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
+function padrKindOf(t) {
+  if (t.includes('BOLETIM DE MEDICAO DE SERVICOS TERCEIRIZADOS')) return 'bmcsd';
+  if (t.includes('MEMORIA DE CALCULO')) return 'memoria';
+  if (t.includes('RELATORIO FOTOGRAFICO')) return 'fotos';
+  if (t.includes('CONTROLE DE DOCUMENTOS')) return 'controle';
+  if (/\bLISTA DE DOCUMENTOS\b/.test(t)) return 'ld';
+  if (t.includes('ROMANEIO')) return 'romaneio';
+  if (t.includes('DANFE') || t.includes('NOTA FISCAL ELETRONICA')) return 'nf';
+  if (/CLAUSULA|^\d+\.\d+\. A CONTRATADA/.test(t)) return 'contrato';
+  if (t.includes('BOLETIM DE MEDICAO')) return 'bmcontratada';
+  return null;
+}
+function padrPageKind(items) {
+  const top = [...items].sort((a, b) => b.y - a.y).slice(0, 14);
+  return padrKindOf(padrNorm(top.map((i) => i.s).join(' '))) || padrKindOf(padrNorm(items.map((i) => i.s).join(' ')));
+}
+function padrNameKind(fname) {
+  const n = padrNorm(fname);
+  if (/ROMANEIO/.test(n)) return 'romaneio';
+  if (/\bNF\b|NFE|NOTA|DANFE/.test(n.replace(/[_-]/g, ' '))) return 'nf';
+  if (/CONTRATO|CLAUSULA/.test(n)) return 'contrato';
+  if (/FOTO/.test(n)) return 'fotos';
+  if (/MEMORIA/.test(n)) return 'memoria';
+  if (/^MED[\s_-]|BM/.test(n)) return 'bmcontratada';
+  return null;
+}
+function padrKindTitle(kind, fname, bm) {
+  const n = bm ? ` nº ${bm}` : '';
+  return ({
+    bmcsd: `Boletim de medição de serviços terceirizados${n}`, memoria: 'Memória de cálculo', fotos: 'Relatório fotográfico',
+    controle: 'Controle de documentos entregues', ld: 'Lista de documentos', romaneio: 'Romaneio emitido pela contratada',
+    nf: 'Nota fiscal emitida pela contratada', contrato: 'Contrato', bmcontratada: `Boletim de medição${n} emitido pela contratada`,
+  })[kind] || fname.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').trim();
+}
+const padrPeriodoCurto = (p) => {
+  const x = String(p).match(/(\d{2})\/(\d{2})\/(\d{4})\s*(?:a|á|à|-|até)\s*(\d{2})\/(\d{2})\/(\d{4})/i);
+  if (!x) return p;
+  return x[3] === x[6] ? `${x[1]}/${x[2]} a ${x[4]}/${x[5]}/${x[6]}` : `${x[1]}/${x[2]}/${x[3]} a ${x[4]}/${x[5]}/${x[6]}`;
+};
+
+/** Dados da capa/sumário tirados da medição (mesmas contas do BM em PDF). */
+function dadosPadronizar(m) {
+  const c = ct(m.contratoId); const T = bmTotais(m);
+  let tc = 0; let tant = 0;
+  (c.itens || []).forEach((it) => { tc += itemCalc(c, it).contratado; tant += anteriorItem(m, c, it).v; });
+  tc = r2(tc); tant = r2(tant); const tacum = r2(tant + T.serv);
+  const rs = (v) => `R$ ${formatarNumero(v || 0, 2)}`;
+  return {
+    bm: String(m.numero || '').padStart(2, '0'), data: m.data ? dt(m.data) : '', contratada: c.fornecedor || '',
+    obra: nomeObraBm(), periodo: m.ini || m.fim ? `${dt(m.ini)} a ${dt(m.fim)}` : '', contrato: numCt(c) || 'N/C',
+    total: rs(tc), mes: rs(T.serv), saldo: rs(tc - tacum), pct: fmtPct(tc ? (tacum / tc) * 100 : 0),
+    reidi: (c.reidi || {}).tem === 'SIM' ? 'Sim, NF com suspensão de PIS/Cofins' : 'Não, NF com PIS/Cofins normal',
+  };
+}
+
+async function abrirPadronizar(m) {
+  const c = ct(m.contratoId); if (!c) return;
+  const files = []; let items = []; let seq = 0; let lastPdf = null; let lastName = '';
+  const thumbCache = new Map();
+  const v0 = dadosPadronizar(m);
+  const campos = {};
+  const statusDocs = h('span', { class: 'pdz-status' });
+  const statusGen = h('span', { class: 'pdz-status' });
+  const lista = h('ul', { class: 'pdz-lista' });
+  const vazio = criarAlerta({ tipo: 'info', titulo: 'Nenhum documento ainda', mensagem: 'Os PDFs anexados à medição entram aqui sozinhos. Inclua também o BM assinado, a NF, o romaneio, o relatório fotográfico… Cada linha vira um item do sumário.' });
+  const pv1 = h('canvas'); const pv2 = h('canvas');
+  const viewer = h('div', { class: 'pdz-viewer', hidden: '' });
+  const inputArq = h('input', { type: 'file', accept: 'application/pdf,.pdf', multiple: '', hidden: '' });
+
+  const campo = (k, rot, { largo = false, num = false } = {}) => {
+    const inp = h('input', { type: 'text', class: `ctc-input${num ? ' pdz-num' : ''}`, id: `pdz-${k}` });
+    inp.value = v0[k] || ''; campos[k] = inp;
+    inp.addEventListener('input', () => { invalidar(); agendarPrevia(); });
+    return h('label', { class: `ctc-field${largo ? ' pdz-largo' : ''}` }, h('span', { class: 'ctc-field__label' }, rot), inp);
+  };
+  const selReidi = h('select', { class: 'ctc-select', id: 'pdz-reidi' },
+    h('option', { value: 'Não, NF com PIS/Cofins normal' }, 'Não, NF com PIS/Cofins normal'),
+    h('option', { value: 'Sim, NF com suspensão de PIS/Cofins' }, 'Sim, NF com suspensão de PIS/Cofins'));
+  selReidi.value = v0.reidi; campos.reidi = selReidi;
+  selReidi.addEventListener('change', () => { invalidar(); agendarPrevia(); });
+  const nomeArq = h('input', { type: 'text', class: 'ctc-input', id: 'pdz-nome' });
+  const sugerirNome = () => {
+    const v = vals(false);
+    const obra = (v.obra.split(/\s/)[0] || 'OBRA').replace(/[^A-Za-z0-9]/g, '');
+    const forn = (v.contratada.replace(/\|/g, ' ').split(/\s+/)[0] || 'FORNECEDOR').normalize('NFD').replace(/[^A-Za-z0-9]/g, '');
+    return `${obra}_BM${(v.bm || '00').padStart(2, '0')}_${forn}_Consorcio_Santa_Dulce.pdf`;
+  };
+  function vals() {
+    const g = (k) => campos[k].value.trim();
+    return { bm: g('bm'), data: g('data'), contratada: g('contratada'), obra: g('obra'), periodo: g('periodo'), contrato: g('contrato'),
+      total: g('total'), mes: g('mes'), saldo: g('saldo'), pct: g('pct'), reidi: campos.reidi.value };
+  }
+  const st = (el, msg, cls = '') => { el.textContent = msg; el.className = `pdz-status${cls ? ` is-${cls}` : ''}`; };
+
+  /* ---------- leitura dos PDFs ---------- */
+  async function lerPdf(nome, bytes) {
+    const pdfjs = await window.pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise;
+    const texts = [];
+    for (let i = 1; i <= pdfjs.numPages; i++) {
+      const pg = await pdfjs.getPage(i); const tc = await pg.getTextContent();
+      texts.push(tc.items.map((t) => ({ s: t.str, x: t.transform[4], y: t.transform[5] })).filter((t) => t.s.trim()));
+    }
+    return { name: nome, bytes, pdfjs, pageCount: pdfjs.numPages, texts };
+  }
+  function segmentar(fi) {
+    const f = files[fi]; const segs = [];
+    for (let p = 0; p < f.pageCount; p++) {
+      const k = padrPageKind(f.texts[p]) || (p === 0 ? padrNameKind(f.name) : null);
+      const last = segs[segs.length - 1];
+      if (!last || (k && k !== last.kind)) segs.push({ kind: k, refs: [{ f: fi, p }] });
+      else last.refs.push({ f: fi, p });
+    }
+    return segs;
+  }
+  async function incluir(nome, bytes, { ordenar = false } = {}) {
+    const rec = await lerPdf(nome, bytes); files.push(rec);
+    const fi = files.length - 1;
+    for (const s of segmentar(fi)) items.push({ id: `p${++seq}`, title: padrKindTitle(s.kind, nome, vals().bm), refs: s.refs, enlarge: false, kind: s.kind, origem: ordenar ? 'anexo' : 'novo' });
+    if (ordenar) {
+      const pos = (it) => { const i = PADR_ORDEM.indexOf(it.kind); return i < 0 ? 99 : i; };
+      items.sort((a, b) => pos(a) - pos(b));
+    }
+  }
+  async function adicionarArquivos(fl) {
+    const pdfs = [...fl].filter((f) => /\.pdf$/i.test(f.name) || f.type === 'application/pdf');
+    if (!pdfs.length) { st(statusDocs, 'Escolha arquivos em PDF.', 'err'); return; }
+    st(statusDocs, 'Lendo arquivos…');
+    let ok = 0;
+    for (const f of pdfs) {
+      try { await incluir(f.name, new Uint8Array(await f.arrayBuffer())); ok += 1; } catch (e) { st(statusDocs, `Não consegui abrir “${f.name}”. O arquivo pode estar protegido ou corrompido.`, 'err'); }
+    }
+    if (ok) st(statusDocs, `${ok} arquivo(s) incluído(s).`, 'ok');
+    mudou();
+  }
+  async function carregarAnexosDaMedicao() {
+    const pdfs = (m.anexos || []).filter((a) => /pdf/i.test(a.tipo || '') || /\.pdf$/i.test(a.nome || ''));
+    if (!pdfs.length) { st(statusDocs, 'Esta medição não tem PDFs anexados. Inclua os documentos abaixo.'); return; }
+    st(statusDocs, `Lendo ${pdfs.length} anexo(s) da medição…`);
+    let ok = 0; const erros = [];
+    for (const a of pdfs) {
+      try {
+        const data = await carregarAnexo(a);
+        await incluir(a.nome, new Uint8Array(await (await fetch(data)).arrayBuffer()), { ordenar: true }); ok += 1;
+      } catch (e) { erros.push(a.nome); }
+    }
+    st(statusDocs, erros.length ? `${ok} anexo(s) lidos. Não abriram: ${erros.join(', ')}.` : `${ok} anexo(s) da medição já entraram na lista.`, erros.length ? 'err' : 'ok');
+    mudou();
+  }
+
+  /* ---------- lista de documentos ---------- */
+  function refsLabel(refs) {
+    const byFile = [];
+    for (const r of refs) {
+      const l = byFile[byFile.length - 1];
+      if (l && l.f === r.f && r.p === l.to + 1) l.to = r.p; else byFile.push({ f: r.f, from: r.p, to: r.p });
+    }
+    return byFile.map((b) => `${files[b.f].name} · ${b.from === b.to ? `pág. ${b.from + 1}` : `págs. ${b.from + 1}–${b.to + 1}`}`).join(' + ');
+  }
+  async function miniatura(ref, box) {
+    const key = `${ref.f}:${ref.p}`;
+    try {
+      let cv = thumbCache.get(key);
+      if (!cv) {
+        const pg = await files[ref.f].pdfjs.getPage(ref.p + 1);
+        const vp0 = pg.getViewport({ scale: 1 }); const vp = pg.getViewport({ scale: 112 / Math.max(vp0.width, vp0.height) });
+        cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+        await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+        thumbCache.set(key, cv);
+      }
+      const c2 = document.createElement('canvas'); c2.width = cv.width; c2.height = cv.height; c2.getContext('2d').drawImage(cv, 0, 0);
+      box.replaceChildren(c2);
+    } catch (e) { box.textContent = 'PDF'; }
+  }
+  function acao(a, i) {
+    const it = items[i];
+    if (a === 'up' && i > 0) [items[i - 1], items[i]] = [items[i], items[i - 1]];
+    if (a === 'down' && i < items.length - 1) [items[i + 1], items[i]] = [items[i], items[i + 1]];
+    if (a === 'del') items.splice(i, 1);
+    if (a === 'enlarge') it.enlarge = !it.enlarge;
+    if (a === 'merge' && i > 0) { items[i - 1].refs.push(...it.refs); items.splice(i, 1); }
+    if (a === 'split') items.splice(i, 1, ...it.refs.map((r, k) => ({ id: `p${++seq}`, title: k ? `${it.title} (${k + 1})` : it.title, refs: [r], enlarge: it.enlarge, kind: it.kind })));
+    mudou();
+  }
+  function desenharLista() {
+    lista.replaceChildren();
+    vazio.style.display = items.length ? 'none' : '';
+    items.forEach((it, idx) => {
+      const thumb = h('div', { class: 'pdz-thumb' });
+      const titulo = h('input', { type: 'text', class: 'pdz-titulo', 'aria-label': 'Título no sumário' });
+      titulo.value = it.title;
+      titulo.addEventListener('input', () => { it.title = titulo.value; invalidar(); agendarPrevia(); });
+      const b = (texto, a, { icone, titulo: tt, des = false, press } = {}) => {
+        const el = criarBotao({ texto, icone, variante: 'ghost', tamanho: 'sm', titulo: tt, onClick: () => acao(a, idx) });
+        if (des) el.disabled = true; if (press != null) el.setAttribute('aria-pressed', String(press));
+        return el;
+      };
+      const li = h('li', { class: `pdz-item${it.enlarge ? ' is-amp' : ''}`, draggable: 'true' },
+        h('span', { class: 'pdz-num-ord' }, String(idx + 3)),
+        thumb,
+        h('div', { class: 'pdz-meta' },
+          titulo,
+          h('div', { class: 'pdz-sub' },
+            it.kind ? h('span', { class: 'pdz-tipo' }, PADR_TIPOS[it.kind]) : h('span', { class: 'pdz-tipo is-outro' }, 'Outro documento'),
+            h('span', { class: 'pdz-pg' }, `${it.refs.length} ${it.refs.length > 1 ? 'págs.' : 'pág.'}`),
+            h('span', { class: 'pdz-src' }, refsLabel(it.refs)),
+            it.enlarge ? h('span', { class: 'pdz-amp' }, 'Ampliado') : null),
+          h('div', { class: 'pdz-acoes' },
+            b('', 'up', { icone: 'seta-cima', titulo: 'Subir', des: idx === 0 }),
+            b('', 'down', { icone: 'seta-baixo', titulo: 'Descer', des: idx === items.length - 1 }),
+            it.refs.length > 1 ? b('Separar páginas', 'split') : null,
+            idx > 0 ? b('Juntar com o de cima', 'merge') : null,
+            b(it.enlarge ? 'Tamanho original' : 'Ampliar conteúdo', 'enlarge', { press: it.enlarge }),
+            b('', 'del', { icone: 'lixeira', titulo: 'Remover da lista' }))));
+      li.addEventListener('dragstart', (e) => { li.classList.add('is-arrastando'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', it.id); });
+      li.addEventListener('dragend', () => li.classList.remove('is-arrastando'));
+      li.addEventListener('dragover', (e) => { if (e.dataTransfer.types.includes('Files')) return; e.preventDefault(); li.classList.add('is-alvo'); });
+      li.addEventListener('dragleave', () => li.classList.remove('is-alvo'));
+      li.addEventListener('drop', (e) => {
+        if (e.dataTransfer.types.includes('Files')) return;
+        e.preventDefault(); e.stopPropagation(); li.classList.remove('is-alvo');
+        const from = items.findIndex((x) => x.id === e.dataTransfer.getData('text/plain'));
+        if (from < 0 || from === idx) return;
+        const [mv] = items.splice(from, 1); items.splice(idx, 0, mv); mudou();
+      });
+      lista.append(li);
+      miniatura(it.refs[0], thumb);
+    });
+    const pags = 2 + items.reduce((a, it) => a + it.refs.length, 0);
+    resumoDocs.textContent = items.length ? `${items.length} documento(s) · o PDF final terá ${pags} páginas (capa + sumário + ${pags - 2})` : '';
+  }
+  const resumoDocs = h('span', { class: 'pdz-resumo' });
+  function invalidar() {
+    const tinha = !!lastPdf;
+    lastPdf = null; btVer.disabled = true; btBaixar.disabled = true;
+    viewer.hidden = true; viewer.replaceChildren();
+    if (tinha) st(statusGen, 'Houve alterações. Clique em “Padronizar medição” para gerar o PDF atualizado.');
+  }
+  function mudou() { invalidar(); desenharLista(); agendarPrevia(); }
+
+  /* ---------- montagem do PDF (mesma do Padronizador de BM CSD) ---------- */
+  async function contentBox(ref) {
+    const pg = await files[ref.f].pdfjs.getPage(ref.p + 1);
+    const vp = pg.getViewport({ scale: 1.5 });
+    const cv = document.createElement('canvas'); cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    await pg.render({ canvasContext: ctx, viewport: vp }).promise;
+    const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    const dark = (x, y) => { const k = (y * cv.width + x) * 4; return d[k] < 235 || d[k + 1] < 235 || d[k + 2] < 235; };
+    const rows = new Array(cv.height).fill(0); let mass = 0;
+    for (let y = 0; y < cv.height; y += 2) { let q = 0; for (let x = 0; x < cv.width; x += 2) if (dark(x, y)) q++; rows[y] = q; mass += q; }
+    const blocks = []; let cur = null; let gap = 0;
+    for (let y = 0; y < cv.height; y += 2) {
+      if (rows[y]) { if (!cur || gap > 36) { cur = { y0: y, y1: y, m: 0 }; blocks.push(cur); } cur.y1 = y; cur.m += rows[y]; gap = 0; } else gap += 2;
+    }
+    const keep = blocks.filter((bk) => bk.m >= mass * 0.04);
+    let x0 = cv.width; let y0 = cv.height; let x1 = -1; let y1 = -1;
+    for (const bk of keep) for (let y = bk.y0; y <= bk.y1; y += 2) for (let x = 0; x < cv.width; x += 2)
+      if (dark(x, y)) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) return null;
+    const pad = 9;
+    const a = vp.convertToPdfPoint(Math.max(0, x0 - pad), Math.max(0, y0 - pad));
+    const bb = vp.convertToPdfPoint(Math.min(cv.width, x1 + pad), Math.min(cv.height, y1 + pad));
+    return { left: Math.min(a[0], bb[0]), right: Math.max(a[0], bb[0]), bottom: Math.min(a[1], bb[1]), top: Math.max(a[1], bb[1]) };
+  }
+  const b64 = (s) => Uint8Array.from(atob(s.split(',').pop()), (ch) => ch.charCodeAt(0));
+  async function montar(opts) {
+    const { PDFDocument, rgb, PDFName, PDFHexString } = window.PDFLib; const A = window.PADR_ASSETS;
+    const hex = (x) => rgb(parseInt(x.slice(1, 3), 16) / 255, parseInt(x.slice(3, 5), 16) / 255, parseInt(x.slice(5, 7), 16) / 255);
+    const NAVY = hex('#00144D'); const BLUE = hex('#005AAA'); const YEL = hex('#FDB913'); const GRN = hex('#7CBF6A'); const INK = hex('#1D2433');
+    const MUT = hex('#5A6475'); const LINE = hex('#D5DCE6'); const SOFT = hex('#EEF3F9'); const PALE = hex('#C9D6EA'); const WHITE = rgb(1, 1, 1);
+    const W = 841.92; const H = 595.32;
+    const doc = await PDFDocument.create();
+    doc.registerFontkit(window.fontkit);
+    const F = {};
+    for (const [k, v] of Object.entries(A.fonts)) F[k] = await doc.embedFont(b64(v), { subset: true });
+    const LF = await doc.embedPng(b64(A.logoFull)); const LC = await doc.embedPng(b64(A.logoCsd));
+    const v = opts.v; const bm = (v.bm || '0').padStart(2, '0');
+    const contratadaPlain = v.contratada.replace(/\s*\|\s*/g, ' ');
+    const tw = (t, f, s) => F[f].widthOfTextAtSize(t, s);
+    const fit = (t, f, s, maxw, min = 7) => { while (s > min && tw(t, f, s) > maxw) s -= 0.5; return s; };
+    const txt = (p, t, x, y, f, s, cor) => p.drawText(t, { x, y, size: s, font: F[f], color: cor });
+    const rtxt = (p, t, x, y, f, s, cor) => txt(p, t, x - tw(t, f, s), y, f, s, cor);
+    const rect = (p, x, y, w, hh, cor) => p.drawRectangle({ x, y, width: w, height: hh, color: cor });
+    const line = (p, xa, ya, xb, yb) => p.drawLine({ start: { x: xa, y: ya }, end: { x: xb, y: yb }, thickness: 0.8, color: LINE });
+    const stripe = (p, x, y, w, hh, vert) => [YEL, GRN, BLUE].forEach((cor, i) => (vert ? rect(p, x, y + hh - (i + 1) * hh / 3, w, hh / 3, cor) : rect(p, x + i * w / 3, y, w / 3, hh, cor)));
+
+    // capa
+    const cp = doc.addPage([W, H]); const PW = 270;
+    rect(cp, 0, 0, PW, H, NAVY); stripe(cp, PW, 0, 10, H, true);
+    txt(cp, 'MEDIÇÃO DE TERCEIROS', 40, H - 70, 'Bold', 11, YEL);
+    txt(cp, 'BM', 36, H - 200, 'ExtraBold', 96, WHITE);
+    txt(cp, bm, 34, H - 330, 'ExtraBold', 130, WHITE);
+    ['Boletim de Medição de', 'Serviços Terceirizados'].forEach((t, i) => txt(cp, t, 40, H - 372 - i * 16, 'Regular', 12, PALE));
+    txt(cp, `Documento de medição · ${v.data}`, 40, 48, 'Regular', 9.5, PALE);
+    const x0 = PW + 60; const maxw = W - 40 - x0;
+    cp.drawImage(LF, { x: W - 40 - 250, y: H - 40 - 250 * LF.height / LF.width, width: 250, height: 250 * LF.height / LF.width });
+    txt(cp, 'CONTRATADA', x0, H - 220, 'Bold', 11, BLUE);
+    let linhas = v.contratada.includes('|') ? v.contratada.split('|').map((s) => s.trim()).filter(Boolean).slice(0, 2) : [v.contratada];
+    if (linhas.length === 1 && tw(linhas[0], 'ExtraBold', 30) > maxw) {
+      const w = linhas[0].split(/\s+/); let best = 1; let bd = Infinity;
+      for (let k = 1; k < w.length; k++) { const d = Math.abs(tw(w.slice(0, k).join(' '), 'ExtraBold', 30) - tw(w.slice(k).join(' '), 'ExtraBold', 30)); if (d < bd) { bd = d; best = k; } }
+      linhas = [w.slice(0, best).join(' '), w.slice(best).join(' ')];
+    }
+    const fs = Math.min(...linhas.map((l) => fit(l, 'ExtraBold', 30, maxw, 16)));
+    linhas.forEach((l, i) => txt(cp, l, x0, H - 254 - i * (fs + 4), 'ExtraBold', fs, NAVY));
+    const yObra = linhas.length > 1 ? H - 312 : H - 290;
+    txt(cp, `Obra ${v.obra}`, x0, yObra, 'Regular', fit(`Obra ${v.obra}`, 'Regular', 13, maxw), MUT);
+    stripe(cp, x0, yObra - 18, 120, 4);
+    const info = [['Período da medição', padrPeriodoCurto(v.periodo)], ['Data do boletim', v.data], ['Contrato', v.contrato],
+      ['Total contratado', v.total], ['Valor medido no mês', v.mes], ['Total medido', v.pct]];
+    const cw = maxw / 3;
+    info.forEach(([a, bv], i) => {
+      const x = x0 + (i % 3) * cw; const y = H - 385 - Math.floor(i / 3) * 62;
+      line(cp, x, y + 22, x + cw - 18, y + 22);
+      txt(cp, a, x, y + 8, 'Regular', 9.5, MUT);
+      txt(cp, bv || '—', x, y - 11, 'Bold', fit(bv || '—', 'Bold', 15, cw - 22), NAVY);
+    });
+    txt(cp, 'Consórcio Santa Dulce · Belov · Carioca Engenharia · CTC Infra', x0, 48, 'Regular', 9, MUT);
+
+    // sumário
+    const s = doc.addPage([W, H]);
+    const lcH = 96 * LC.height / LC.width;
+    s.drawImage(LC, { x: 40, y: H - 62, width: 96, height: lcH });
+    rtxt(s, 'Sumário', W - 40, H - 48, 'Bold', 16, NAVY);
+    const sub = `BM ${bm} · ${contratadaPlain} · ${v.obra}`;
+    rtxt(s, sub, W - 40, H - 62, 'Regular', fit(sub, 'Regular', 9, W - 200), MUT);
+    line(s, 40, H - 76, W - 40, H - 76); stripe(s, 40, H - 79, 90, 3);
+    txt(s, 'Consórcio Santa Dulce · Boletim de Medição de Serviços Terceirizados', 40, 24, 'Regular', 8, MUT);
+    rtxt(s, 'Página 2', W - 40, 24, 'Regular', 8, MUT); line(s, 40, 36, W - 40, 36);
+    const entries = [['Capa', '1'], ['Sumário', '2']];
+    let pnum = 3; const outline = [{ t: 'Capa', i: 0 }, { t: 'Sumário', i: 1 }];
+    for (const sec of opts.secoes) {
+      const a = pnum; const bb = pnum + sec.n - 1; pnum += sec.n;
+      entries.push([sec.titulo || 'Documento', a === bb ? String(a) : `${a} a ${bb}`]); outline.push({ t: sec.titulo || 'Documento', i: a - 1 });
+    }
+    const step = entries.length <= 9 ? 40 : Math.max(22, Math.floor(380 / entries.length));
+    const fsz = entries.length <= 9 ? 12.5 : Math.max(9, 12.5 - (entries.length - 9) * 0.4);
+    let y = H - 125; const LW = 470;
+    for (const [t, p] of entries) {
+      rect(s, 48, y - 2, 4, 14 * fsz / 12.5, BLUE);
+      const f2 = fit(t, 'Regular', fsz, LW - 110);
+      txt(s, t, 62, y, 'Regular', f2, INK);
+      const w = tw(t, 'Regular', f2);
+      txt(s, '.'.repeat(Math.max(0, Math.floor((LW - 62 - w - 40) / 3.6))), 62 + w + 6, y, 'Regular', fsz, LINE);
+      rtxt(s, p, LW + 40, y, 'Bold', fsz, NAVY);
+      y -= step;
+    }
+    const total = pnum - 1;
+    const altered = opts.secoes.some((x) => x.enlarge);
+    txt(s, altered ? `As páginas 3 a ${total} são os documentos originais da medição; as marcadas como ampliadas tiveram só a escala ajustada.`
+      : `As páginas 3 a ${total} são os documentos originais da medição, reproduzidos sem alteração.`, 48, y + 10, 'Regular', 8.5, MUT);
+    const cx = W - 40 - 250; const cy = H - 111; const bw = 250; const bh = cy - 140; const r = 6;
+    s.drawSvgPath(`M ${r} 0 H ${bw - r} Q ${bw} 0 ${bw} ${r} V ${bh - r} Q ${bw} ${bh} ${bw - r} ${bh} H ${r} Q 0 ${bh} 0 ${bh - r} V ${r} Q 0 0 ${r} 0 Z`, { x: cx, y: cy, color: SOFT });
+    txt(s, 'Dados da medição', cx + 18, cy - 28, 'Bold', 12, NAVY);
+    const dd = [['Contratada', contratadaPlain], ['Obra', v.obra], ['Boletim', `Nº ${bm}`], ['Período', v.periodo], ['Contrato', v.contrato],
+      ['Total contratado', v.total], ['Medido no mês', v.mes], ['Saldo contratual', v.saldo], ['REIDI', v.reidi]];
+    let yy = cy - 56;
+    for (const [a, bv] of dd) { txt(s, a, cx + 18, yy, 'Regular', 8.5, MUT); txt(s, bv || '—', cx + 18, yy - 12, 'SemiBold', fit(bv || '—', 'SemiBold', 10, 214), INK); yy -= 31; }
+
+    // páginas originais
+    if (opts.withPages) {
+      const srcDocs = new Map();
+      const getSrc = async (fi) => { if (!srcDocs.has(fi)) srcDocs.set(fi, await PDFDocument.load(files[fi].bytes, { ignoreEncryption: true, updateMetadata: false })); return srcDocs.get(fi); };
+      for (const it of opts.items) {
+        for (const ref of it.refs) {
+          const src = await getSrc(ref.f);
+          if (it.enlarge) {
+            const sp = src.getPage(ref.p); const { width: pw, height: ph } = sp.getSize();
+            const box = await contentBox(ref);
+            if (box) {
+              const emb = await doc.embedPage(sp, box);
+              const np = doc.addPage([pw, ph]); const mg = 36;
+              const sc = Math.min((pw - 2 * mg) / (box.right - box.left), (ph - 2 * mg) / (box.top - box.bottom));
+              const w = (box.right - box.left) * sc; const hh = (box.top - box.bottom) * sc;
+              np.drawPage(emb, { x: (pw - w) / 2, y: ph - 50 - hh > mg ? ph - 50 - hh : (ph - hh) / 2, width: w, height: hh });
+              continue;
+            }
+          }
+          const [pgc] = await doc.copyPages(src, [ref.p]); doc.addPage(pgc);
+        }
+      }
+      const ctx = doc.context; const pages = doc.getPages();
+      const root = ctx.nextRef(); const refs = outline.map(() => ctx.nextRef());
+      outline.forEach((o, i) => {
+        const d = ctx.obj({ Title: PDFHexString.fromText(o.t), Parent: root, Dest: [pages[o.i].ref, 'Fit'] });
+        if (i > 0) d.set(PDFName.of('Prev'), refs[i - 1]);
+        if (i < outline.length - 1) d.set(PDFName.of('Next'), refs[i + 1]);
+        ctx.assign(refs[i], d);
+      });
+      ctx.assign(root, ctx.obj({ Type: 'Outlines', First: refs[0], Last: refs[refs.length - 1], Count: refs.length }));
+      doc.catalog.set(PDFName.of('Outlines'), root); doc.catalog.set(PDFName.of('PageMode'), PDFName.of('UseOutlines'));
+    }
+    doc.setTitle(`BM ${bm} · ${contratadaPlain} · Consórcio Santa Dulce`); doc.setAuthor('Consórcio Santa Dulce'); doc.setProducer('Controle de Medição · Padronizador de BM');
+    return doc.save();
+  }
+
+  /* ---------- prévia, gerar, ver, baixar ---------- */
+  let pvTimer = null; let pvBusy = false; let pvAgain = false;
+  function agendarPrevia() { clearTimeout(pvTimer); pvTimer = setTimeout(previa, 350); }
+  async function previa() {
+    if (pvBusy) { pvAgain = true; return; }
+    pvBusy = true;
+    try {
+      const secoes = items.map((it) => ({ titulo: it.title, n: it.refs.length, enlarge: it.enlarge }));
+      const bytes = await montar({ v: vals(), secoes, withPages: false });
+      const pdf = await window.pdfjsLib.getDocument({ data: bytes, isEvalSupported: false }).promise;
+      for (const [i, cv] of [[1, pv1], [2, pv2]]) {
+        const pg = await pdf.getPage(i);
+        const vp = pg.getViewport({ scale: ((cv.parentElement && cv.parentElement.clientWidth) || 300) * (window.devicePixelRatio || 1) / 841.92 });
+        cv.width = vp.width; cv.height = vp.height;
+        await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+      }
+      pdf.destroy();
+    } catch (e) { console.error(e); }
+    pvBusy = false;
+    if (pvAgain) { pvAgain = false; previa(); }
+  }
+  async function gerar() {
+    if (!items.length) { st(statusGen, 'Inclua pelo menos um PDF em “Documentos da medição”.', 'err'); return; }
+    const v = vals();
+    const falta = [['bm', 'Nº do BM'], ['contratada', 'Contratada'], ['obra', 'Obra'], ['periodo', 'Período'], ['total', 'Total contratado'], ['mes', 'Valor medido no mês']].filter(([k]) => !v[k]).map((x) => x[1]);
+    if (falta.length) { st(statusGen, `Preencha: ${falta.join(', ')}.`, 'err'); return; }
+    const viaAberto = !viewer.hidden;
+    invalidar(); st(statusGen, 'Montando o PDF…');
+    try {
+      lastPdf = await montar({ v, secoes: items.map((it) => ({ titulo: it.title, n: it.refs.length, enlarge: it.enlarge })), items, withPages: true });
+      lastName = (nomeArq.value.trim() || sugerirNome()).replace(/[\\/:*?"<>|]+/g, '_');
+      if (!/\.pdf$/i.test(lastName)) lastName += '.pdf';
+      const n = 2 + items.reduce((a, it) => a + it.refs.length, 0);
+      btVer.disabled = false; btBaixar.disabled = false;
+      st(statusGen, `Pronto: ${n} páginas (${(lastPdf.length / 1048576).toFixed(1)} MB). Clique em “Baixar PDF”.`, 'ok');
+      logEv(m, 'BM padronizado', `${lastName} · ${n} páginas`); sessao.marcarAlteracao();
+      if (viaAberto) verTudo().catch(() => {});
+    } catch (e) { console.error(e); st(statusGen, `Não foi possível gerar o PDF: ${e.message || e}`, 'err'); }
+  }
+  async function verTudo() {
+    if (!lastPdf) return;
+    viewer.hidden = false; viewer.textContent = 'Carregando páginas…';
+    const pdf = await window.pdfjsLib.getDocument({ data: lastPdf.slice(), isEvalSupported: false }).promise;
+    viewer.replaceChildren();
+    const w = ((viewer.clientWidth || 800) - 24) * (window.devicePixelRatio || 1);
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const pg = await pdf.getPage(i); const vp0 = pg.getViewport({ scale: 1 });
+      const vp = pg.getViewport({ scale: Math.min(2.5, w / vp0.width) });
+      const cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+      viewer.append(h('div', { class: 'pdz-pn' }, `Página ${i} de ${pdf.numPages}`), cv);
+      await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+    }
+  }
+  const btGerar = criarBotao({ texto: 'Padronizar medição', icone: 'documento', variante: 'primary', onClick: gerar });
+  const btVer = criarBotao({ texto: 'Ver PDF completo', icone: 'olho', variante: 'outline', onClick: () => verTudo().catch((e) => st(statusGen, `Não consegui mostrar o PDF: ${e.message || e}`, 'err')) });
+  const btBaixar = criarBotao({ texto: 'Baixar PDF', icone: 'download', variante: 'outline', onClick: () => { if (lastPdf) { baixarArquivo(new Blob([lastPdf], { type: 'application/pdf' }), lastName); st(statusGen, `“${lastName}” enviado para a pasta de downloads.`, 'ok'); } } });
+  btVer.disabled = true; btBaixar.disabled = true;
+
+  /* ---------- tela ---------- */
+  const drop = h('div', { class: 'pdz-drop' },
+    criarIcone('upload'),
+    h('div', {}, h('b', {}, 'Arraste os PDFs para cá'), h('small', {}, 'BM assinado, BM da contratada, NF, romaneio, memória, fotos, contrato…')),
+    criarBotao({ texto: 'Selecionar PDFs', icone: 'upload', variante: 'outline', tamanho: 'sm', onClick: () => inputArq.click() }), inputArq);
+  inputArq.addEventListener('change', (e) => { adicionarArquivos(e.target.files); e.target.value = ''; });
+  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { if (!e.dataTransfer.types.includes('Files')) return; e.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('is-over')));
+  drop.addEventListener('drop', (e) => { if (!e.dataTransfer.files.length) return; e.preventDefault(); adicionarArquivos(e.dataTransfer.files); });
+
+  const passo = (n, t, sub) => h('div', { class: 'pdz-passo' }, h('span', { class: 'pdz-passo__n' }, String(n)), h('div', {}, h('b', {}, t), h('small', {}, sub)));
+  const colDocs = h('section', { class: 'pdz-card' },
+    h('div', { class: 'pdz-card__cab' }, h('span', { class: 'pdz-etapa' }, 'Etapa 1'), h('h4', {}, 'Documentos da medição')),
+    h('p', { class: 'pdz-dica' }, 'Os PDFs anexados à medição já entram aqui, na ordem padrão. Arraste as linhas ou use as setas para mudar a ordem. Cada linha vira um item do sumário; o título pode ser editado.'),
+    drop,
+    h('div', { class: 'pdz-linha' }, statusDocs, resumoDocs),
+    vazio, lista);
+  const colDados = h('section', { class: 'pdz-card' },
+    h('div', { class: 'pdz-card__cab' }, h('span', { class: 'pdz-etapa' }, 'Etapa 2'), h('h4', {}, 'Dados da capa e do sumário'),
+      criarBadge({ texto: 'Preenchido pelo controle', variante: 'success' })),
+    h('p', { class: 'pdz-dica' }, 'Vêm desta medição e do contrato. Confira e ajuste se precisar. Use | no nome da contratada para escolher onde quebra a linha na capa.'),
+    h('div', { class: 'pdz-grid' },
+      campo('bm', 'Nº do BM', { num: true }), campo('data', 'Data do boletim', { num: true }),
+      campo('contratada', 'Contratada', { largo: true }), campo('obra', 'Obra', { largo: true }),
+      campo('periodo', 'Período da medição', { num: true }), campo('contrato', 'Contrato / pedido'),
+      campo('total', 'Total contratado', { num: true }), campo('mes', 'Valor medido no mês', { num: true }),
+      campo('saldo', 'Saldo contratual', { num: true }), campo('pct', '% total medido', { num: true }),
+      h('label', { class: 'ctc-field pdz-largo' }, h('span', { class: 'ctc-field__label' }, 'REIDI'), selReidi)));
+  const colGerar = h('section', { class: 'pdz-card' },
+    h('div', { class: 'pdz-card__cab' }, h('span', { class: 'pdz-etapa' }, 'Etapa 3'), h('h4', {}, 'Gerar o PDF padronizado')),
+    h('label', { class: 'ctc-field' }, h('span', { class: 'ctc-field__label' }, 'Nome do arquivo'), nomeArq),
+    h('div', { class: 'pdz-botoes' }, btGerar, btVer, btBaixar),
+    statusGen,
+    h('div', { class: 'pdz-previa' },
+      h('figure', {}, h('div', { class: 'pdz-folha' }, pv1), h('figcaption', {}, 'Capa')),
+      h('figure', {}, h('div', { class: 'pdz-folha' }, pv2), h('figcaption', {}, 'Sumário'))),
+    viewer,
+    h('ul', { class: 'pdz-notas' },
+      h('li', {}, 'As páginas originais entram sem nenhuma alteração; só o item marcado como “Ampliado” tem o conteúdo recortado e aumentado para ocupar a folha.'),
+      h('li', {}, 'Os arquivos são processados só neste navegador; nada é enviado.')));
+  const carregando = h('div', { class: 'pdz-carregando' }, criarAlerta({ tipo: 'info', titulo: 'Preparando o padronizador…', mensagem: 'Carregando as ferramentas de PDF e os anexos desta medição.' }));
+  const conteudo = h('div', { class: 'pdz' },
+    h('div', { class: 'pdz-passos' },
+      passo(1, 'Documentos', 'anexos + o que faltar'), passo(2, 'Dados', 'já vêm da medição'), passo(3, 'Gerar', 'capa + sumário + PDFs')),
+    carregando,
+    h('div', { class: 'pdz-colunas', hidden: '' }, h('div', { class: 'pdz-col' }, colDocs), h('div', { class: 'pdz-col' }, colDados, colGerar)));
+  nomeArq.value = sugerirNome();
+  const modal = criarModal({ titulo: `Padronizar BM ${m.numero} · ${c.fornecedor}`, tamanho: 'xl', destruirAoFechar: true, conteudo,
+    onFechar: () => files.forEach((f) => { try { f.pdfjs.destroy(); } catch (e) { /* ok */ } }),
+    acoes: [{ texto: 'Fechar', variante: 'outline' }] });
+  modal.abrir();
+  try {
+    await carregarPadronizador();
+  } catch (e) {
+    carregando.replaceChildren(criarAlerta({ tipo: 'danger', titulo: 'As ferramentas de PDF não carregaram', mensagem: `${e.message}. Confira a internet e tente de novo.` }));
+    return;
+  }
+  carregando.remove();
+  conteudo.querySelector('.pdz-colunas').hidden = false;
+  desenharLista(); previa();
+  await carregarAnexosDaMedicao();
+}
+
 function abrirWork(mid) {
   if (!acharMed(mid)) return;
   if (workAberto) workAberto.modal.fechar();
@@ -10318,6 +10926,7 @@ function rWork() {
       editavel ? criarBotao({ texto: 'Ordem de assinatura', variante: 'outline', tamanho: 'sm', onClick: () => abrirOrdem(m) }) : null,
       editavel ? criarBotao({ texto: 'Editar medição', variante: 'outline', tamanho: 'sm', onClick: () => abrirMedicao(m) }) : null,
       criarBotao({ texto: 'BM em PDF', icone: 'documento', variante: 'primary', tamanho: 'sm', onClick: () => gerarPdfBm(m) }),
+      criarBotao({ texto: 'Padronizar BM', icone: 'pasta', variante: 'primary', tamanho: 'sm', titulo: 'Capa e sumário no padrão CSD + documentos da medição em um PDF', onClick: () => abrirPadronizar(m) }),
       criarBotao({ texto: 'Resumo para e-mail', icone: 'documento', variante: 'outline', tamanho: 'sm', onClick: () => abrirResumoEmail(m) }),
       si.t === 'done' && editavel ? criarBotao({ texto: (m.pag && m.pag.pagoEm) ? 'Pagamento (pago)' : 'Pagamento', icone: 'moeda', variante: 'outline', tamanho: 'sm', onClick: () => abrirPagamento(m) }) : null),
     passos(si, cur));
@@ -12869,7 +13478,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.18.0 · CTC App Standard v1.12',
+      rodape: 'Controle de Medição v2.19.0 · CTC App Standard v1.12',
     },
     paginas: {
       dashboard: {
@@ -13037,7 +13646,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.18.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.19.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   nomeControle: NOME_CONTROLE_KZ,
