@@ -280,6 +280,55 @@
 .nm-barra__sit{margin-left:auto}
 @media (max-width:900px){.nm-form .ctc-form-grid{grid-template-columns:1fr 1fr}.nm-form .ctc-form-grid>:first-child{grid-column:1/-1}.nm-ct{grid-template-columns:1fr 1fr}.nm-ct>:first-child,.nm-ct>:last-child{grid-column:1/-1}.nm-fech{grid-template-columns:1fr}.nm-dica{margin-left:0}.nm-ferr input[type=search]{max-width:none}.ctc-modal__body>.nm-barra{gap:12px}.nm-barra__sit{margin-left:0;width:100%}}
 </style>
+<style id="v218-medicoes">
+.mdb-k{cursor:pointer}
+.mdb-k:hover{box-shadow:0 6px 18px rgba(15,23,42,.08)}
+.mdb-k.is-on{box-shadow:0 0 0 2px var(--cor) inset;background:var(--fundo)}
+.mdb-k:focus-visible,.mdb-chip:focus-visible,.mdb-emp__cab:focus-visible{outline:2px solid #fdb913;outline-offset:2px}
+.mdb-painel{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.mdb-filtros{display:grid;grid-template-columns:minmax(180px,1fr) minmax(200px,1.2fr) minmax(280px,1.5fr) minmax(220px,1.2fr) auto;gap:12px;align-items:start}
+.mdb-f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.mdb-f>span{font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.04em}
+.mdb-f--fim{align-self:end}
+.mdb-linha{display:flex;gap:6px;align-items:center}.mdb-linha input{flex:1;min-width:0}.mdb-linha small{color:#64748b}
+.mdb-chips{display:flex;gap:5px;flex-wrap:wrap}
+.mdb-chip{all:unset;cursor:pointer;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155}
+.mdb-chip:hover{border-color:#1e3a5f}.mdb-chip.is-on{background:#1e3a5f;border-color:#1e3a5f;color:#fff}
+.mdb-ativos{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:12px;color:#64748b}
+.mdb-ativos em{font-style:normal;background:#eff6ff;color:#1e3a5f;border:1px solid #bfdbfe;border-radius:999px;padding:2px 9px;font-weight:600}
+.mdb-legenda{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 10px;font-size:12px;color:#475569}
+.mdb-legenda>span{display:inline-flex;gap:5px;align-items:center}.mdb-legenda i{width:12px;height:12px;border-radius:4px;background:var(--cor)}
+.mdb-legenda__dica{margin-left:auto;color:#94a3b8}
+.mdb-area{display:flex;flex-direction:column;gap:8px}
+.mdb-emp{border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;background:#fff}
+.mdb-emp.is-aberta{border-color:#94a3b8;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.mdb-emp__cab{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:auto minmax(180px,1.3fr) minmax(240px,2fr) 170px 150px 18px;gap:14px;align-items:center;padding:10px 14px}
+.mdb-emp__cab:hover{background:#f8fafc}
+.mdb-av{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:12.5px;color:#fff;background:var(--cor)}
+.mdb-emp__nome,.mdb-emp__val{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mdb-emp__nome b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0f172a}
+.mdb-emp__nome small,.mdb-emp__val small{color:#64748b;font-size:11.5px}
+.mdb-emp__val b{color:#1e3a5f}
+.mdb-prog{display:block;height:6px;border-radius:3px;background:#e2e8f0;overflow:hidden}.mdb-prog i{display:block;height:100%;width:var(--w);background:#16a34a}
+.mdb-trilha{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.mdb-pil{font-size:11px;font-weight:800;padding:4px 8px;border-radius:7px;color:#fff;background:var(--cor);white-space:nowrap}
+.mdb-sep{color:#cbd5e1;font-weight:700}
+.mdb-seta{color:#64748b;font-size:18px;font-weight:700;transition:transform .15s}.mdb-emp.is-aberta .mdb-seta{transform:rotate(90deg)}
+.mdb-emp__det{background:#f8fafc;border-top:1px solid #e2e8f0;padding:6px 10px 10px;overflow-x:auto}
+.mdb-tab{width:100%;border-collapse:collapse;font-size:12.5px}
+.mdb-tab th{background:#1e293b;color:#fff;font-weight:600;text-align:left;padding:7px 10px;white-space:nowrap;font-size:11.5px}
+.mdb-tab td{padding:7px 10px;border-bottom:1px solid #e2e8f0;vertical-align:middle;background:#fff}
+.mdb-tab tfoot td{background:#eef2f7;font-weight:700;color:#1e3a5f}
+.mdb-tab .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mdb-bm{display:inline-block;padding:3px 8px;border-radius:7px;background:#1e3a5f;color:#fdb913;font-weight:800;font-size:11.5px;white-space:nowrap}
+.mdb-obs{max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#475569}
+.mdb-acoes{text-align:right;white-space:nowrap}
+.mdb-dots{display:inline-flex;gap:3px;align-items:center}.mdb-dots i{width:14px;height:6px;border-radius:3px;background:#e2e8f0}
+.mdb-dots i.is-feito,.mdb-dots i.is-tarde{background:#16a34a}.mdb-dots i.is-atual{background:#fdb913}.mdb-dots i.is-atrasado{background:#dc2626}
+.mdb-dots small{margin-left:4px;color:#64748b;font-size:11px}
+@media (max-width:1100px){.mdb-filtros{grid-template-columns:1fr 1fr}.mdb-emp__cab{grid-template-columns:auto 1fr auto}.mdb-trilha,.mdb-emp__val,.mdb-emp__sit{grid-column:2/4}.mdb-seta{grid-row:1;grid-column:3}}
+@media (max-width:640px){.mdb-filtros{grid-template-columns:1fr}.mdb-legenda__dica{margin-left:0}}
+</style>
 <style id="v213-contrato-guia">
 /* v2.13: tela de Contrato no Modelo B (KPIs, abas Contratos | Medições, barra de medido, situação) */
 .ct-abas{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -7188,7 +7237,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.17.0  (v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.18.0  (v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -8394,8 +8443,154 @@ function kpisMedicoes() {
     k(String(cont.warning + cont.info + cont.neutral), 'em andamento', `${cont.neutral ? `${cont.neutral} em elaboração · ` : ''}${cont.info} recebida(s) · ${cont.warning} em assinatura`, '#d97706', '#fffbeb', 'editar'),
     k(String(cont.danger), 'atrasadas', cont.danger ? 'passaram do SLA' : 'nenhuma', '#dc2626', '#fef2f2', 'alerta'));
 }
+/* v2.18: página "Medições" no Modelo B — uma linha por empresa/contrato com a trilha dos BMs em cores;
+   filtros por empresa, período e nº da medição; KPIs clicáveis filtram pela situação. */
+let filtroMedB = { busca: '', empresa: '', de: '', ate: '', per: 'tudo', bm: '', sit: '' };
+const medBAbertos = new Set();
+const COR_SIT = { success: '#16a34a', warning: '#2563eb', danger: '#dc2626', info: '#d97706', neutral: '#94a3b8' };
+const CORES_EMP = ['#1e3a5f', '#0e7490', '#7c3aed', '#b45309', '#be123c', '#15803d', '#4338ca', '#0f766e', '#9333ea', '#c2410c', '#1d4ed8', '#4d7c0f'];
+const mesISO = (d) => String(d || '').slice(0, 7);
+const nomeMesCurto = (m) => (m ? `${['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][+m.slice(5, 7) - 1]}/${m.slice(2, 4)}` : '');
+const grupoSit = (v) => (v === 'success' ? 'concl' : v === 'danger' ? 'atr' : 'and');
+function medBFiltradas(ignSit) {
+  const f = filtroMedB; const q = normalizarTexto(f.busca || '');
+  return S.medicoes.filter((m) => {
+    const c = ct(m.contratoId);
+    if (f.empresa && (c?.fornecedor || '') !== f.empresa) return false;
+    if (filtroMedicoes.contrato && m.contratoId !== filtroMedicoes.contrato) return false;
+    const ini = mesISO(m.ini || m.fim || m.data); const fim = mesISO(m.fim || m.ini || m.data);
+    if (f.de && fim && fim < f.de) return false;
+    if (f.ate && ini && ini > f.ate) return false;
+    if (f.bm) { const n = numBm(m); if (f.bm === '05+' ? n < 5 : n !== +f.bm) return false; }
+    if (!ignSit && f.sit && grupoSit(sitMedicao(m).v) !== f.sit) return false;
+    if (!q) return true;
+    return normalizarTexto([numCt(c), c?.fornecedor, m.numero, m.obs].join(' ')).includes(q);
+  });
+}
+function kpisMedicoesB(lista, redesenhar) {
+  const cont = { success: 0, warning: 0, danger: 0, info: 0, neutral: 0 }; let soma = 0;
+  lista.forEach((m) => { const v = sitMedicao(m).v; cont[v] = (cont[v] || 0) + 1; soma += medTotal(m); });
+  const k = (n, rotulo, sub, cor, fundo, icone, sit) => {
+    const el = comVars(h('div', { role: 'button', tabindex: '0', 'aria-pressed': String(filtroMedB.sit === sit && !!sit), class: `db-k mdb-k${filtroMedB.sit === sit && sit ? ' is-on' : ''}`, title: sit ? 'Clique para filtrar por esta situação' : 'Clique para ver todas',
+      onClick: () => { filtroMedB.sit = filtroMedB.sit === sit ? '' : sit; redesenhar(); },
+      onKeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } } },
+    h('span', { class: 'db-k__ic' }, criarIcone(icone, 20)),
+    h('span', { class: 'db-k__txt' }, h('b', {}, n), h('span', {}, rotulo), h('em', {}, sub))), { '--cor': cor, '--fundo': fundo });
+    return el;
+  };
+  const pc = (n) => (lista.length ? fmtPct((n / lista.length) * 100) : '0%');
+  return h('div', { class: 'db-ks' },
+    k(String(lista.length), lista.length === 1 ? 'medição' : 'medições', `${moedaCurta(soma)} medidos`, '#1e3a5f', '#eff6ff', 'tabela', ''),
+    k(String(cont.success), 'concluídas', `${pc(cont.success)} do total`, '#16a34a', '#f0fdf4', 'sucesso', 'concl'),
+    k(String(cont.warning + cont.info + cont.neutral), 'em andamento', `${cont.neutral ? `${cont.neutral} em elaboração · ` : ''}${cont.info} recebida(s) · ${cont.warning} em assinatura`, '#d97706', '#fffbeb', 'editar', 'and'),
+    k(String(cont.danger), 'atrasadas', cont.danger ? 'passaram do SLA' : 'nenhuma', '#dc2626', '#fef2f2', 'alerta', 'atr'));
+}
+function assinaturasMed(m) {
+  const { si, cur } = estado(m);
+  const E = si.E.filter((e) => e.k !== 'envioAss'); const feitas = E.filter((e) => e.data).length;
+  return h('span', { class: 'mdb-dots', title: `${feitas} de ${E.length} assinaturas` },
+    ...E.map((e) => h('i', { class: `is-${estadoFluxo(e, cur)}`, title: `${e.setor || e.rotulo || ''}` })), h('small', {}, `${feitas}/${E.length}`));
+}
+function aplicarPerMedB(p) {
+  const hoje = hojeISO(); const mes = hoje.slice(0, 7); const ano = hoje.slice(0, 4);
+  const d = new Date(`${mes}-01T12:00:00`); d.setMonth(d.getMonth() - 2); const tres = d.toISOString().slice(0, 7);
+  Object.assign(filtroMedB, { per: p, de: p === 'mes' ? mes : p === '3m' ? tres : p === 'ano' ? `${ano}-01` : '', ate: p === 'tudo' ? '' : mes });
+}
 function paginaMedicoesMenu() {
-  return [alertaFicticio(), kpisMedicoes(), ...paginaMedicoes().slice(1)];
+  const area = h('div', { class: 'mdb-area' }); const kpis = h('div'); const ativos = h('div', { class: 'mdb-ativos' });
+  const empresas = [...new Set(S.contratos.map((c) => c.fornecedor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const chips = (ops, campo, aoMudar) => h('div', { class: 'mdb-chips' }, ...ops.map(([v, t]) => h('button', {
+    type: 'button', class: `mdb-chip${filtroMedB[campo] === v ? ' is-on' : ''}`,
+    onClick: () => { aoMudar ? aoMudar(v) : (filtroMedB[campo] = v); redesenhar(); },
+  }, t)));
+  const fBusca = h('input', { type: 'search', class: 'ctc-input', placeholder: 'Contrato, fornecedor, BM, observação…', value: filtroMedB.busca,
+    onInput: (e) => { filtroMedB.busca = e.target.value; redesenhar(false); } });
+  const fEmp = h('select', { class: 'ctc-select', onChange: (e) => { filtroMedB.empresa = e.target.value; redesenhar(); } },
+    h('option', { value: '' }, 'Todas as empresas'), ...empresas.map((n) => h('option', { value: n, selected: filtroMedB.empresa === n }, n)));
+  const fCt = h('select', { class: 'ctc-select', onChange: (e) => { filtroMedicoes.contrato = e.target.value; redesenhar(); } },
+    h('option', { value: '' }, 'Todos os contratos'), ...opcoesContrato().map((o) => h('option', { value: o.valor, selected: filtroMedicoes.contrato === o.valor }, o.texto)));
+  const fDe = h('input', { type: 'month', class: 'ctc-input', value: filtroMedB.de, onChange: (e) => { filtroMedB.de = e.target.value; filtroMedB.per = ''; redesenhar(); } });
+  const fAte = h('input', { type: 'month', class: 'ctc-input', value: filtroMedB.ate, onChange: (e) => { filtroMedB.ate = e.target.value; filtroMedB.per = ''; redesenhar(); } });
+  const zonaPer = h('div'); const zonaBm = h('div');
+  const limpar = criarBotao({ texto: 'Limpar filtros', icone: 'fechar', variante: 'ghost', tamanho: 'sm', onClick: () => {
+    filtroMedB = { busca: '', empresa: '', de: '', ate: '', per: 'tudo', bm: '', sit: '' }; filtroMedicoes.contrato = '';
+    fBusca.value = ''; fEmp.value = ''; fCt.value = ''; fDe.value = ''; fAte.value = ''; redesenhar();
+  } });
+  const campo = (rot, ...el) => h('label', { class: 'mdb-f' }, h('span', {}, rot), ...el);
+  const barra = h('div', { class: 'mdb-filtros' },
+    campo('Buscar', fBusca),
+    campo('Empresa', fEmp, fCt),
+    h('div', { class: 'mdb-f' }, h('span', {}, 'Período da medição'), h('div', { class: 'mdb-linha' }, fDe, h('small', {}, 'até'), fAte), zonaPer),
+    h('div', { class: 'mdb-f' }, h('span', {}, 'Nº da medição (BM)'), zonaBm),
+    h('div', { class: 'mdb-f mdb-f--fim' }, limpar));
+
+  function linhaEmpresa(c, ms, i) {
+    const r = ctResumo(c); const pp = r.contratado ? Math.min(100, (r.medido / r.contratado) * 100) : 0;
+    const tot = r2(ms.reduce((s, m) => s + medTotal(m), 0));
+    const ult = ms[ms.length - 1]; const su = sitMedicao(ult);
+    const aberto = medBAbertos.has(c.id);
+    const ini = String(c.fornecedor || '?').replace(/\b(LTDA|S\/?A|ME|EPP|EIRELI)\b/gi, '').trim().split(/\s+/).filter((p) => p.length > 1 || /^[A-Z0-9]$/i.test(p)); const iniF = (ini.length > 1 ? ini[0][0] + ini[ini.length - 1][0] : (ini[0] || '?').slice(0, 2)).toUpperCase();
+    const cab = h('button', { type: 'button', class: 'mdb-emp__cab', 'aria-expanded': String(aberto), onClick: () => { aberto ? medBAbertos.delete(c.id) : medBAbertos.add(c.id); redesenhar(false); } },
+      comVars(h('span', { class: 'mdb-av' }, iniF), { '--cor': CORES_EMP[i % CORES_EMP.length] }),
+      h('span', { class: 'mdb-emp__nome' }, h('b', {}, c.fornecedor || '—'), h('small', {}, `Contrato ${numCt(c)} · ${ms.length} BM(s)${ms.length !== ordemMed(c.id).length ? ` de ${ordemMed(c.id).length}` : ''}`)),
+      h('span', { class: 'mdb-trilha' }, ...ms.flatMap((m, j) => { const s = sitMedicao(m);
+        const p = comVars(h('span', { class: 'mdb-pil', title: `BM ${m.numero} · ${s.t} · ${moeda(medTotal(m))} · ${dt(m.ini)} a ${dt(m.fim)}` }, `BM ${m.numero}`), { '--cor': COR_SIT[s.v] || '#94a3b8' });
+        return j ? [h('span', { class: 'mdb-sep' }, '›'), p] : [p]; })),
+      h('span', { class: 'mdb-emp__val' }, h('b', {}, moeda(tot)), h('small', {}, `${fmtPct(pp)} do contrato medido`),
+        comVars(h('span', { class: 'mdb-prog' }, h('i')), { '--w': `${pp}%` })),
+      h('span', { class: 'mdb-emp__sit' }, criarBadge({ texto: su.t, variante: su.v })),
+      h('span', { class: 'mdb-seta' }, '›'));
+    const det = aberto ? h('div', { class: 'mdb-emp__det' }, h('table', { class: 'mdb-tab' },
+      h('thead', {}, h('tr', {}, ...['BM', 'Período', 'Data', 'Valor (R$)', 'Situação', 'Assinaturas', 'Obs.', ''].map((t, j) => h('th', { class: j === 3 ? 'n' : null }, t)))),
+      h('tbody', {}, ...ms.map((m) => { const s = sitMedicao(m); return h('tr', {},
+        h('td', {}, h('span', { class: 'mdb-bm' }, `BM ${m.numero}`)),
+        h('td', {}, `${dt(m.ini)} a ${dt(m.fim)}`),
+        h('td', {}, dt(m.data)),
+        h('td', { class: 'n' }, h('b', {}, moeda(medTotal(m)))),
+        h('td', {}, criarBadge({ texto: s.t, variante: s.v })),
+        h('td', {}, assinaturasMed(m)),
+        h('td', { class: 'mdb-obs', title: m.obs || '' }, m.obs || '—'),
+        h('td', { class: 'mdb-acoes' }, h('div', { class: 'ctc-btn-group' },
+          criarBotao({ texto: 'Abrir', variante: 'ghost', tamanho: 'sm', onClick: () => abrirWork(m.id) }),
+          criarBotao({ texto: 'Detalhe', variante: 'ghost', tamanho: 'sm', onClick: () => abrirDetalheMedicao(m) }),
+          criarBotao({ icone: 'documento', variante: 'ghost', tamanho: 'sm', titulo: `BM ${m.numero} em PDF`, onClick: () => gerarPdfBm(m) }),
+          criarBotao({ icone: 'editar', variante: 'ghost', tamanho: 'sm', titulo: 'Editar', apenasEdicao: true, onClick: () => abrirMedicao(m) }),
+          criarBotao({ icone: 'lixeira', variante: 'ghost', tamanho: 'sm', titulo: 'Excluir', apenasEdicao: true, onClick: () => excluirMedicao(m) }))));
+      })),
+      h('tfoot', {}, h('tr', {}, h('td', { colspan: '3' }, `Total de ${ms.length} BM(s)`), h('td', { class: 'n' }, h('b', {}, moeda(tot))), h('td', { colspan: '4' }))))) : null;
+    return h('div', { class: `mdb-emp${aberto ? ' is-aberta' : ''}` }, cab, det);
+  }
+
+  function redesenhar(tudo = true) {
+    const lista = medBFiltradas();
+    kpis.replaceChildren(kpisMedicoesB(medBFiltradas(true), redesenhar));
+    if (tudo) {
+      zonaPer.replaceChildren(chips([['mes', 'Este mês'], ['3m', 'Últimos 3 meses'], ['ano', 'Este ano'], ['tudo', 'Tudo']], 'per', (v) => { aplicarPerMedB(v); fDe.value = filtroMedB.de; fAte.value = filtroMedB.ate; }));
+      zonaBm.replaceChildren(chips([['', 'Todas'], ['1', 'BM 01'], ['2', 'BM 02'], ['3', 'BM 03'], ['4', 'BM 04'], ['05+', 'BM 05+']], 'bm'));
+    }
+    const SITN = { concl: 'Concluídas', and: 'Em andamento', atr: 'Atrasadas' };
+    const at = [filtroMedB.busca && `Busca: ${filtroMedB.busca}`, filtroMedB.empresa && `Empresa: ${filtroMedB.empresa}`, filtroMedicoes.contrato && `Contrato ${numCt(ct(filtroMedicoes.contrato))}`,
+      (filtroMedB.de || filtroMedB.ate) && `Período: ${filtroMedB.de ? nomeMesCurto(filtroMedB.de) : 'início'} a ${filtroMedB.ate ? nomeMesCurto(filtroMedB.ate) : 'hoje'}`,
+      filtroMedB.bm && `BM ${filtroMedB.bm === '05+' ? '05 ou mais' : String(filtroMedB.bm).padStart(2, '0')}`, filtroMedB.sit && `Situação: ${SITN[filtroMedB.sit]}`].filter(Boolean);
+    ativos.replaceChildren(at.length ? h('span', {}, 'Filtrando: ') : h('span', {}, 'Sem filtros'), ...at.map((a) => h('em', {}, a)), h('span', {}, ` · ${lista.length} medição(ões)`));
+    const grupos = new Map();
+    lista.forEach((m) => { if (!grupos.has(m.contratoId)) grupos.set(m.contratoId, []); grupos.get(m.contratoId).push(m); });
+    const ids = [...grupos.keys()].filter((id) => ct(id)).sort((a, b) => String(ct(a).fornecedor || '').localeCompare(String(ct(b).fornecedor || ''), 'pt-BR'));
+    if (!ids.length) {
+      area.replaceChildren(S.medicoes.length
+        ? criarAlerta({ variante: 'info', titulo: 'Nenhuma medição com esses filtros', mensagem: 'Mude o período, a empresa ou o nº do BM, ou clique em "Limpar filtros".' })
+        : criarAlerta({ variante: 'info', titulo: S.contratos.length ? 'Nenhuma medição lançada' : 'Cadastre um contrato antes de lançar medições', mensagem: S.contratos.length ? 'Use "Criar medição".' : '' }));
+      return;
+    }
+    if (ids.length <= 3) ids.forEach((id) => medBAbertos.add(id));
+    const ordIdx = new Map(S.contratos.map((c, i) => [c.id, i]));
+    area.replaceChildren(...ids.map((id) => linhaEmpresa(ct(id), grupos.get(id).sort((a, b) => numBm(a) - numBm(b)), ordIdx.get(id) || 0)));
+  }
+  redesenhar();
+  return [alertaFicticio(), kpis, h('div', { class: 'mdb-painel' }, barra, ativos),
+    criarPainel({ titulo: 'Medições por empresa', icone: 'tabela', conteudo: h('div', {}, h('p', { class: 'mdb-legenda' },
+      ...[['success', 'Concluída'], ['warning', 'Em assinatura'], ['danger', 'Atrasada'], ['info', 'Recebida'], ['neutral', 'Em elaboração']].map(([v, t]) => comVars(h('span', {}, h('i'), t), { '--cor': COR_SIT[v] })),
+      h('span', { class: 'mdb-legenda__dica' }, 'Clique na empresa para ver os BMs')), area) }).elemento];
 }
 
 function paginaContratos() {
@@ -12674,7 +12869,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.17.0 · CTC App Standard v1.12',
+      rodape: 'Controle de Medição v2.18.0 · CTC App Standard v1.12',
     },
     paginas: {
       dashboard: {
@@ -12842,7 +13037,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.17.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.18.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   nomeControle: NOME_CONTROLE_KZ,
