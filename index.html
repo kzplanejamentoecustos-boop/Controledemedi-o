@@ -7548,7 +7548,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.20.1  (v2.20.1: fluxo de caixa — o BM lançado substitui só a previsão do mesmo mês; v2.20: tela de entrada igual à do Controle de Efetivo — logo, título, Nível de acesso em 3 cartões (lembrado no navegador) e Deslize para entrar, sem Base de dados e sem Novo projeto; abre direto a versão da nuvem pedida pelo Portal KZ (?versao=ultima, id ou nova = Iniciar controle nesta obra, só gestor, salva a 1ª versão na hora); pelo Portal o carregamento é a primeira tela; Abrir arquivo JSON em Controlador > Ferramentas. v2.19: botão Padronizar BM na medição — capa e sumário no padrão CSD + anexos e PDFs na ordem escolhida, igual ao Padronizador de BM; v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.21.0  (v2.21: Análise da previsão — o controle sugere a previsão do mês atual + 3 lendo saldo, permanência, histórico de BMs e cronograma (só leitura); v2.20.1: fluxo de caixa — o BM lançado substitui só a previsão do mesmo mês; v2.20: tela de entrada igual à do Controle de Efetivo — logo, título, Nível de acesso em 3 cartões (lembrado no navegador) e Deslize para entrar, sem Base de dados e sem Novo projeto; abre direto a versão da nuvem pedida pelo Portal KZ (?versao=ultima, id ou nova = Iniciar controle nesta obra, só gestor, salva a 1ª versão na hora); pelo Portal o carregamento é a primeira tela; Abrir arquivo JSON em Controlador > Ferramentas. v2.19: botão Padronizar BM na medição — capa e sumário no padrão CSD + anexos e PDFs na ordem escolhida, igual ao Padronizador de BM; v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -12926,6 +12926,152 @@ function exportarAMedirXlsx() {
   baixarArquivo(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `a-medir_previsao_${hojeISO()}.xlsx`);
 }
 
+/* ---- v2.21.0: Análise da previsão (sugestão do controle) — SÓ LEITURA ----
+   Para cada contrato com medição no controle, o controle refaz a visão de futuro (mês atual + 3) lendo o contrato
+   (saldo, itens, permanência), o histórico de BMs, o cronograma vinculado e a previsão salva. Nada é gravado:
+   a tela mostra lado a lado a previsão atual e a sugestão, com o porquê de cada valor.
+   Como lê cada contrato:
+     cronograma  -> vinculado ao cronograma: saldo pelo avanço restante; avanço de meses passados vai para o 1º mês aberto;
+     mensal      -> locação/serviço mensal (itens por mês ou BMs regulares): mês sem BM acumula no próximo BM;
+     producao    -> BMs variando: segue o ritmo dos 3 últimos BMs; mês sem BM não acumula; avisa se não termina no prazo;
+     manual      -> sem histórico: mantém a previsão salva, trazendo para o 1º mês aberto o que ficou em mês passado;
+                    sem previsão: divide o saldo até o fim da permanência.
+   Sempre: não passa do saldo; mês já coberto por BM (em assinatura ou assinado) fica sem previsão; mês depois do fim
+   da permanência sai marcado como condicionado. */
+function sugerirPrevisao(c) {
+  const p = prevDe(c.id); const r = ctResumo(c);
+  const mesAtual = hojeISO().slice(0, 7);
+  const janela = [0, 1, 2, 3].map((k) => somaMes(mesAtual, k));
+  const mesBM = (m) => String(m.fim || mesMed(m) || '').slice(0, 7);
+  const bms = ordemMed(c.id).filter((m) => medTotal(m) > 0);
+  const hist = {}; bms.forEach((m) => { const k = mesBM(m); if (k) hist[k] = r2((hist[k] || 0) + medTotal(m)); });
+  const mesesHist = Object.keys(hist).sort();
+  const ultMes = mesesHist[mesesHist.length - 1] || '';
+  const fimPerm = p && p.permFim ? String(p.permFim).slice(0, 7) : '';
+  const iniPerm = p && p.permIni ? String(p.permIni).slice(0, 7) : '';
+  const ult3 = mesesHist.slice(-3).map((k) => hist[k]);
+  const media = ult3.length ? r2(ult3.reduce((a, b) => a + b, 0) / ult3.length) : 0;
+  const desvio = ult3.length > 1 ? Math.sqrt(ult3.reduce((a, v) => a + (v - media) ** 2, 0) / ult3.length) : 0;
+  const regular = ult3.length >= 2 && media > 0 && desvio / media <= 0.15;
+  const totItens = c.itens.reduce((s, it) => s + itemCalc(c, it).contratado, 0);
+  const itensMensais = c.itens.filter((it) => modoPadraoCron(it) === 'mensal');
+  const pesoMensal = totItens > 0 ? itensMensais.reduce((s, it) => s + itemCalc(c, it).contratado, 0) / totItens : 0;
+  // 1º mês que ainda pode receber previsão: a partir do mês atual (ou do início da permanência), sem BM lançado
+  let inicio = iniPerm && iniPerm > mesAtual ? iniPerm : mesAtual;
+  while (hist[inicio] != null) inicio = somaMes(inicio, 1);
+  const vals = {}; const pq = {}; const cond = {}; const avisos = []; let usado = 0;
+  const saldo = Math.max(0, r.saldo);
+  /** Coloca um valor num mês; mês passado ou já coberto por BM vai para o 1º mês aberto. Respeita o saldo. */
+  const colocar = (mes, v, txt) => {
+    let m = mes < inicio ? inicio : mes; while (hist[m] != null) m = somaMes(m, 1);
+    const cabe = r2(Math.min(num(v), saldo - usado)); if (!(cabe > 0.009)) return false;
+    usado = r2(usado + cabe); vals[m] = r2((vals[m] || 0) + cabe);
+    (pq[m] = pq[m] || []).push(cabe < r2(num(v)) - 0.009 ? `${txt} (limitado ao saldo)` : txt);
+    if (fimPerm && m > fimPerm) cond[m] = true;
+    return true;
+  };
+  const atrasados = []; if (ultMes) { let m = somaMes(ultMes, 1); while (m < mesAtual) { if (!fimPerm || m <= fimPerm) atrasados.push(m); m = somaMes(m, 1); } }
+  const lista = (ms) => ms.map(mesTxt).join(', ');
+  let tipo; let base;
+  if (p && p.cron && cronDB()) {
+    tipo = 'cronograma';
+    const cp = gerarPrevCron(c, JSON.parse(JSON.stringify(p)));
+    base = `Cronograma (data date ${dt(cronDB().dataDate)}): saldo dos itens distribuído pelo avanço restante das atividades vinculadas.`;
+    (cp.meds || []).sort((a, b) => String(a.comp).localeCompare(String(b.comp))).forEach((m) => colocar(m.comp, m.valor, m.comp < inicio ? `avanço de ${mesTxt(m.comp)} ainda não medido (cronograma)` : 'avanço previsto no cronograma'));
+  } else if (pesoMensal >= 0.6 || (regular && mesesHist.length >= 3)) {
+    tipo = 'mensal';
+    const vuMes = r2(itensMensais.reduce((s, it) => s + num(it.vu), 0));
+    const v = regular ? media : (vuMes > 0 ? vuMes : media);
+    base = regular ? `Valor regular nos últimos BMs (${ult3.map(moeda).join(' · ')}): média de ${moeda(media)}/mês.` : `Itens cobrados por mês: ${moeda(v)}/mês pelo valor unitário do contrato.`;
+    if (!(v > 0)) { avisos.push('Sem valor mensal para projetar (sem BMs e sem valor unitário por mês).'); }
+    else {
+      atrasados.forEach((m) => colocar(m, v, `${mesTxt(m)} sem BM: acumula no próximo boletim (serviço mensal)`));
+      let m = inicio; let n = 0; while (usado < saldo - 0.009 && n < 60) { if (!colocar(m, v, regular ? 'média mensal dos últimos BMs' : 'valor mensal do contrato')) break; m = somaMes(m, 1); n += 1; }
+    }
+  } else if (mesesHist.length >= 2) {
+    tipo = 'producao';
+    base = `Produção: ritmo dos últimos BMs (${ult3.map(moeda).join(' · ')}), média de ${moeda(media)}/mês.`;
+    if (atrasados.length) avisos.push(`${lista(atrasados)} sem BM: em produção o mês parado não acumula; o controle segue o ritmo a partir de ${mesTxt(inicio)}.`);
+    let m = inicio; let n = 0; while (usado < saldo - 0.009 && n < 60) { if (!colocar(m, media, 'ritmo dos últimos BMs')) break; m = somaMes(m, 1); n += 1; }
+    if (fimPerm && fimPerm >= inicio) {
+      let k = 0; let x = inicio; while (x <= fimPerm) { k += 1; x = somaMes(x, 1); }
+      const sobra = r2(saldo - media * k);
+      if (sobra > 0.01) avisos.push(`No ritmo atual o contrato não termina até ${mesTxt(fimPerm)}: sobram ${moeda(sobra)}. Avaliar aceleração ou prorrogação.`);
+    }
+  } else if (p && (p.meds || []).some((m) => num(m.valor) > 0)) {
+    tipo = 'manual';
+    base = 'Pouco histórico de BMs: mantém a previsão salva no contrato.';
+    p.meds.filter((m) => num(m.valor) > 0).sort((a, b) => String(a.comp).localeCompare(String(b.comp)))
+      .forEach((m) => colocar(m.comp, m.valor, m.comp < inicio ? `previsto para ${mesTxt(m.comp)} e não medido: trazido para o 1º mês aberto` : 'sua previsão'));
+  } else {
+    tipo = 'manual';
+    if (fimPerm && fimPerm >= inicio && saldo > 0.01) {
+      let k = 0; let x = inicio; while (x <= fimPerm) { k += 1; x = somaMes(x, 1); }
+      const v = r2(saldo / k); base = `Sem histórico nem previsão: saldo de ${moeda(saldo)} dividido em ${k} mês(es) até o fim da permanência.`;
+      let m = inicio; for (let i = 0; i < k; i += 1) { colocar(m, i === k - 1 ? saldo - usado : v, 'saldo dividido até o fim da permanência'); m = somaMes(m, 1); }
+    } else if (fimPerm && fimPerm < inicio) {
+      base = 'Sem histórico nem previsão, e a permanência já terminou.';
+    } else { base = 'Sem histórico, sem previsão e sem fim de permanência.'; if (saldo > 0.01) avisos.push('Sem dados para prever: informe a previsão ou o fim da permanência.'); }
+  }
+  if (fimPerm && fimPerm < mesAtual && saldo > 0.01) avisos.push(`A permanência terminou em ${mesTxt(fimPerm)} com saldo de ${moeda(saldo)}: prorrogação ou encerramento?`);
+  if (Object.keys(cond).some((m) => janela.includes(m))) avisos.push(`Há valor depois do fim da permanência (${mesTxt(fimPerm)}): marcado como condicionado.`);
+  const cobertos = janela.filter((m) => hist[m] != null);
+  // previsão atual (a que vai hoje para o fluxo de caixa), mês a mês
+  const atual = {}; janela.forEach((m) => { atual[m] = hist[m] != null ? 0 : r2(((p && p.meds) || []).filter((x) => x.comp === m).reduce((s, x) => s + num(x.valor), 0)); });
+  const TIPOS = { cronograma: 'Pelo cronograma', mensal: 'Mensal / locação', producao: 'Produção (ritmo)', manual: 'Previsão manual' };
+  return { c, tipo, tipoTxt: TIPOS[tipo], base, janela, vals, pq, cond, avisos, cobertos, atual, saldo, media, atrasados };
+}
+
+function abrirAnalisePrev() {
+  const mesAtual = hojeISO().slice(0, 7);
+  const janela = [0, 1, 2, 3].map((k) => somaMes(mesAtual, k));
+  const A = S.contratos.filter((c) => !prevExcluidoCt(c) && ctResumo(c).saldo > 0.01).map(sugerirPrevisao);
+  const linhas = A.map((a) => {
+    const l = { a, lb: a.c.fornecedor, tipoTxt: a.tipoTxt };
+    janela.forEach((m) => { l[`s_${m}`] = r2(a.vals[m] || 0); l[`a_${m}`] = a.atual[m]; });
+    l.totS = r2(janela.reduce((s, m) => s + l[`s_${m}`], 0)); l.totA = r2(janela.reduce((s, m) => s + l[`a_${m}`], 0)); l.dif = r2(l.totS - l.totA);
+    return l;
+  });
+  const T = linhas.reduce((t, l) => ({ s: t.s + l.totS, a: t.a + l.totA }), { s: 0, a: 0 });
+  const nDif = linhas.filter((l) => Math.abs(l.dif) > 0.01).length; const nAv = linhas.filter((l) => l.a.avisos.length).length;
+  const celula = (l, m) => {
+    const a = l.a; const s = l[`s_${m}`]; const at = l[`a_${m}`];
+    if (a.cobertos.includes(m)) return h('div', { class: 'ctc-text-xs ctc-text-muted' }, 'BM já lançado');
+    const dif = Math.abs(s - at) > 0.01;
+    return h('div', { title: (a.pq[m] || []).join('\n') || 'sem valor previsto' },
+      h('div', { class: 'ctc-num' }, h('b', {}, s ? moeda(s) : '—')),
+      dif ? h('div', { class: 'ctc-text-xs ctc-text-muted' }, `hoje: ${at ? moeda(at) : '—'}`) : null,
+      a.cond[m] ? criarBadge({ texto: 'condicionado', variante: 'warning' }) : null,
+      a.pq[m] ? h('div', { style: { fontSize: '11px', whiteSpace: 'normal', maxWidth: '190px', color: '#64748b' } }, a.pq[m].join('; ')) : null);
+  };
+  const tabela = criarTabela({
+    dados: linhas, porPagina: 0, listrada: true, camposBusca: ['lb'],
+    linhaVariante: (l) => (l.a.avisos.length ? 'warning' : null),
+    colunas: [
+      { campo: 'lb', titulo: 'Contrato', fixa: true, render: (v, l) => h('div', { style: { whiteSpace: 'normal', maxWidth: '260px' } },
+        h('b', {}, v), h('div', {}, criarBadge({ texto: l.tipoTxt, variante: 'info' })),
+        h('div', { class: 'ctc-text-xs ctc-text-muted' }, l.a.base),
+        ...l.a.avisos.map((t) => h('div', { class: 'ctc-text-xs', style: { color: '#b45309', marginTop: '2px' } }, `⚠ ${t}`))) },
+      ...janela.map((m, i) => ({ campo: `s_${m}`, titulo: `${mesTxt(m)}${i === 0 ? ' (atual)' : ''}`, tipo: 'moeda', total: 'soma', render: (_, l) => celula(l, m) })),
+      { campo: 'totS', titulo: 'Sugerido (4 meses)', tipo: 'moeda', total: 'soma' },
+      { campo: 'totA', titulo: 'Previsão atual (4 meses)', tipo: 'moeda', total: 'soma' },
+      { campo: 'dif', titulo: 'Diferença', tipo: 'moeda', total: 'soma', render: (v) => h('b', { class: 'ctc-num', style: { color: v > 0.01 ? '#15803d' : (v < -0.01 ? '#b91c1c' : '#64748b') } }, (v > 0.01 ? '+' : '') + moeda(v)) },
+    ],
+  });
+  criarModal({
+    titulo: 'Análise da previsão — sugestão do controle', tamanho: 'xl', destruirAoFechar: true,
+    conteudo: h('div', { class: 'ctc-stack' },
+      criarAlerta({ tipo: 'info', mensagem: `Só leitura: nada é alterado. Para cada contrato com medição, o controle refaz a previsão do mês atual + 3 (${janela.map(mesTxt).join(', ')}) lendo o saldo, a permanência, o histórico de BMs e o cronograma vinculado, e mostra ao lado da previsão atual. Passe o mouse num valor para ver o porquê. Meses com BM já lançado ficam fora (o BM é que vai para o fluxo). Contratos fora do controle não entram (não têm histórico).` }),
+      h('div', { class: 'ctc-grid ctc-grid--4' },
+        criarKpi({ rotulo: 'Sugerido pelo controle (4 meses)', valor: moeda(T.s), sub: `${linhas.length} contrato(s) com saldo`, variante: 'accent', tema: 1 }).elemento,
+        criarKpi({ rotulo: 'Previsão atual (4 meses)', valor: moeda(T.a), sub: 'o que vai hoje para o fluxo, sem os BMs' }).elemento,
+        criarKpi({ rotulo: 'Diferença', valor: (T.s - T.a > 0.01 ? '+' : '') + moeda(r2(T.s - T.a)), sub: `${nDif} contrato(s) com diferença` }).elemento,
+        criarKpi({ rotulo: 'Contratos com aviso', valor: String(nAv), sub: 'prazo, ritmo ou falta de dados', destaque: nAv ? 'negative' : undefined }).elemento),
+      tabela.elemento),
+    acoes: [{ texto: 'Fechar', variante: 'primary' }],
+  }).abrir();
+}
+
 /* ---- Exportação no formato "Fluxo de caixa – Prog. Fin. (Outras Fontes)" ----
    Medição atual (BM sem assinatura da Jeane) ou, sem ela, a previsão do mês atual + 3 meses de previsão.
    v2.6.3: datas calculadas a partir do último dia do período de medição:
@@ -13759,7 +13905,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.20.1 · CTC App Standard v1.12',
+      rodape: 'Controle de Medição v2.21.0 · CTC App Standard v1.12',
     },
     paginas: {
       dashboard: {
@@ -13795,6 +13941,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
       previsao: {
         titulo: 'Previsão de medições', caminho: ['Controle'],
         acoes: [
+          { texto: 'Análise da previsão', icone: 'grafico', variante: 'outline', onClick: abrirAnalisePrev },
           { texto: 'Exportar fluxo de caixa', icone: 'download', variante: 'outline', onClick: exportarFluxoCaixaXlsx },
           { texto: 'Exportar Excel', icone: 'download', variante: 'outline', onClick: exportarAMedirXlsx }],
         render: paginaPrevisao,
@@ -13935,7 +14082,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.20.1 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.21.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   nomeControle: NOME_CONTROLE_KZ,
