@@ -1,3 +1,4 @@
+    (l.concl || []).filter((m) => String(m.assFin || m.envioAss || '').slice(0, 7) === mes).forEach((m) => add(m.ini, m.fim, medTotal(m), `Medição assinada pela Jeane no mês (BM ${m.numero})`, `0${m.ini || ''}`, (/^\d{4}-\d{2}-\d{2}/.test(String(m.data || '')) ? String(m.data).slice(0, 10) : hojeISO())));
 <!DOCTYPE html>
 <!-- saved from url=(0085)file:///C:/Users/USER/Downloads/Controle-de-Medicao-Rev38-arquivo-unico_9.html#painel -->
 <html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
@@ -7548,7 +7549,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.21.1  (v2.21.1: fluxo de caixa — BM sem período ganha datas de NF e pagamento pela data da medição; v2.21: Análise da previsão — o controle sugere a previsão do mês atual + 3 lendo saldo, permanência, histórico de BMs e cronograma (só leitura); v2.20.1: fluxo de caixa — o BM lançado substitui só a previsão do mesmo mês; v2.20: tela de entrada igual à do Controle de Efetivo — logo, título, Nível de acesso em 3 cartões (lembrado no navegador) e Deslize para entrar, sem Base de dados e sem Novo projeto; abre direto a versão da nuvem pedida pelo Portal KZ (?versao=ultima, id ou nova = Iniciar controle nesta obra, só gestor, salva a 1ª versão na hora); pelo Portal o carregamento é a primeira tela; Abrir arquivo JSON em Controlador > Ferramentas. v2.19: botão Padronizar BM na medição — capa e sumário no padrão CSD + anexos e PDFs na ordem escolhida, igual ao Padronizador de BM; v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.22.0  (v2.22: fluxo de caixa passa a levar também os BMs assinados pela Jeane no mês atual; v2.21.1: fluxo de caixa — BM sem período ganha datas de NF e pagamento pela data da medição; v2.21: Análise da previsão — o controle sugere a previsão do mês atual + 3 lendo saldo, permanência, histórico de BMs e cronograma (só leitura); v2.20.1: fluxo de caixa — o BM lançado substitui só a previsão do mesmo mês; v2.20: tela de entrada igual à do Controle de Efetivo — logo, título, Nível de acesso em 3 cartões (lembrado no navegador) e Deslize para entrar, sem Base de dados e sem Novo projeto; abre direto a versão da nuvem pedida pelo Portal KZ (?versao=ultima, id ou nova = Iniciar controle nesta obra, só gestor, salva a 1ª versão na hora); pelo Portal o carregamento é a primeira tela; Abrir arquivo JSON em Controlador > Ferramentas. v2.19: botão Padronizar BM na medição — capa e sumário no padrão CSD + anexos e PDFs na ordem escolhida, igual ao Padronizador de BM; v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -13073,7 +13074,8 @@ function abrirAnalisePrev() {
 }
 
 /* ---- Exportação no formato "Fluxo de caixa – Prog. Fin. (Outras Fontes)" ----
-   Medição atual (BM sem assinatura da Jeane) ou, sem ela, a previsão do mês atual + 3 meses de previsão.
+   Medição atual (BM sem assinatura da Jeane) + BMs assinados pela Jeane no mês atual (v2.22) + previsão do mês atual e dos 3 seguintes
+   (a previsão de um mês sai quando há BM daquele mês).
    v2.6.3: datas calculadas a partir do último dia do período de medição:
      emissão da NF = 6 dias úteis depois do fim do período (nunca antes de hoje: BM atual atrasado sai com a NF no próximo dia útil);
      pagamento     = vencimento = emissão + 30 dias corridos, levado para o próximo dia útil se cair em fim de semana/feriado;
@@ -13099,11 +13101,15 @@ function linhasFluxoCaixa() {
     const add = (ini, fim, valor, tag, ord, fimDatas) => { if (num(valor) > 0) out.push({ forn, setor: 'ENGENHARIA', colab, periodo: per(ini, fim), fim: fim || fimDatas || '', valor: r2(num(valor)), escopo: obj ? `${obj} — ${tag}` : tag, cat, ord }); };
     // v2.20.1: o BM lançado substitui só a previsão do MESMO mês (mês do fim do período). Antes, qualquer BM em
     // assinatura tirava a previsão do mês atual (ex.: BM de novembro pendente apagava a previsão de dezembro).
-    // BMs já assinados pela Jeane não entram (ela repassa ao Financeiro), mas também cobrem o mês deles.
+    // BMs já assinados pela Jeane também cobrem o mês deles.
+    // v2.22.0: entram também os BMs assinados pela Jeane NO MÊS ATUAL (antes ficavam de fora do fluxo).
     const mesBM = (m) => String(m.fim || mesMed(m) || '').slice(0, 7);
     const cobertos = new Set([...(l.atuais || []), ...(l.concl || [])].map(mesBM).filter(Boolean));
     // v2.21.1: BM sem período cadastrado: as datas saem da data da medição (ou de hoje), para a linha não ficar sem NF e pagamento.
-    (l.atuais || []).forEach((m) => add(m.ini, m.fim, medTotal(m), `Medição atual (BM ${m.numero})`, `0${m.ini || ''}`, (/^\d{4}-\d{2}-\d{2}/.test(String(m.data || '')) ? String(m.data).slice(0, 10) : hojeISO())));
+    const fimSemPer = (m) => (/^\d{4}-\d{2}-\d{2}/.test(String(m.data || '')) ? String(m.data).slice(0, 10) : hojeISO());
+    (l.atuais || []).forEach((m) => add(m.ini, m.fim, medTotal(m), `Medição atual (BM ${m.numero})`, `0${m.ini || ''}`, fimSemPer(m)));
+    (l.concl || []).filter((m) => String(m.assFin || m.envioAss || '').slice(0, 7) === mes)
+      .forEach((m) => add(m.ini, m.fim, medTotal(m), `Medição assinada pela Jeane no mês (BM ${m.numero})`, `0${m.ini || ''}`, fimSemPer(m)));
     l.meds.filter((m) => (m.comp === mes || fut.includes(m.comp)) && !cobertos.has(m.comp)).forEach((m) => add(m.ini, m.fim, m.valor, 'Previsão', `1${m.comp}`));
   });
   return out.sort((a, b) => a.forn.localeCompare(b.forn, 'pt-BR') || a.ord.localeCompare(b.ord));
@@ -13906,7 +13912,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.21.1 · CTC App Standard v1.12',
+      rodape: 'Controle de Medição v2.22.0 · CTC App Standard v1.12',
     },
     paginas: {
       dashboard: {
@@ -14083,7 +14089,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.21.1 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.22.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   nomeControle: NOME_CONTROLE_KZ,
