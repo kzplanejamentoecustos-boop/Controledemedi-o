@@ -517,6 +517,22 @@ html.csd-abrindo #ctc-carregando.on { animation: none; }</style>
 .csd-acesso__ico--ambar { background: #FAEEDA; color: #854F0B; }
 .csd-acesso__ico--roxo { background: #EEEDFE; color: #534AB7; }
 @media (prefers-reduced-motion: reduce) { .csd-nivel__op { transition: none; } .csd-nivel__op:hover:not(:disabled) { transform: none; } }
+
+/* Entrada discreta (Modelo B, 22/12/2026): linha da base cinza com ponto verde, deslize so com contorno e a frase
+   com os links de Privacidade e Termos. So dentro da entrada (.csd-entrar); outros deslizes do controle nao mudam. */
+.ctc-landing .ctc-landing__card--enxuto .ctc-landing__status.is-loaded { font-size: 11.5px; font-weight: 400; color: #64748b; }
+.ctc-landing .ctc-landing__card--enxuto .ctc-landing__status.is-loaded::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #22c55e; vertical-align: 1px; }
+.csd-entrar .csd-dz { --csd-dz-h: 40px; --csd-dz-pad: 3px; box-sizing: border-box; background: #fff; border: 1px solid #cbd5e1; box-shadow: none; }
+.csd-entrar .csd-dz__fill { background: #e8eef6; }
+.csd-entrar .csd-dz__txt { font-size: 13px; font-weight: 500; background: none; color: #64748b; animation: none; }
+.csd-entrar .csd-dz__knob { width: 32px; height: 32px; background: #1e3a5f; color: #fff; box-shadow: none; }
+.csd-entrar .csd-dz__knob svg { width: 16px; height: 16px; }
+.csd-entrar .csd-dz.is-ok { border-color: #16a34a; }
+.csd-entrar .csd-dz.is-ok .csd-dz__fill, .csd-entrar .csd-dz.is-ok .csd-dz__knob { background: #16a34a; }
+.csd-entrar .csd-dz.is-ok .csd-dz__txt { color: #fff; }
+.csd-termos { font-size: 11px; line-height: 17px; color: #64748b; text-align: center; }
+.csd-termos button { padding: 0; border: 0; background: none; font: inherit; color: #1e3a5f; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.csd-termos button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 3px; }
 @media (prefers-reduced-motion: reduce) { .csd-dz__txt { animation: none; } .csd-dz.is-mola .csd-dz__knob, .csd-dz.is-mola .csd-dz__fill { transition: none; } }
 .ctc-landing__status[hidden] { display: none; }
 </style>
@@ -6027,6 +6043,7 @@ function criarTelaEntrada({
   onLoginPortal, nomeControle = 'este controle',
   antesDeEntrar,   // v2.8: aceite do Aviso de Privacidade e dos Termos de Uso antes de entrar
   logosPadrao = [],   // v2.20.0: logos padrao da CSD gravadas na base (nao contam como logo propria)
+  onVerTermos = () => {}, onAceitar = () => {},   // v2.24.0: links dos termos e aceite ao deslizar
   onNovoProjeto,      // v2.20.0: "Iniciar controle nesta obra" (?versao=nova): devolve a base nova ou null
   chaveNivel = 'csd-app:nivel-acesso',   // v2.20.0: onde o Nivel de acesso escolhido fica lembrado
 } = {}) {
@@ -6679,6 +6696,7 @@ function criarTelaEntrada({
       return;
     }
     const escolha = ESCOLHAS_PERFIL.find((e) => e.perfil === perfilEscolhido);
+    onAceitar();   // deslizar = aceite
     if (escolha) escolha.acao();
   }
 
@@ -6701,6 +6719,11 @@ function criarTelaEntrada({
 
   /* v2.20.0 (C2/C5): sem os cartoes "Base de dados" e "Novo projeto": a versao e o inicio do controle vem do
      Portal KZ (botao do controle ou engrenagem); o arquivo JSON fica em Controlador > Ferramentas. */
+  /* Deslizar vale como aceite do Aviso de Privacidade e dos Termos de Uso; quem quiser ler abre pelos links */
+  const elTermos = h('div', { class: 'csd-termos' }, 'Ao deslizar, você aceita o ',
+    h('button', { type: 'button', onClick: () => onVerTermos(0) }, 'Aviso de Privacidade'), ' e os ',
+    h('button', { type: 'button', onClick: () => onVerTermos(1) }, 'Termos de Uso'), '.');
+
   const elemento = h('div', { class: 'ctc-landing' },
     h('div', { class: 'ctc-landing__card ctc-landing__card--enxuto' },
       h('div', { class: 'ctc-landing__brand' }, elLogoEntrada, elTituloEntrada),
@@ -6708,7 +6731,8 @@ function criarTelaEntrada({
       linkRemover,
       entrada,
       caixaAcesso,
-      vagaEntrar));
+      vagaEntrar,
+      elTermos));
 
   atualizarStatus();
   desenharAcesso();
@@ -7548,7 +7572,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.23.0  (v2.23: fluxo de caixa com a coluna "COM ADM-FINANCEIRO" (SIM = já assinado pela Jeane), SIM primeiro; v2.22: fluxo de caixa passa a levar também os BMs assinados pela Jeane no mês atual; v2.21.1: fluxo de caixa — BM sem período ganha datas de NF e pagamento pela data da medição; v2.21: Análise da previsão — o controle sugere a previsão do mês atual + 3 lendo saldo, permanência, histórico de BMs e cronograma (só leitura); v2.20.1: fluxo de caixa — o BM lançado substitui só a previsão do mesmo mês; v2.20: tela de entrada igual à do Controle de Efetivo — logo, título, Nível de acesso em 3 cartões (lembrado no navegador) e Deslize para entrar, sem Base de dados e sem Novo projeto; abre direto a versão da nuvem pedida pelo Portal KZ (?versao=ultima, id ou nova = Iniciar controle nesta obra, só gestor, salva a 1ª versão na hora); pelo Portal o carregamento é a primeira tela; Abrir arquivo JSON em Controlador > Ferramentas. v2.19: botão Padronizar BM na medição — capa e sumário no padrão CSD + anexos e PDFs na ordem escolhida, igual ao Padronizador de BM; v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.24.0  (v2.24: entrada discreta, links dos termos e aceite ao deslizar; v2.23: fluxo de caixa com a coluna "COM ADM-FINANCEIRO" (SIM = já assinado pela Jeane), SIM primeiro; v2.22: fluxo de caixa passa a levar também os BMs assinados pela Jeane no mês atual; v2.21.1: fluxo de caixa — BM sem período ganha datas de NF e pagamento pela data da medição; v2.21: Análise da previsão — o controle sugere a previsão do mês atual + 3 lendo saldo, permanência, histórico de BMs e cronograma (só leitura); v2.20.1: fluxo de caixa — o BM lançado substitui só a previsão do mesmo mês; v2.20: tela de entrada igual à do Controle de Efetivo — logo, título, Nível de acesso em 3 cartões (lembrado no navegador) e Deslize para entrar, sem Base de dados e sem Novo projeto; abre direto a versão da nuvem pedida pelo Portal KZ (?versao=ultima, id ou nova = Iniciar controle nesta obra, só gestor, salva a 1ª versão na hora); pelo Portal o carregamento é a primeira tela; Abrir arquivo JSON em Controlador > Ferramentas. v2.19: botão Padronizar BM na medição — capa e sumário no padrão CSD + anexos e PDFs na ordem escolhida, igual ao Padronizador de BM; v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -13915,7 +13939,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.23.0 · CTC App Standard v1.12',
+      rodape: 'Controle de Medição v2.24.0 · CTC App Standard v1.12',
     },
     paginas: {
       dashboard: {
@@ -14065,7 +14089,7 @@ const privacidade = (() => {
     const cb = depois; depois = null; fechar();
     if (cb) cb();
   }
-  return { abrir, exigirAceite, zerarAceite: () => { aceitoSessao = false; } };
+  return { abrir, exigirAceite, aceitar: () => { aceitoSessao = true; }, zerarAceite: () => { aceitoSessao = false; } };
 })();
 
 const telaEntrada = criarTelaEntrada({
@@ -14092,9 +14116,11 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.23.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.24.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
+  onVerTermos: (i) => privacidade.abrir(i),
+  onAceitar: () => privacidade.aceitar(),
   nomeControle: NOME_CONTROLE_KZ,
   onLoginPortal: async () => { await garantirLoginKZ(); return true; },
   rotuloImportar: '1. Importar dados da obra',
