@@ -7572,7 +7572,7 @@ function mostrarCarregamento(tipo, sub = '', { logo, rodape = '', titulo, etapas
 /* ===== app.js ===== */
 /* =============================================================================
    Controle de Medição de Fornecedores — app.js
-   Versao: 2.24.0  (v2.24: entrada discreta, links dos termos e aceite ao deslizar; v2.23: fluxo de caixa com a coluna "COM ADM-FINANCEIRO" (SIM = já assinado pela Jeane), SIM primeiro; v2.22: fluxo de caixa passa a levar também os BMs assinados pela Jeane no mês atual; v2.21.1: fluxo de caixa — BM sem período ganha datas de NF e pagamento pela data da medição; v2.21: Análise da previsão — o controle sugere a previsão do mês atual + 3 lendo saldo, permanência, histórico de BMs e cronograma (só leitura); v2.20.1: fluxo de caixa — o BM lançado substitui só a previsão do mesmo mês; v2.20: tela de entrada igual à do Controle de Efetivo — logo, título, Nível de acesso em 3 cartões (lembrado no navegador) e Deslize para entrar, sem Base de dados e sem Novo projeto; abre direto a versão da nuvem pedida pelo Portal KZ (?versao=ultima, id ou nova = Iniciar controle nesta obra, só gestor, salva a 1ª versão na hora); pelo Portal o carregamento é a primeira tela; Abrir arquivo JSON em Controlador > Ferramentas. v2.19: botão Padronizar BM na medição — capa e sumário no padrão CSD + anexos e PDFs na ordem escolhida, igual ao Padronizador de BM; v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
+   Versao: 2.25.0  (v2.25: Excel das medições concluídas na tela Medições; v2.24: entrada discreta, links dos termos e aceite ao deslizar; v2.23: fluxo de caixa com a coluna "COM ADM-FINANCEIRO" (SIM = já assinado pela Jeane), SIM primeiro; v2.22: fluxo de caixa passa a levar também os BMs assinados pela Jeane no mês atual; v2.21.1: fluxo de caixa — BM sem período ganha datas de NF e pagamento pela data da medição; v2.21: Análise da previsão — o controle sugere a previsão do mês atual + 3 lendo saldo, permanência, histórico de BMs e cronograma (só leitura); v2.20.1: fluxo de caixa — o BM lançado substitui só a previsão do mesmo mês; v2.20: tela de entrada igual à do Controle de Efetivo — logo, título, Nível de acesso em 3 cartões (lembrado no navegador) e Deslize para entrar, sem Base de dados e sem Novo projeto; abre direto a versão da nuvem pedida pelo Portal KZ (?versao=ultima, id ou nova = Iniciar controle nesta obra, só gestor, salva a 1ª versão na hora); pelo Portal o carregamento é a primeira tela; Abrir arquivo JSON em Controlador > Ferramentas. v2.19: botão Padronizar BM na medição — capa e sumário no padrão CSD + anexos e PDFs na ordem escolhida, igual ao Padronizador de BM; v2.18: tela Medições no Modelo B — uma linha por empresa com a trilha dos BMs em cores, % do contrato medido e assinaturas; filtros por empresa, contrato, período e nº da medição; KPIs clicáveis filtram pela situação. v2.17: Nova medição com passo a passo no topo e instruções em cada etapa; descontos parcelados no contrato consumidos por BM com histórico, barra de avanço e saldo, também no BM em PDF. v2.16: Nova medição em 4 etapas, itens por quantidade, % ou valor, botão Todo o saldo, barra de total fixa; BM em PDF com Resumo da medição, quadro REIDI e Observação no formato do Excel; medição inteira no controle — BM por quantidade com fechamento (descontos, acréscimos, retenções, REIDI), BM em PDF, resumo para e-mail, Aprovar no controle e tela A pagar; v2.15: Medições virou item do menu, com KPIs por situação; a tela Contrato mostra só os contratos; v2.14: salvar na nuvem mais rápido — anexos guardados uma vez só, fora da base, e imagens novas compactadas em JPG; v2.13.1: no Dashboard, quadro gerencial dos contratos (resumo, barra de medido, saldo e situação) no lugar do painel SLA das aprovações; v2.13: Dashboard em cartões com anel e painel SLA das aprovações; tela de Contrato com KPIs, abas Contratos | Medições e barra de medido; Assistente com o guia "Mostrar na tela"; v2.12: tela de entrada do padrão CTC v1.12.0 — Base de dados + Entrar, login do Portal no Entrar e janela "Como você vai acessar?"; v2.11: Assistente do Controle, igual ao do Controle de Custos; v2.10: Dashboard so com as medicoes em andamento; v2.9.1: logo inteira no carregamento e nas boas-vindas; v2.9: aba Dashboard gerencial; v2.8: Aviso de Privacidade e Termos de Uso no modelo do Controle de Custos; Rev37 no CTC App Standard v1.7.0; v2.1: login do Portal KZ; v2.2: sem senha do administrador; v2.3: nuvem em pacotes; v2.4: Controlador no menu, Admin renomeia/exclui salvamentos; v2.5: Previsão pelo cronograma P6, contratos fora do controle, BM atual pelas assinaturas; v2.6.1: datas de NF, vencimento e pagamento no fluxo de caixa; v2.6.2: Previsão sem a tabela por mês de pagamento, "Ocultar após 3 meses", Base de cálculo como ícone ao lado do nome; v2.6.3: pagamento no vencimento em dia útil, NF nunca no passado, feriados de Carnaval/Corpus Christi/Salvador, VENCIMENTO em dias com fórmula E+F; v2.6.4: seletor "Colunas" com chaves para ocultar tudo e escolher o que aparece; v2.7.0: botão SLA nos cartões do painel com a curva de aprovação em linha de metrô e Exportar SLA (mês, todas ou empresa; Excel e curvas em PDF) no Controlador)
    Consórcio Santa Dulce · Setor de medição
 
    Todas as telas da Rev37: Painel (precisa de ação + visão financeira),
@@ -8833,6 +8833,31 @@ function aplicarPerMedB(p) {
   const d = new Date(`${mes}-01T12:00:00`); d.setMonth(d.getMonth() - 2); const tres = d.toISOString().slice(0, 7);
   Object.assign(filtroMedB, { per: p, de: p === 'mes' ? mes : p === '3m' ? tres : p === 'ano' ? `${ano}-01` : '', ate: p === 'tudo' ? '' : mes });
 }
+/* v2.25.0: Excel das medições concluídas (botão que aparece ao clicar no KPI "concluídas"). Uma linha por BM. */
+/** Dia em que o BM chegou para a Jeane (assFin) ou, com ela fora do fluxo, para o último assinante:
+ *  a data da última etapa anterior (nunca depois da própria assinatura). */
+function chegouUltimoAss(m) {
+  const E = etapas(m).filter((e) => e.k !== 'envioAss');
+  const e = E.find((x) => x.k === 'assFin') || E[E.length - 1];
+  if (!e) return String(m.envioAss || '');
+  return e.ref && (!e.data || toDate(e.ref) <= toDate(e.data)) ? e.ref : (e.data || '');
+}
+function linhasConcluidas(lista) {
+  return lista.filter((m) => grupoSit(sitMedicao(m).v) === 'concl' && ct(m.contratoId)).map((m) => {
+    const c = ct(m.contratoId);
+    return { cid: c.id, forn: c.fornecedor || '', bm: String(m.numero || ''), nBm: numBm(m), valor: medTotal(m), emissao: String(m.data || ''), aprov: chegouUltimoAss(m), contrato: ctResumo(c).contratado };
+  }).sort((a, b) => a.forn.localeCompare(b.forn, 'pt-BR') || String(a.cid).localeCompare(String(b.cid)) || a.nBm - b.nBm);
+}
+function exportarConcluidasXlsx(lista) {
+  const L = linhasConcluidas(lista);
+  if (!L.length) { toast.erro('Nada para exportar', 'Não há medição concluída com esses filtros.'); return; }
+  const H = (v) => ({ t: 's', v, s: 1 }); const Tx = (v) => ({ t: 's', v, s: 3 }); const M = (v) => ({ t: 'n', v: r2(v), s: 2 });
+  const D = (v) => (toDate(v) ? { t: 'n', v: serialExcel(v), s: 5 } : Tx(''));
+  const rows = [['Fornecedor', 'Medição (BM)', 'Valor da medição', 'Data da emissão', 'Data da aprovação', 'Valor do contrato'].map(H),
+    ...L.map((x) => [Tx(x.forn), Tx(`BM ${x.bm}`), M(x.valor), D(x.emissao), D(x.aprov), M(x.contrato)])];
+  baixarArquivo(new Blob([_xlsx([{ nome: 'Medições concluídas', rows, cols: [48, 14, 18, 16, 18, 20] }])], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `medicoes-concluidas_${hojeISO()}.xlsx`);
+  toast.sucesso('Medições concluídas exportadas', `${L.length} medição(ões) · ${moeda(L.reduce((s, x) => s + x.valor, 0))}`);
+}
 function paginaMedicoesMenu() {
   const area = h('div', { class: 'mdb-area' }); const kpis = h('div'); const ativos = h('div', { class: 'mdb-ativos' });
   const empresas = [...new Set(S.contratos.map((c) => c.fornecedor).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
@@ -8910,7 +8935,8 @@ function paginaMedicoesMenu() {
     const at = [filtroMedB.busca && `Busca: ${filtroMedB.busca}`, filtroMedB.empresa && `Empresa: ${filtroMedB.empresa}`, filtroMedicoes.contrato && `Contrato ${numCt(ct(filtroMedicoes.contrato))}`,
       (filtroMedB.de || filtroMedB.ate) && `Período: ${filtroMedB.de ? nomeMesCurto(filtroMedB.de) : 'início'} a ${filtroMedB.ate ? nomeMesCurto(filtroMedB.ate) : 'hoje'}`,
       filtroMedB.bm && `BM ${filtroMedB.bm === '05+' ? '05 ou mais' : String(filtroMedB.bm).padStart(2, '0')}`, filtroMedB.sit && `Situação: ${SITN[filtroMedB.sit]}`].filter(Boolean);
-    ativos.replaceChildren(at.length ? h('span', {}, 'Filtrando: ') : h('span', {}, 'Sem filtros'), ...at.map((a) => h('em', {}, a)), h('span', {}, ` · ${lista.length} medição(ões)`));
+    ativos.replaceChildren(at.length ? h('span', {}, 'Filtrando: ') : h('span', {}, 'Sem filtros'), ...at.map((a) => h('em', {}, a)), h('span', {}, ` · ${lista.length} medição(ões)`),
+      ...(filtroMedB.sit === 'concl' && lista.length ? [criarBotao({ texto: 'Exportar Excel', icone: 'download', variante: 'outline', tamanho: 'sm', titulo: 'Baixar as medições concluídas da lista em Excel', onClick: () => exportarConcluidasXlsx(medBFiltradas()) })] : []));
     const grupos = new Map();
     lista.forEach((m) => { if (!grupos.has(m.contratoId)) grupos.set(m.contratoId, []); grupos.get(m.contratoId).push(m); });
     const ids = [...grupos.keys()].filter((id) => ct(id)).sort((a, b) => String(ct(a).fornecedor || '').localeCompare(String(ct(b).fornecedor || ''), 'pt-BR'));
@@ -12907,12 +12933,13 @@ function _xlsx(sheets) {
     + '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F2744"/></patternFill></fill></fills>'
     + '<borders count="2"><border/><border><left style="thin"><color rgb="FFE2E8F0"/></left><right style="thin"><color rgb="FFE2E8F0"/></right><top style="thin"><color rgb="FFE2E8F0"/></top><bottom style="thin"><color rgb="FFE2E8F0"/></bottom></border></borders>'
     + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-    + '<cellXfs count="5">'
+    + '<cellXfs count="6">' // s=5 (v2.25.0): data dd/mm/aaaa
     + '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
     + '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center" wrapText="1"/></xf>'
     + '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'
     + '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1"><alignment wrapText="1"/></xf>'
     + '<xf numFmtId="164" fontId="2" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>'
+    + '<xf numFmtId="14" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>'
     + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
   const files = [
     { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' + sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('') + '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>' },
@@ -13939,7 +13966,7 @@ function abrirAplicativo({ perfil, usuario, base, nomeArquivo }) {
           ],
         },
       ],
-      rodape: 'Controle de Medição v2.24.0 · CTC App Standard v1.12',
+      rodape: 'Controle de Medição v2.25.0 · CTC App Standard v1.12',
     },
     paginas: {
       dashboard: {
@@ -14116,7 +14143,7 @@ const telaEntrada = criarTelaEntrada({
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(0) }, 'Privacidade'),
       h('span', {}, ' · '),
       h('a', { class: 'pv-link', role: 'button', tabindex: '0', onClick: () => privacidade.abrir(1) }, 'Termos de Uso')),
-    h('div', {}, 'Controle de Medição v2.24.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
+    h('div', {}, 'Controle de Medição v2.25.0 — acesso pelo login do Portal KZ (ou pelos controladores da base).'),
   ],
   antesDeEntrar: (cb) => privacidade.exigirAceite(cb),
   onVerTermos: (i) => privacidade.abrir(i),
